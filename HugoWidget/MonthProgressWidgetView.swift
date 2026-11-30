@@ -202,7 +202,7 @@ private struct MediumContent: View {
         GeometryReader { proxy in
             // The background circle is `mediumCircleScale` times as tall as the whole widget, margins included.
             let circleSide = (proxy.size.height + margins.top + margins.bottom) * mediumCircleScale
-            let inset = max(0, circleSide * mediumCircleVisibleShare - margins.leading + 12)
+            let inset = max(0, circleSide * mediumCircleVisibleShare - margins.leading + 16)
             textColumn
                 .padding(.leading, inset)
                 .frame(width: proxy.size.width, height: proxy.size.height, alignment: .leading)
@@ -214,13 +214,15 @@ private struct MediumContent: View {
     private var textColumn: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(date, format: .dateTime.month(.wide))
-                .font(.subheadline.weight(.semibold))
+                .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
 
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(verbatim: "\(progress.headline.value)")
-                    .font(.system(.largeTitle, design: .serif, weight: .bold))
+                    .font(.largeTitle)
+                    .fontWeight(.medium)
+                    .fontDesign(.serif)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 unit
