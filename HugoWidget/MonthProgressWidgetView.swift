@@ -240,7 +240,9 @@ private struct MediumContent: View {
             }
         } else if case .plan(let plannedSeconds) = progress.fill.basis {
             parts.append(
-                String(localized: "widget.month.hours.planned \(ServiceDurationFormatter.wholeHours(from: plannedSeconds))"))
+                String(
+                    localized: "widget.month.hours.planned \(ServiceDurationFormatter.wholeHours(from: plannedSeconds))"
+                ))
         }
         return parts.joined(separator: " \u{B7} ")
     }
@@ -332,7 +334,9 @@ private struct UnavailableContent: View {
 #Preview("Medium, no goal", as: .systemMedium) {
     MonthProgressWidget()
 } timeline: {
-    MonthProgressEntry(date: .now, state: .ready(
+    MonthProgressEntry(
+        date: .now,
+        state: .ready(
             MonthProgress(
                 month: YearMonth(year: 2026, month: 11), loggedSeconds: 12 * 3_600, goalHours: 0,
                 fill: MonthlyCircleFill(basis: .plan(plannedSeconds: 20 * 3_600), fraction: 0.6),
@@ -342,7 +346,9 @@ private struct UnavailableContent: View {
 #Preview("Medium, minutes", as: .systemMedium) {
     MonthProgressWidget()
 } timeline: {
-    MonthProgressEntry(date: .now, state: .ready(
+    MonthProgressEntry(
+        date: .now,
+        state: .ready(
             MonthProgress(
                 month: YearMonth(year: 2026, month: 11), loggedSeconds: 45 * 60, goalHours: 50,
                 fill: MonthlyCircleFill(basis: .monthlyGoal(hours: 50), fraction: 0.015),
@@ -352,7 +358,9 @@ private struct UnavailableContent: View {
 #Preview("Medium, goal reached", as: .systemMedium) {
     MonthProgressWidget()
 } timeline: {
-    MonthProgressEntry(date: .now, state: .ready(
+    MonthProgressEntry(
+        date: .now,
+        state: .ready(
             MonthProgress(
                 month: YearMonth(year: 2026, month: 11), loggedSeconds: 52 * 3_600, goalHours: 50,
                 fill: MonthlyCircleFill(basis: .monthlyGoal(hours: 50), fraction: 1),
@@ -362,7 +370,9 @@ private struct UnavailableContent: View {
 #Preview("Medium, many days left", as: .systemMedium) {
     MonthProgressWidget()
 } timeline: {
-    MonthProgressEntry(date: .now, state: .ready(
+    MonthProgressEntry(
+        date: .now,
+        state: .ready(
             MonthProgress(
                 month: YearMonth(year: 2026, month: 11), loggedSeconds: 20 * 3_600, goalHours: 50,
                 fill: MonthlyCircleFill(basis: .monthlyGoal(hours: 50), fraction: 0.4),
