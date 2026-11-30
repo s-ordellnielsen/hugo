@@ -42,6 +42,28 @@ struct WidgetSettingsMirrorTests {
     }
 
     @Test
+    func accentFlagReachesTheWidget() throws {
+        let suites = Suites()
+        defer { suites.remove() }
+        let mirror = WidgetSettingsMirror(source: suites.source, suite: suites.suite)
+        mirror.write()
+        #expect(WidgetSettingsMirror.read(from: suites.suite)?.usesSecretAccent == false)
+
+        suites.source.set(true, forKey: UserDefaultsKeys.usesSecretAccent)
+
+        #expect(mirror.write())
+        #expect(WidgetSettingsMirror.read(from: suites.suite)?.usesSecretAccent == true)
+    }
+
+    @Test
+    func settingsWrittenWithoutTheAccentFlagStillDecode() throws {
+        let json = #"{"bufferHours":2,"publisherStatusID":"p","storeSchemaVersion":"1.0.0"}"#
+        let settings = try JSONDecoder().decode(WidgetSettings.self, from: Data(json.utf8))
+        #expect(settings.bufferHours == 2)
+        #expect(!settings.usesSecretAccent)
+    }
+
+    @Test
     func unchangedValuesWriteNothingAndChangesFollow() throws {
         let suites = Suites()
         defer { suites.remove() }

@@ -72,12 +72,11 @@ private struct ReadyContent: View {
                 Text("widget.month.of.goal \(Int(hours))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                // Matches `Color.hugoAccent`, which the widget cannot use from the app's DesignSystem.
                 Gauge(value: progress.fill.fraction) {
                     EmptyView()
                 }
                 .gaugeStyle(.accessoryLinearCapacity)
-                .tint(.mint)
+                .tint(WidgetAccent.color)
             }
         case .plan(let plannedSeconds):
             Text("widget.month.of.planned \(ServiceDurationFormatter.wholeHours(from: plannedSeconds))")
@@ -107,7 +106,7 @@ private struct ReadyContent: View {
 
 /// The Overview's `MonthlyProgressCircle`, redrawn for the widget: a disc that a gradient fills from the bottom.
 /// `fillHeight` is the water level as a share of the diameter, measured from the disc's bottom. The accent is
-/// `Color.hugoAccent` (`.mint`), which the widget cannot take from the app's DesignSystem.
+/// `WidgetAccent.color`.
 private struct ProgressCircle: View {
     let fillHeight: Double
     let isFull: Bool
@@ -116,7 +115,9 @@ private struct ProgressCircle: View {
 
     private var gradient: LinearGradient {
         LinearGradient(
-            colors: colorScheme == .dark ? [.mint.opacity(0.7), .mint] : [.mint, .mint.opacity(0.55)],
+            colors: colorScheme == .dark
+                ? [WidgetAccent.color.opacity(0.7), WidgetAccent.color]
+                : [WidgetAccent.color, WidgetAccent.color.opacity(0.55)],
             startPoint: UnitPoint(x: 0.456, y: 1),
             endPoint: UnitPoint(x: 0.544, y: 0))
     }
@@ -372,4 +373,21 @@ private struct UnavailableContent: View {
     MonthProgressWidget()
 } timeline: {
     MonthProgressEntry(date: .now, state: .unavailable)
+}
+
+/// The widget's copy of `Color.hugoAccent`, which it cannot take from the app's DesignSystem: mint, or the pink
+/// of the app's `SecretColor` when AKS mode is on. The widget target does not compile the app's asset catalog,
+/// so the pink is written out here. Keep it in step with `Hugo/Assets.xcassets/SecretColor.colorset`.
+private enum WidgetAccent {
+    static var color: Color {
+        let settings = WidgetSettingsMirror.read(from: WidgetSettingsMirror.appGroupSuite())
+        return settings?.usesSecretAccent == true ? secret : .mint
+    }
+
+    private static let secret = Color(
+        uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.990, green: 0.812, blue: 0.913, alpha: 1)
+                : UIColor(displayP3Red: 0.994, green: 0.646, blue: 0.837, alpha: 1)
+        })
 }
