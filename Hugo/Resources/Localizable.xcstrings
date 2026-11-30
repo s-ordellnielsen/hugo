@@ -619,6 +619,40 @@
         }
       }
     },
+    "debug.action.aks-mode" : {
+      "comment" : "Debug menu switch that turns the accent color pink.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AKS-tilstand"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AKS mode"
+          }
+        }
+      }
+    },
+    "debug.action.aks-mode.description" : {
+      "comment" : "Footer under the AKS mode switch in the debug menu.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snart kaldet AKFP 😜"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soon called AKFP 😜"
+          }
+        }
+      }
+    },
     "debug.action.copy-diagnostics" : {
       "comment" : "Debug menu button that copies app and device facts for a bug report.",
       "localizations" : {
@@ -2980,7 +3014,6 @@
     },
     "planner.target.base.footer" : {
       "comment" : "Footer under the Planner section that chooses what the monthly target starts from.",
-      "extractionState" : "stale",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -3081,19 +3114,19 @@
         }
       }
     },
-    "planner.target.countsIn.title" : {
-      "comment" : "Title of the page where the user chooses which screens count the Buffer.",
+    "planner.target.countsIn.all" : {
+      "comment" : "Summary on the Counts in row when the Planner, Overview and the Service Year tab count the Buffer.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Medregn buffer i"
+            "value" : "Planlæg, Overblik, Tjenesteår"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Count Buffer in"
+            "value" : "Planner, Overview, Service Year"
           }
         }
       }
@@ -3166,19 +3199,19 @@
         }
       }
     },
-    "planner.target.countsIn.all" : {
-      "comment" : "Summary on the Counts in row when the Planner, Overview and the Service Year tab count the Buffer.",
+    "planner.target.countsIn.title" : {
+      "comment" : "Title of the page where the user chooses which screens count the Buffer.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Planlæg, Overblik, Tjenesteår"
+            "value" : "Medregn buffer i"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Planner, Overview, Service Year"
+            "value" : "Count Buffer in"
           }
         }
       }
@@ -4885,22 +4918,6 @@
         }
       }
     },
-    "settings.duration.minute-interval.5" : {
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5 minutter"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5 minutes"
-          }
-        }
-      }
-    },
     "settings.duration.minute-interval.15" : {
       "localizations" : {
         "da" : {
@@ -4913,6 +4930,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "15 minutes"
+          }
+        }
+      }
+    },
+    "settings.duration.minute-interval.5" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 minutter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 minutes"
           }
         }
       }
