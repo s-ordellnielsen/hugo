@@ -5,6 +5,7 @@ import UIKit
 #if SHOW_DEBUG_MENU
     struct DebugSettingsView: View {
         @AppStorage(UserDefaultsKeys.isOnboarding) var isOnboarding: Bool = true
+        @AppStorage(UserDefaultsKeys.usesSecretAccent) private var usesSecretAccent = false
         @Environment(\.modelContext) private var modelContext
         @State private var didCopyDiagnostics = false
 
@@ -12,6 +13,12 @@ import UIKit
             List {
                 Button("debug.action.reset-onboarding", systemImage: "arrow.counterclockwise") {
                     isOnboarding = true
+                }
+
+                Section {
+                    Toggle("debug.action.aks-mode", isOn: $usesSecretAccent)
+                } footer: {
+                    Text("debug.action.aks-mode.description")
                 }
 
                 Section {

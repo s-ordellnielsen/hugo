@@ -11,6 +11,8 @@ struct AppRootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @AppStorage(UserDefaultsKeys.isOnboarding) private var needsOnboarding = true
+    /// Read so the whole tree redraws when AKS mode changes `Color.hugoAccent`.
+    @AppStorage(UserDefaultsKeys.usesSecretAccent) private var usesSecretAccent = false
 
     @State private var bootstrapper = AppBootstrapper()
     @State private var selectedTab: AppTab = .overview
@@ -86,6 +88,7 @@ struct AppRootView: View {
 
     var body: some View {
         tabs
+            .id(usesSecretAccent)
             .focusedSceneValue(\.appCommands, commandActions)
             .environment(syncMonitor)
             .task {

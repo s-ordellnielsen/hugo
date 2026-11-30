@@ -20,6 +20,9 @@ nonisolated enum UserDefaultsKeys {
 
     static let overviewListStyle = "overviewListStyle"
 
+    /// Whether the accent is the pink `SecretColor` instead of mint ("AKS mode" in the debug menu). Device-only.
+    static let usesSecretAccent = "usesSecretAccent"
+
     /// The UUID string of the default category. "" means the user cleared it.
     /// Synced. See `DefaultCategory`.
     static let defaultCategoryID = "defaultCategoryID"

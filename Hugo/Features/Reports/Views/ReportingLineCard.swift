@@ -38,7 +38,7 @@ struct ReportingLineCard: View {
         HStack(spacing: HugoLayout.Spacing.regular) {
             Image(systemName: result.line.iconName)
                 .frame(width: HugoLayout.Size.categoryIcon, height: HugoLayout.Size.categoryIcon)
-                .background(.mint)
+                .background(.hugoAccent)
                 .foregroundStyle(.white)
                 .clipShape(.circle)
                 .accessibilityHidden(true)

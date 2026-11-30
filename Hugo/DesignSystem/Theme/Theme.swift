@@ -76,9 +76,11 @@ enum HugoLayout {
 }
 
 extension Color {
-    /// Hugo's signature opt-in accent color (currently System Teal).
+    /// Hugo's signature opt-in accent color: mint, or the pink `SecretColor` when AKS mode is on.
     /// Enables: `.tint(.hugoAccent)`, `Color.hugoAccent`.
-    nonisolated static var hugoAccent: Color { .mint }
+    nonisolated static var hugoAccent: Color {
+        UserDefaults.standard.bool(forKey: UserDefaultsKeys.usesSecretAccent) ? Color("SecretColor") : .mint
+    }
 
     /// Progress track background that is white in light mode and the system's
     /// default fill in dark mode, for tracks that sit on a grouped background.
@@ -91,7 +93,7 @@ extension Color {
 }
 
 extension ShapeStyle where Self == Color {
-    /// Hugo's signature opt-in accent color (currently System Teal).
+    /// Hugo's signature opt-in accent color. See `Color.hugoAccent`.
     /// Enables: `.foregroundStyle(.hugoAccent)`, `.background(.hugoAccent)`.
     nonisolated static var hugoAccent: Color { Color.hugoAccent }
 }
