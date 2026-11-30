@@ -11,10 +11,13 @@ struct MonthProgressWidgetView: View {
         Group {
             switch state {
             case .ready(let progress):
-                if family == .systemMedium {
+                switch family {
+                case .systemSmall:
+                    SmallContent(progress: progress, date: date)
+                case .systemMedium:
                     MediumContent(progress: progress, date: date)
-                } else {
-                    ReadyContent(progress: progress, date: date)
+                default:
+                    SmallContent(progress: progress, date: date)
                 }
             case .unavailable:
                 UnavailableContent()
@@ -26,80 +29,17 @@ struct MonthProgressWidgetView: View {
     /// The medium widget draws its progress circle in the background so it can run to the widget's edge.
     @ViewBuilder
     private var background: some View {
-        if family == .systemMedium, case .ready(let progress) = state {
-            MediumBackground(fraction: progress.fill.fraction)
+        if case .ready(let progress) = state {
+            switch family {
+            case .systemSmall:
+                SmallBackground(fraction: progress.fill.fraction)
+            case .systemMedium:
+                MediumBackground(fraction: progress.fill.fraction)
+            default:
+                Rectangle().fill(.fill.tertiary)
+            }
         } else {
             Rectangle().fill(.fill.tertiary)
-        }
-    }
-}
-
-private struct ReadyContent: View {
-    let progress: MonthProgress
-    let date: Date
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(date, format: .dateTime.month(.wide))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(verbatim: "\(progress.headline.value)")
-                    .font(.system(.largeTitle, design: .serif, weight: .bold))
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                if case .minutes = progress.headline {
-                    Text("widget.month.minutes.unit")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            goalLine
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilityText)
-    }
-
-    @ViewBuilder
-    private var goalLine: some View {
-        switch progress.fill.basis {
-        case .monthlyGoal(let hours):
-            VStack(alignment: .leading, spacing: 4) {
-                Text("widget.month.of.goal \(Int(hours))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Gauge(value: progress.fill.fraction) {
-                    EmptyView()
-                }
-                .gaugeStyle(.accessoryLinearCapacity)
-                .tint(WidgetAccent.color)
-            }
-        case .plan(let plannedSeconds):
-            Text("widget.month.of.planned \(ServiceDurationFormatter.wholeHours(from: plannedSeconds))")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        case .presence:
-            EmptyView()
-        }
-    }
-
-    /// The full sentence VoiceOver reads, such as "November: 32 hours of 50 hours".
-    private var accessibilityText: String {
-        let month = date.formatted(.dateTime.month(.wide))
-        let time = progress.headline.spokenText()
-        switch progress.fill.basis {
-        case .monthlyGoal(let hours):
-            let goal = ServiceDurationFormatter.hoursString(from: hours * 3_600)
-            return String(localized: "widget.month.a11y.goal \(month) \(time) \(goal)")
-        case .plan(let plannedSeconds):
-            let planned = ServiceDurationFormatter.hoursString(from: plannedSeconds)
-            return String(localized: "widget.month.a11y.plan \(month) \(time) \(planned)")
-        case .presence:
-            return String(localized: "widget.month.a11y.nogoal \(month) \(time)")
         }
     }
 }
@@ -142,6 +82,83 @@ private struct ProgressCircle: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)
+    }
+}
+
+private let smallCircleScale: CGFloat = 1.3
+private let smallCircleVisibleShare: CGFloat = 0.68
+
+private struct SmallBackground: View {
+    let fraction: Double
+
+    var body: some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            let height = proxy.size.height
+            let side = width * smallCircleScale
+            let windowWidth = 1 / Double(smallCircleScale)
+            let windowLeft = (1 - windowWidth) / 2
+            let windowRight = 1 - (1 - windowWidth) / 2
+            let fillHeight = CircleFillGeometry.height(
+                forVisibleAreaFraction: fraction,
+                windowBottom: 1 - smallCircleVisibleShare,
+                windowHeight: smallCircleVisibleShare,
+                windowLeft: windowLeft,
+                windowRight: windowRight
+            )
+            ZStack {
+                Rectangle().fill(.fill.tertiary)
+                ProgressCircle(fillHeight: fillHeight, isFull: fraction >= 1)
+                    .frame(width: side, height: side)
+                    .position(x: width / 2, y: height - side * smallCircleVisibleShare + side / 2)
+            }
+        }
+    }
+}
+
+private struct SmallContent: View {
+    let progress: MonthProgress
+    let date: Date
+    @ScaledMetric(relativeTo: .largeTitle) private var textSize: CGFloat = 44
+    
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(date, format: .dateTime.month(.wide))
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(verbatim: "\(progress.headline.value)")
+                    .font(.system(size: textSize, weight: .semibold, design: .serif))
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                if case .minutes = progress.headline {
+                    Text("widget.month.minutes.unit")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .top)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    /// The full sentence VoiceOver reads, such as "November: 32 hours of 50 hours".
+    private var accessibilityText: String {
+        let month = date.formatted(.dateTime.month(.wide))
+        let time = progress.headline.spokenText()
+        switch progress.fill.basis {
+            case .monthlyGoal(let hours):
+                let goal = ServiceDurationFormatter.hoursString(from: hours * 3_600)
+                return String(localized: "widget.month.a11y.goal \(month) \(time) \(goal)")
+            case .plan(let plannedSeconds):
+                let planned = ServiceDurationFormatter.hoursString(from: plannedSeconds)
+                return String(localized: "widget.month.a11y.plan \(month) \(time) \(planned)")
+            case .presence:
+                return String(localized: "widget.month.a11y.nogoal \(month) \(time)")
+        }
     }
 }
 

@@ -35,12 +35,16 @@ nonisolated enum CircleFillGeometry {
     }
 
     /// The fill height for a circle that is only partly in view. The circle has diameter 1, and the window
-    /// is the part you can see: from `windowBottom` up by `windowHeight`, and from `windowLeft` to the right.
+    /// is the part you can see: from `windowBottom` up by `windowHeight`, and from `windowLeft` to `windowRight`.
     /// All three are shares of the diameter. `area` is the share of the visible part that is filled, and the
     /// result is the water level measured from the circle's bottom, so it is never below `windowBottom` or
     /// above `windowBottom + windowHeight`. Found by summing thin horizontal slices of the visible part.
     static func height(
-        forVisibleAreaFraction area: Double, windowBottom: Double, windowHeight: Double, windowLeft: Double = 0
+        forVisibleAreaFraction area: Double,
+        windowBottom: Double,
+        windowHeight: Double,
+        windowLeft: Double = 0,
+        windowRight: Double = 1
     ) -> Double {
         let bottom = min(max(windowBottom, 0), 1)
         let top = min(bottom + max(windowHeight, 0), 1)
@@ -58,7 +62,11 @@ nonisolated enum CircleFillGeometry {
             let y = bottom + (Double(index) + 0.5) * step
             let offset = y - 0.5
             let half = max(0, 0.25 - offset * offset).squareRoot()
-            let width = max(0, 0.5 + half - max(0.5 - half, windowLeft)) * step
+            let width =
+                max(
+                    0,
+                    min(0.5 + half, windowRight) - max(0.5 - half, windowLeft)
+                ) * step
             widths.append(width)
             total += width
         }
