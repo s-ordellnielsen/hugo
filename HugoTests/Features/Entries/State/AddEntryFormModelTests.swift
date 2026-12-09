@@ -53,6 +53,16 @@ struct AddEntryFormModelTests {
     }
 
     @Test
+    func inferredTimeForTodaySubtractsDurationAndSnaps() {
+        let model = AddEntryFormModel(calendar: calendar, now: date(2026, 1, 5, hour: 15, minute: 40))
+        model.durationInSeconds = 90 * 60
+        let components = calendar.dateComponents([.hour, .minute], from: model.inferredTime)
+        // 14:10 snaps to 14:15.
+        #expect(components.hour == 14)
+        #expect(components.minute == 15)
+    }
+
+    @Test
     func bibleStudiesNeverBecomeNegative() {
         let model = AddEntryFormModel(calendar: calendar, now: date(2026, 1, 1))
         model.decrementBibleStudies()

@@ -17,6 +17,7 @@ struct AddEntryView: View {
     @State private var isTypingDuration = false
     /// True from the start of typing until the keyboard has hidden.
     @State private var isHeightFrozen = false
+    @State private var didSubmit = false
 
     @Query private var trackers: [Tracker]
 
@@ -47,9 +48,11 @@ struct AddEntryView: View {
                     // DurationInput pads itself inside its swipe area.
                     .listRowInsets(EdgeInsets())
                 }
-                Section {
-                    Button {
-                        form.isCategoryPickerPresented = true
+                Section("entry.category.label") {
+                    // Pushed, not a second sheet, so choosing a category does
+                    // not lay out two sheets at once. The link draws the chevron.
+                    NavigationLink {
+                        CategoryPickerList(selection: $form.selectedTracker)
                     } label: {
                         categoryLabel
                     }
@@ -96,10 +99,6 @@ struct AddEntryView: View {
                         .disabled(form.isSubmitDisabled)
                 }
             }
-            .sheet(isPresented: $form.isCategoryPickerPresented) {
-                CategoryPicker(selection: $form.selectedTracker)
-                    .presentationDetents([.medium])
-            }
             .sheet(isPresented: $form.isTimePickerPresented) {
                 EntryTimePickerView(date: $form.time)
                     .presentationDetents([.height(HugoLayout.Size.addEntryCompactSheetHeight)])
@@ -107,6 +106,7 @@ struct AddEntryView: View {
             .errorAlert(message: $form.validationMessage)
         }
         .presentationDetents(sheetDetents)
+        .sensoryFeedback(.success, trigger: didSubmit)
         .onChange(of: isTypingDuration) { _, isTyping in
             if isTyping { isHeightFrozen = true }
         }
@@ -134,6 +134,7 @@ struct AddEntryView: View {
         context.insert(entry)
         do {
             try context.save()
+            didSubmit = true
             dismiss()
         } catch {
             context.delete(entry)
@@ -174,8 +175,15 @@ struct AddEntryView: View {
             Text(formatTime(time))
                 .foregroundStyle(.secondary)
         } else {
-            Text("entry.add.time.none")
-                .foregroundStyle(.secondary)
+            // No time chosen. Show the time that will be saved, with a symbol
+            // that marks it as an estimate.
+            HStack(spacing: 4) {
+                Image(systemName: "sparkles")
+                    .imageScale(.small)
+                    .accessibilityLabel("entry.add.time.estimated")
+                Text(formatTime(form.inferredTime))
+            }
+            .foregroundStyle(.tertiary)
         }
     }
 

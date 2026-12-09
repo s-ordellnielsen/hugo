@@ -33,7 +33,7 @@ Tests: `HugoTests/Domain/`.
 ## Features/Categories
 
 Add, edit, delete and pick categories, plus the Default category. The persisted model is `Tracker`.
-- `AddCategoryView`, `CategoryDetailView`, `CategoryListView` (Screens). `CategoryPicker` (Screens) is used by Entries.
+- `AddCategoryView`, `CategoryDetailView`, `CategoryListView` (Screens). `CategoryPicker` (Screens) is the sheet version and `CategoryPickerList` (Screens) is the pushable list inside it. Entries push the list; Planner and Edit Entry use the sheet.
 - `CategoryDeletionService`, `DefaultCategoryService` (Services). The latter also migrates the old per-category default flag.
 - `DefaultCategory`, `CategoryName` (Domain). `DefaultCategoryDefinition` defines the seeded Field Service category.
 - `CategoryColorPreset` (Domain) lists Category color choices. `TrackerCategoryColor.swift` extends `Tracker` with `setCategoryColor`.

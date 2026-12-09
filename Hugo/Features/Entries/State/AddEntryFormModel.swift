@@ -21,7 +21,6 @@ final class AddEntryFormModel {
         }
     }
     var isTimePickerPresented = false
-    var isCategoryPickerPresented = false
     var validationMessage: String?
 
     private let calendar: Calendar
@@ -74,7 +73,7 @@ final class AddEntryFormModel {
             components.minute = calendar.component(.minute, from: time)
             components.second = 0
         } else {
-            let inferred = inferredTime()
+            let inferred = inferredTime
             components.hour = calendar.component(.hour, from: inferred)
             components.minute = calendar.component(.minute, from: inferred)
             components.second = 0
@@ -110,7 +109,9 @@ final class AddEntryFormModel {
             bibleStudies: BibleStudiesRule.savedCount(bibleStudies, categoryAllows: categoryAllowsBibleStudies))
     }
 
-    private func inferredTime() -> Date {
+    /// The time saved when the user picks none. For today it is now minus the
+    /// duration, snapped to the nearest 15 minutes. For any other day it is 12:00.
+    var inferredTime: Date {
         guard calendar.isDate(date, inSameDayAs: now) else {
             let start = calendar.startOfDay(for: date)
             return calendar.date(byAdding: .hour, value: 12, to: start) ?? start
