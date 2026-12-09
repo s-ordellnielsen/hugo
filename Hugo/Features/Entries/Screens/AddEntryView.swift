@@ -2,7 +2,6 @@ import SwiftData
 import SwiftUI
 
 struct AddEntryView: View {
-    @AppStorage(UserDefaultsKeys.durationMinuteInterval) private var durationMinuteInterval = 1
     @AppStorage(UserDefaultsKeys.defaultCategoryID) private var defaultCategoryID: String?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -43,7 +42,6 @@ struct AddEntryView: View {
                     DurationInput(
                         duration: $form.durationInSeconds,
                         isTyping: $isTypingDuration,
-                        minuteInterval: durationMinuteInterval,
                         maxDuration: Self.maxDuration
                     )
                     // DurationInput pads itself inside its swipe area.

@@ -45,8 +45,8 @@ Tests: `HugoTests/Features/Categories/`.
 Add, view and edit Entries. Read an entry's category through `entry.resolvedCategory()` in `EntryCategory.swift`, never `entry.tracker`.
 - `AddEntryFormModel` (State) holds the add and edit form workflow.
 - `AddEntryView`, `EntryDetailView`, `EntryTimePickerView` (Screens).
-- `EntryRow`, `DurationWheelPicker`, `DurationInput`, `DurationDial`, `DurationReadout`, `EntryContextMenu` (Views). `DurationInput` (typing), `DurationDial` (swipe area, ticks) and `DurationReadout` (hours and minutes pills) replace the wheel in `AddEntryView`.
-- `EntryCategory` (Domain) resolves the Category snapshot. `BibleStudiesRule`, `CategoryTotals` (Domain). `DurationDialScale` (dial offset and tick math) and `TypedDuration` (digit entry) (Domain).
+- `EntryRow`, `DurationWheelPicker`, `DurationInput`, `DurationDial`, `DurationReadout`, `EntryContextMenu` (Views). `DurationInput` (typing), `DurationDial` (swipe area, hold to zoom), `DurationDialTicks` (tick drawing) and `DurationReadout` (hours and minutes) replace the wheel in `AddEntryView`.
+- `EntryCategory` (Domain) resolves the Category snapshot. `BibleStudiesRule`, `CategoryTotals` (Domain). `DurationDialScale` (anchored offset-to-minutes mapping, zoom and tick math) and `TypedDuration` (digit entry) (Domain).
 Terms: Entry, Category snapshot, Untracked entry, Logged time.
 Tests: `HugoTests/Features/Entries/`.
 

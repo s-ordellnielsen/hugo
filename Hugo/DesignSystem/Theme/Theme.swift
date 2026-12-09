@@ -36,18 +36,20 @@ enum HugoLayout {
         static let monthlyProgressDiameter: CGFloat = 360
         static let durationPickerComponentWidth: CGFloat = 70
         static let durationPickerHeight: CGFloat = 216
-        /// Distance between two ticks of the duration dial, whatever the minute interval.
+        /// Distance between two ticks of the duration dial, which sit 5 minutes apart.
         static let durationDialSpacing: CGFloat = 14
-        /// Wider spacing for the 15-minute interval, where an hour has only four steps.
-        static let durationDialWideSpacing: CGFloat = 28
+        /// Distance between two minutes on the duration dial while it is zoomed in.
+        static let durationDialFineSpacing: CGFloat = 18
         /// Height of the tick area. The ticks stand on its bottom edge.
         static let durationDialHeight: CGFloat = 36
         static let durationDialHourTickHeight: CGFloat = 32
         static let durationDialQuarterTickHeight: CGFloat = 22
         static let durationDialMinorTickHeight: CGFloat = 14
+        static let durationDialFineTickHeight: CGFloat = 9
         static let durationDialHourTickWidth: CGFloat = 2.5
         static let durationDialQuarterTickWidth: CGFloat = 1.5
         static let durationDialMinorTickWidth: CGFloat = 1
+        static let durationDialFineTickWidth: CGFloat = 1
         static let durationDialArrowSize: CGFloat = 12
         static let durationReadoutNumberSize: CGFloat = 48
         static let durationReadoutCaretWidth: CGFloat = 2

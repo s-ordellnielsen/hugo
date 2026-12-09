@@ -1,58 +1,130 @@
 import CoreGraphics
 import Foundation
 
-/// The math of the duration dial. Ticks sit a fixed `spacing` apart and one
-/// step is one minute interval, so the scroll offset maps to a duration with
-/// `offset / spacing * interval` minutes. Offset 0 is a duration of 0.
+/// The math of the duration dial. Zoomed out, a tick every 5 minutes sits a
+/// fixed number of points apart. Zoomed in, a tick every minute sits further
+/// apart. Which minutes sit where comes from an `Anchor`: the minutes under
+/// the needle at one scroll offset. Changing scale re-anchors at the current
+/// offset, so the needle keeps its minutes and the scroll view never has to
+/// move for it.
 nonisolated struct DurationDialScale: Equatable {
     enum TickKind: Equatable {
         /// A whole hour.
         case hour
         /// :15, :30 and :45.
         case quarter
+        /// Every other multiple of 5 minutes.
         case minor
+        /// A minute that is not a multiple of 5. Only visible while zoomed in.
+        case fine
     }
 
-    let interval: Int
-    let maxDuration: TimeInterval
-    let spacing: CGFloat
+    /// The minutes under the needle at one scroll offset.
+    struct Anchor: Equatable {
+        var offset: CGFloat
+        var minutes: Double
 
-    init(interval: Int, maxDuration: TimeInterval, spacing: CGFloat) {
-        self.interval = [1, 5, 15].contains(interval) ? interval : 1
-        self.maxDuration = max(0, maxDuration)
-        self.spacing = max(1, spacing)
+        /// The minutes under the needle at `offset`. Not clamped, so the dial
+        /// can show an overscroll.
+        func needleMinutes(at offset: CGFloat, pointsPerMinute: CGFloat) -> Double {
+            let raw = minutes + Double((offset - self.offset) / pointsPerMinute)
+            return raw.isFinite ? raw : minutes
+        }
+
+        /// The selectable minute nearest to the needle at `offset`: a multiple
+        /// of `stepMinutes`, limited to `0...maxMinutes`.
+        func selectedMinute(
+            at offset: CGFloat, pointsPerMinute: CGFloat, stepMinutes: Int, maxMinutes: Int
+        ) -> Int {
+            let step = Double(max(1, stepMinutes))
+            let needle = needleMinutes(at: offset, pointsPerMinute: pointsPerMinute)
+            let rounded = Int((needle / step).rounded() * step)
+            return min(maxMinutes, max(0, rounded))
+        }
+
+        /// The offset that puts `minutes` under the needle.
+        func offset(forMinutes minutes: Double, pointsPerMinute: CGFloat) -> CGFloat {
+            offset + CGFloat(minutes - self.minutes) * pointsPerMinute
+        }
+
+        /// The offset of the selectable minute nearest to `offset`, where a
+        /// scroll settles.
+        func snappedOffset(
+            _ offset: CGFloat, pointsPerMinute: CGFloat, stepMinutes: Int, maxMinutes: Int
+        ) -> CGFloat {
+            let minute = selectedMinute(
+                at: offset, pointsPerMinute: pointsPerMinute, stepMinutes: stepMinutes, maxMinutes: maxMinutes)
+            return self.offset(forMinutes: Double(minute), pointsPerMinute: pointsPerMinute)
+        }
     }
 
-    /// The highest step. The last step is the largest multiple of the interval that fits `maxDuration`.
-    var stepCount: Int { Int(maxDuration / 60) / interval }
+    /// Minutes between two ticks while zoomed out.
+    static let coarseStepMinutes = 5
 
-    /// The scroll offset that puts `duration` under the needle. Not snapped, so
-    /// an exact typed duration keeps its place between two ticks.
-    func offset(for duration: TimeInterval) -> CGFloat {
-        let clamped = min(max(0, duration), maxDuration)
-        return CGFloat(clamped / 60 / Double(interval)) * spacing
+    let maxMinutes: Int
+    /// Points per minute while zoomed out.
+    let coarsePointsPerMinute: CGFloat
+    /// Points per minute while zoomed in.
+    let finePointsPerMinute: CGFloat
+
+    /// `coarseSpacing` is the distance between two 5-minute ticks, and
+    /// `fineSpacing` the distance between two minutes while zoomed in.
+    init(maxDuration: TimeInterval, coarseSpacing: CGFloat, fineSpacing: CGFloat) {
+        maxMinutes = Int(max(0, maxDuration) / 60)
+        coarsePointsPerMinute = max(1, coarseSpacing) / CGFloat(Self.coarseStepMinutes)
+        finePointsPerMinute = max(1, fineSpacing)
     }
 
-    /// The nearest step to `offset`, limited to `0...stepCount`.
-    func step(forOffset offset: CGFloat) -> Int {
-        let raw = (offset / spacing).rounded()
-        guard raw.isFinite else { return 0 }
-        return min(stepCount, max(0, Int(raw)))
+    /// The scroll length of the whole day while zoomed out.
+    var coarseLength: CGFloat { CGFloat(maxMinutes) * coarsePointsPerMinute }
+
+    func pointsPerMinute(isZoomed: Bool) -> CGFloat {
+        isZoomed ? finePointsPerMinute : coarsePointsPerMinute
     }
 
-    func duration(forStep step: Int) -> TimeInterval {
-        TimeInterval(min(stepCount, max(0, step)) * interval * 60)
+    func stepMinutes(isZoomed: Bool) -> Int {
+        isZoomed ? 1 : Self.coarseStepMinutes
     }
 
-    /// The offset of the nearest step.
-    func snappedOffset(_ offset: CGFloat) -> CGFloat {
-        CGFloat(step(forOffset: offset)) * spacing
+    /// Points per minute between zoomed out (`0`) and zoomed in (`1`). The
+    /// steps are geometric, so every moment of the animation zooms by the same
+    /// factor. A linear blend would do most of the spreading in the first frames.
+    func pointsPerMinute(zoom: CGFloat) -> CGFloat {
+        let progress = min(1, max(0, zoom))
+        return coarsePointsPerMinute * pow(finePointsPerMinute / coarsePointsPerMinute, progress)
     }
 
-    func tickKind(forStep step: Int) -> TickKind {
-        let minutes = step * interval
+    /// Where `minutes` sits when the dial is zoomed out and centered: minute 0
+    /// at offset 0. The dial returns here after a zoom, so both ends of the day
+    /// stay within scroll range.
+    func centeredOffset(forMinutes minutes: Double) -> CGFloat {
+        CGFloat(minutes) * coarsePointsPerMinute
+    }
+
+    /// The minutes to draw for `minutes` past either end of the day, with the
+    /// same resistance as an overscrolled scroll view: the further past, the
+    /// less the dial follows, never more than `limit` points.
+    func rubberBandedMinutes(_ minutes: Double, pointsPerMinute: CGFloat, limit: CGFloat) -> Double {
+        let bound = min(Double(maxMinutes), max(0, minutes))
+        let overshoot = minutes - bound
+        guard overshoot != 0, pointsPerMinute > 0, limit > 0 else { return minutes }
+        let points = abs(overshoot) * Double(pointsPerMinute)
+        let banded = (1 - 1 / (points * 0.55 / Double(limit) + 1)) * Double(limit)
+        return bound + (overshoot < 0 ? -1 : 1) * banded / Double(pointsPerMinute)
+    }
+
+    func duration(forMinutes minutes: Int) -> TimeInterval {
+        TimeInterval(min(maxMinutes, max(0, minutes)) * 60)
+    }
+
+    func minutes(for duration: TimeInterval) -> Double {
+        min(Double(maxMinutes), max(0, duration / 60))
+    }
+
+    func tickKind(forMinute minutes: Int) -> TickKind {
         if minutes % 60 == 0 { return .hour }
         if minutes % 15 == 0 { return .quarter }
-        return .minor
+        if minutes % 5 == 0 { return .minor }
+        return .fine
     }
 }

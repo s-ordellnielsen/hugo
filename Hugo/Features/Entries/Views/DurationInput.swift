@@ -7,23 +7,21 @@ import SwiftUI
 struct DurationInput: View {
     @Binding var duration: TimeInterval
     @Binding var isTyping: Bool
-    let minuteInterval: Int
     let maxDuration: TimeInterval
 
     @FocusState private var isFocused: Bool
     @State private var typed: TypedDuration
 
-    init(duration: Binding<TimeInterval>, isTyping: Binding<Bool>, minuteInterval: Int, maxDuration: TimeInterval) {
+    init(duration: Binding<TimeInterval>, isTyping: Binding<Bool>, maxDuration: TimeInterval) {
         _duration = duration
         _isTyping = isTyping
-        self.minuteInterval = minuteInterval
         self.maxDuration = maxDuration
         _typed = State(initialValue: TypedDuration(maxDuration: maxDuration))
     }
 
     var body: some View {
         DurationDial(
-            duration: $duration, minuteInterval: minuteInterval, maxDuration: maxDuration,
+            duration: $duration, maxDuration: maxDuration,
             onHeaderTap: { isFocused = true }
         ) {
             DurationReadout(duration: duration, isTyping: isFocused, onActivate: { isFocused = true })
@@ -70,7 +68,7 @@ struct DurationInput: View {
     @Previewable @State var duration: TimeInterval = 90 * 60
     @Previewable @State var isTyping = false
     Form {
-        DurationInput(duration: $duration, isTyping: $isTyping, minuteInterval: 1, maxDuration: 24 * 3600)
+        DurationInput(duration: $duration, isTyping: $isTyping, maxDuration: 24 * 3600)
             .listRowInsets(.init(top: 8, leading: 0, bottom: 8, trailing: 0))
     }
 }
