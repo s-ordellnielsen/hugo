@@ -26,7 +26,7 @@ All of it is stored on your device.
 
 If you're signed in to iCloud and iCloud is turned on for Hugo, your entries, categories, plans and submitted reports are also saved in your private iCloud database, so they stay the same on all your devices. Apple keeps this data under your Apple Account, and we can't access it. Apple's privacy policy covers how Apple handles iCloud.
 
-If iCloud is on, most of your settings are also saved in your own iCloud, so they're the same on all your devices: your publisher status, your group overseer's name and phone number, your greeting, and your settings under General (Planner, Service Year and the minute interval). The way the Overview list is shown stays on the device where you chose it.
+If iCloud is on, most of your settings are also saved in your own iCloud, so they're the same on all your devices: your publisher status, your group overseer's name and phone number, your greeting, and your settings under General (Planner and Service Year). The way the Overview list is shown stays on the device where you chose it.
 
 ## Your contacts
 

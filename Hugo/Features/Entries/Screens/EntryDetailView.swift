@@ -4,7 +4,6 @@ import SwiftUI
 struct EntryDetailView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var context
-    @AppStorage(UserDefaultsKeys.durationMinuteInterval) private var durationMinuteInterval = 1
     var entry: Entry
     @State var selectTrackerIsPresented: Bool = false
 
@@ -18,11 +17,12 @@ struct EntryDetailView: View {
         NavigationStack {
             Form {
                 Section {
-                    DurationWheelPicker(
+                    DurationInput(
                         duration: $entry.duration,
-                        minuteInterval: durationMinuteInterval,
                         maxDuration: max(24 * 60 * 60, entry.duration)
                     )
+                    // DurationInput pads itself inside its swipe area.
+                    .listRowInsets(EdgeInsets())
                 } header: {
                     titleHeader
                 }

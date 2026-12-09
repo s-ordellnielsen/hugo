@@ -10,8 +10,6 @@ nonisolated enum UserDefaultsKeys {
     /// Whether the Service Year tab adds the Buffer to the monthly goal it uses. Off by default.
     static let bufferInYear = "bufferInYear"
 
-    static let durationMinuteInterval = "durationMinuteInterval"
-
     static let overseerFullName = "overseerFullName"
     static let overseerPhoneNumber = "overseerPhoneNumber"
     static let overseerGreetingTemplate = "overseerGreetingTemplate"

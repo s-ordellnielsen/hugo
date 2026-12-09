@@ -34,8 +34,6 @@ enum HugoLayout {
         static let labelReservedIconWidth: CGFloat = 24
         static let symbolPickerMinimumCellWidth: CGFloat = 70
         static let monthlyProgressDiameter: CGFloat = 360
-        static let durationPickerComponentWidth: CGFloat = 70
-        static let durationPickerHeight: CGFloat = 216
         /// Distance between two ticks of the duration dial, which sit 5 minutes apart.
         static let durationDialSpacing: CGFloat = 14
         /// Distance between two minutes on the duration dial while it is zoomed in.

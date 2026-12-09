@@ -3,7 +3,7 @@ import SwiftUI
 /// The duration control: the readout and the dial in one swipe area. Tapping
 /// the readout opens the number pad, and the digits typed fill from the right
 /// like a microwave: 130 is 1 h 30 min. Each edit writes the duration, so the
-/// dial follows. `isTyping` tells the parent while the number pad is up.
+/// dial follows. `isTyping` is optional and tells the parent while the number pad is up.
 struct DurationInput: View {
     @Binding var duration: TimeInterval
     @Binding var isTyping: Bool
@@ -12,7 +12,7 @@ struct DurationInput: View {
     @FocusState private var isFocused: Bool
     @State private var typed: TypedDuration
 
-    init(duration: Binding<TimeInterval>, isTyping: Binding<Bool>, maxDuration: TimeInterval) {
+    init(duration: Binding<TimeInterval>, isTyping: Binding<Bool> = .constant(false), maxDuration: TimeInterval) {
         _duration = duration
         _isTyping = isTyping
         self.maxDuration = maxDuration

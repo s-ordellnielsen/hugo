@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct GeneralSettingsView: View {
-    @AppStorage(UserDefaultsKeys.durationMinuteInterval) private var durationMinuteInterval = 1
     @AppStorage(UserDefaultsKeys.publisherStatus) private var statusID = ""
     @AppStorage(UserDefaultsKeys.plannerTargetBase) private var base: PlannerTargetBase = .monthlyGoal
     @AppStorage(UserDefaultsKeys.plannerExtraHours) private var extraHours = 0
@@ -22,17 +21,6 @@ struct GeneralSettingsView: View {
                         Label("planner.target.title", systemImage: "calendar")
                     }
                 }
-            }
-
-            Section {
-                Picker(selection: $durationMinuteInterval) {
-                    Text("settings.duration.minute-interval.1").tag(1)
-                    Text("settings.duration.minute-interval.5").tag(5)
-                    Text("settings.duration.minute-interval.15").tag(15)
-                } label: {
-                    Label("settings.duration.minute-interval", systemImage: "clock")
-                }
-                .pickerStyle(.navigationLink)
             }
         }
         .readableListWidth()

@@ -4,7 +4,6 @@ import SwiftUI
 /// Adds a plan to a day, or edits or deletes an existing one. The day itself is
 /// fixed; to move a plan, delete it and add it again.
 struct PlanFormView: View {
-    @AppStorage(UserDefaultsKeys.durationMinuteInterval) private var durationMinuteInterval = 1
     @AppStorage(UserDefaultsKeys.defaultCategoryID) private var defaultCategoryID: String?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -26,11 +25,9 @@ struct PlanFormView: View {
         NavigationStack {
             Form {
                 Section("entry.duration.label") {
-                    DurationWheelPicker(
-                        duration: $form.durationInSeconds,
-                        minuteInterval: durationMinuteInterval,
-                        maxDuration: 24 * 60 * 60
-                    )
+                    DurationInput(duration: $form.durationInSeconds, maxDuration: 24 * 60 * 60)
+                        // DurationInput pads itself inside its swipe area.
+                        .listRowInsets(EdgeInsets())
                 }
                 Section {
                     Button {

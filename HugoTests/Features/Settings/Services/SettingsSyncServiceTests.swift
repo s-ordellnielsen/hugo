@@ -40,12 +40,12 @@ struct SettingsSyncServiceTests {
     @Test
     func startSendsSettingsOnlyThisDeviceHas() {
         defaults.set("+45 12 34 56 78", forKey: UserDefaultsKeys.overseerPhoneNumber)
-        defaults.set(5, forKey: UserDefaultsKeys.durationMinuteInterval)
+        defaults.set(5, forKey: UserDefaultsKeys.plannerExtraHours)
 
         service.start()
 
         #expect(cloud.values[UserDefaultsKeys.overseerPhoneNumber] as? String == "+45 12 34 56 78")
-        #expect(cloud.values[UserDefaultsKeys.durationMinuteInterval] as? Int == 5)
+        #expect(cloud.values[UserDefaultsKeys.plannerExtraHours] as? Int == 5)
     }
 
     @Test

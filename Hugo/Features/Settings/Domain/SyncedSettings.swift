@@ -14,7 +14,6 @@ enum SyncedSettings {
         UserDefaultsKeys.plannerExtraHours,
         UserDefaultsKeys.bufferInOverview,
         UserDefaultsKeys.bufferInYear,
-        UserDefaultsKeys.durationMinuteInterval,
         UserDefaultsKeys.overseerFullName,
         UserDefaultsKeys.overseerPhoneNumber,
         UserDefaultsKeys.overseerGreetingTemplate,
