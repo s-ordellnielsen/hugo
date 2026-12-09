@@ -47,7 +47,8 @@ struct DurationDialTicks: View {
             let x = radius + radius * sin(angle)
             let kind = scale.tickKind(forMinute: minute)
             let (height, width, baseOpacity) = Self.metrics(for: kind, increasedContrast)
-            let opacity = kind == .fine ? baseOpacity * Double(zoomProgress) : baseOpacity
+            let fineOpacity = Double(min(1, max(0, zoomProgress)))
+            let opacity = kind == .fine ? baseOpacity * fineOpacity : baseOpacity
             let rect = CGRect(
                 x: x - width * facing / 2, y: size.height - height, width: width * facing, height: height)
             context.fill(

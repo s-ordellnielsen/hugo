@@ -68,7 +68,8 @@ struct DurationDial<Header: View>: View {
     private static var holdDuration: Duration { .milliseconds(400) }
     /// How long a zoomed dial waits at rest before it zooms out.
     private static var zoomOutDelay: Duration { .milliseconds(700) }
-    private static var transitionDuration: TimeInterval { 0.35 }
+    /// How long the drawn needle takes to close in on the real one.
+    private static var needleGlideDuration: TimeInterval { 0.35 }
     /// Empty scroll room before 0 and after the maximum, so a zoomed drag has
     /// room to move even at the ends. Snapping keeps the value inside.
     private static var edgeRoom: CGFloat { 500 }
@@ -373,7 +374,7 @@ struct DurationDial<Header: View>: View {
         }
         let now = Date.now
         transition = DialTransition(
-            start: now, duration: Self.transitionDuration, fromZoom: drawnZoom(at: now), toZoom: toZoom,
+            start: now, needleDuration: Self.needleGlideDuration, fromZoom: drawnZoom(at: now), toZoom: toZoom,
             startLag: needleLag + (transition?.needleLag(at: now) ?? 0))
     }
 
@@ -385,29 +386,36 @@ struct DurationDial<Header: View>: View {
     }
 }
 
-/// An animation of the ticks: the zoom moves from one value to another, and
-/// the drawn needle starts some minutes away from the real one and closes in.
-/// The dial draws it frame by frame, because a `Canvas` does not animate.
+/// An animation of the ticks: the zoom moves from one value to another on a
+/// spring that bounces a little past it, and the drawn needle starts some
+/// minutes away from the real one and eases in without bouncing. The dial
+/// draws it frame by frame, because a `Canvas` does not animate.
 private struct DialTransition: Equatable {
+    /// The zoom's spring. The ticks spread a little past single minutes, or
+    /// squeeze a little past 5 minutes, and settle back.
+    private static let zoomSpring = Spring(duration: 0.4, bounce: 0.3)
+
     let start: Date
-    let duration: TimeInterval
+    let needleDuration: TimeInterval
     let fromZoom: CGFloat
     let toZoom: CGFloat
     let startLag: Double
 
-    /// Eased progress from 0 to 1. It slows down toward the end.
-    private func progress(at date: Date) -> Double {
-        guard duration > 0 else { return 1 }
-        let linear = min(1, max(0, date.timeIntervalSince(start) / duration))
-        return 1 - pow(1 - linear, 3)
-    }
+    /// How long the transition runs, until both the needle and the spring have settled.
+    var duration: TimeInterval { max(needleDuration, Self.zoomSpring.settlingDuration) }
 
     func zoom(at date: Date) -> CGFloat {
-        fromZoom + (toZoom - fromZoom) * CGFloat(progress(at: date))
+        let elapsed = max(0, date.timeIntervalSince(start))
+        guard elapsed < Self.zoomSpring.settlingDuration else { return toZoom }
+        let progress = Self.zoomSpring.value(target: 1.0, time: elapsed)
+        return fromZoom + (toZoom - fromZoom) * CGFloat(progress)
     }
 
+    /// Eased from the start lag to none. It slows down toward the end.
     func needleLag(at date: Date) -> Double {
-        startLag * (1 - progress(at: date))
+        guard needleDuration > 0 else { return 0 }
+        let linear = min(1, max(0, date.timeIntervalSince(start) / needleDuration))
+        return startLag * pow(1 - linear, 3)
     }
 }
 

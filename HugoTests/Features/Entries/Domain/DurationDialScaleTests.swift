@@ -21,8 +21,11 @@ struct DurationDialScaleTests {
         #expect(scale.pointsPerMinute(zoom: 0) == 2)
         #expect(scale.pointsPerMinute(zoom: 1) == 32)
         #expect(scale.pointsPerMinute(zoom: 0.5) == 8)
-        #expect(scale.pointsPerMinute(zoom: 3) == 32)
-        #expect(scale.pointsPerMinute(zoom: -1) == 2)
+        // A bounce may overshoot by up to half a step either way.
+        #expect(scale.pointsPerMinute(zoom: 1.5) == 128)
+        #expect(scale.pointsPerMinute(zoom: 3) == 128)
+        #expect(scale.pointsPerMinute(zoom: -0.5) == 0.5)
+        #expect(scale.pointsPerMinute(zoom: -1) == 0.5)
     }
 
     @Test func anchorKeepsItsMinutesAtItsOffset() {

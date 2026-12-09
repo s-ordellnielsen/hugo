@@ -89,8 +89,10 @@ nonisolated struct DurationDialScale: Equatable {
     /// Points per minute between zoomed out (`0`) and zoomed in (`1`). The
     /// steps are geometric, so every moment of the animation zooms by the same
     /// factor. A linear blend would do most of the spreading in the first frames.
+    /// Zoom may go a little past either end while a bouncing animation
+    /// overshoots, up to half a step.
     func pointsPerMinute(zoom: CGFloat) -> CGFloat {
-        let progress = min(1, max(0, zoom))
+        let progress = min(1.5, max(-0.5, zoom))
         return coarsePointsPerMinute * pow(finePointsPerMinute / coarsePointsPerMinute, progress)
     }
 
