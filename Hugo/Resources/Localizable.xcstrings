@@ -4419,6 +4419,7 @@
     },
     "report.submit.send-message" : {
       "comment" : "Toolbar and menu button that sends the report with Messages.",
+      "extractionState" : "stale",
       "localizations" : {
         "da" : {
           "stringUnit" : {

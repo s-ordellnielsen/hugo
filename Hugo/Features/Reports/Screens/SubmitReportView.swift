@@ -160,27 +160,16 @@ struct SubmitReportView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 HelpMenu(articles: HelpArticle.submitReport)
             }
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("report.submit.send-message", systemImage: "arrow.up.message.fill") {
-                    confirmIfNeeded(sendViaMessages)
-                }
-                .labelStyle(.iconOnly)
-                .buttonStyle(.glassProminent)
-                .tint(.hugoAccent)
-                .disabled(!model.canSend || !MessageComposeView.canSendText)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("common.more", systemImage: "ellipsis") {
-                    Button("report.submit.send-message", systemImage: "arrow.up.message") {
-                        confirmIfNeeded(sendViaMessages)
+            // Send lives in the labelled button at the bottom. The menu holds
+            // only Copy, for sending the report some other way.
+            if MessageComposeView.canSendText {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu("common.more", systemImage: "ellipsis") {
+                        Button("report.submit.copy", systemImage: "document.on.document") {
+                            confirmIfNeeded(copyReport)
+                        }
+                        .disabled(!model.canSend)
                     }
-                    .disabled(!model.canSend || !MessageComposeView.canSendText)
-
-                    Button("report.submit.copy", systemImage: "document.on.document") {
-                        confirmIfNeeded(copyReport)
-                    }
-                    .disabled(!model.canSend)
                 }
             }
         }
