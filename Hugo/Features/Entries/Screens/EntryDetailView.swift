@@ -66,25 +66,20 @@ struct EntryDetailView: View {
                         BibleStudiesRow(count: $entry.bibleStudies)
                     }
                 }
-            }
-            .contentMargins(.top, 0, for: .scrollContent)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("navigation.done", systemImage: "checkmark") { dismiss() }
-                        .keyboardShortcut(.defaultAction)
-                }
-                ToolbarItem(placement: .secondaryAction) {
+
+                // A visible row, as in Contacts and Calendar. A toolbar
+                // secondary action would hide it in an overflow menu on iPhone.
+                Section {
                     Button("entry.delete.label", systemImage: "trash", role: .destructive) {
                         deleteConfirmationShown = true
                     }
+                    .frame(maxWidth: .infinity)
                     .confirmationDialog(
                         "entry.delete.confirmation.label",
-                        isPresented: $deleteConfirmationShown
+                        isPresented: $deleteConfirmationShown,
+                        titleVisibility: .visible
                     ) {
-                        Button(
-                            "entry.delete.confirmation.action",
-                            role: .destructive
-                        ) {
+                        Button("entry.delete.confirmation.action", role: .destructive) {
                             do {
                                 try context.performIsolatedChange { context.delete(entry) }
                                 dismiss()
@@ -95,6 +90,13 @@ struct EntryDetailView: View {
                     } message: {
                         Text("entry.delete.confirmation.message")
                     }
+                }
+            }
+            .contentMargins(.top, 0, for: .scrollContent)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("navigation.done", systemImage: "checkmark") { dismiss() }
+                        .keyboardShortcut(.defaultAction)
                 }
             }
             .errorAlert(message: $deletionError)
