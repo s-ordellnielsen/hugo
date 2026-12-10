@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct MonthlyProgressCard: View {
+    /// A day in the month shown. The Overview passes its refreshed `today`, so the
+    /// name changes with the numbers at midnight.
+    let month: Date
     let value: Double
     let fill: MonthlyCircleFill
     var planStatus: MonthlyProgressStatus? = nil
@@ -16,7 +19,7 @@ struct MonthlyProgressCard: View {
                     .accessibilityHidden(true)
                 VStack(spacing: 0) {
                     VStack {
-                        Text(Date.now, format: .dateTime.month(.wide))
+                        Text(month, format: .dateTime.month(.wide))
                             .font(.caption)
                             .fontWeight(.semibold)
                             .foregroundStyle(.secondary)

@@ -92,7 +92,7 @@ private struct OverviewDayView: View {
                         Spacer(minLength: HugoLayout.Spacing.section)
                     }
                     MonthlyProgressCard(
-                        value: metrics.progress, fill: fill,
+                        month: today, value: metrics.progress, fill: fill,
                         planStatus: pace.map(MonthlyProgressStatus.make(pace:)),
                         isAddingEntry: $showingAddEntry,
                         onShowPlanPace: { showingPlanPace = true })

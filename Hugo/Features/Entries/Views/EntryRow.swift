@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct EntryRow: View {
-    @Environment(\.colorScheme) var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .title2) private var iconSize: CGFloat = HugoLayout.Size.entryIcon
 
@@ -73,11 +72,7 @@ struct EntryRow: View {
             }
             .padding(.vertical, HugoLayout.Spacing.card)
             .padding(.horizontal, HugoLayout.Spacing.card)
-            .background(
-                colorScheme == .dark
-                    ? Color(.secondarySystemBackground)
-                    : Color(.systemBackground)
-            )
+            .background(Color(.secondarySystemGroupedBackground))
             .clipShape(.rect(cornerRadius: HugoLayout.CornerRadius.card))
         }
         .accessibilityElement(children: .combine)

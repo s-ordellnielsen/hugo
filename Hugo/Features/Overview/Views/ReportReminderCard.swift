@@ -37,9 +37,10 @@ struct ReportReminderCard: View {
                 }
 
                 VStack(alignment: .leading, spacing: HugoLayout.Spacing.regular) {
+                    // Text stays primary or secondary: mint is too light for text
+                    // on a white card. The badge carries the accent.
                     Text("report.reminder.title.\(monthName)")
                         .font(.headline)
-                        .foregroundStyle(.hugoAccent)
 
                     Text("report.reminder.description")
                         .font(.subheadline)
@@ -47,9 +48,7 @@ struct ReportReminderCard: View {
 
                     Text("report.reminder.callToAction")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.hugoAccent)
                 }
                 .padding(.top, HugoLayout.Spacing.compact)
             }

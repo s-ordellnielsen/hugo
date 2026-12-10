@@ -142,17 +142,23 @@ extension ServiceYearMonthRow {
     @ViewBuilder
     fileprivate func submissionStatus(_ submittedAt: Date) -> some View {
         VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
-            Label(
-                "report.status.submitted.\(Self.dateFormatter.string(from: submittedAt))",
-                systemImage: "checkmark.circle.fill"
-            )
-            .foregroundStyle(.hugoAccent)
+            // Mint is too light for text on a white card, so only the icon is tinted.
+            Label {
+                Text("report.status.submitted.\(Self.dateFormatter.string(from: submittedAt))")
+            } icon: {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.hugoAccent)
+            }
+            .foregroundStyle(.secondary)
 
             if month.unreportedChange != nil {
-                Label(
-                    "report.status.unreported-entries",
-                    systemImage: "exclamationmark.triangle.fill"
-                )
+                // Yellow icon, as on the month's detail page, so the change stands out in the year list.
+                Label {
+                    Text("report.status.unreported-entries")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.yellow)
+                }
                 .foregroundStyle(.secondary)
             }
         }
@@ -170,20 +176,22 @@ extension ServiceYearMonthRow {
         if month.carriedIn != nil || adjustments != nil {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
                 if let carriedIn = month.carriedIn {
-                    note(glyph: "↘", text: Text(carriedIn.label()))
+                    note(systemImage: "arrow.down.right", text: Text(carriedIn.label()))
                 }
                 if let adjustments {
                     if adjustments.roundedUpSeconds > 0 {
-                        note(glyph: "⤒", text: Text("report.line.rounded-up.\(duration(adjustments.roundedUpSeconds))"))
+                        note(
+                            systemImage: "arrow.up.to.line",
+                            text: Text("report.line.rounded-up.\(duration(adjustments.roundedUpSeconds))"))
                     }
                     if adjustments.roundedDownSeconds > 0 {
                         note(
-                            glyph: "⤓",
+                            systemImage: "arrow.down.to.line",
                             text: Text("report.line.rounded-down.\(duration(adjustments.roundedDownSeconds))"))
                     }
                     if adjustments.transferredSeconds > 0 {
                         note(
-                            glyph: "↗",
+                            systemImage: "arrow.up.right",
                             text: Text("report.line.transferred.\(duration(adjustments.transferredSeconds))"))
                     }
                 }
@@ -198,9 +206,9 @@ extension ServiceYearMonthRow {
         ServiceDurationFormatter.accessibilityString(from: seconds)
     }
 
-    private func note(glyph: String, text: Text) -> some View {
+    private func note(systemImage: String, text: Text) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: HugoLayout.Spacing.compact) {
-            Text(verbatim: glyph)
+            Image(systemName: systemImage)
                 .accessibilityHidden(true)
             text
         }

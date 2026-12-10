@@ -273,7 +273,7 @@ struct OverviewCarriedEntriesView: View {
             showingBreakdown = true
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: HugoLayout.Spacing.compact) {
-                Text(verbatim: "↘")
+                Image(systemName: "arrow.down.right")
                     .accessibilityHidden(true)
                 label
                     .multilineTextAlignment(.center)

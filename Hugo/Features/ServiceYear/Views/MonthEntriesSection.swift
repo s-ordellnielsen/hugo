@@ -73,7 +73,7 @@ struct MonthEntriesSection: View {
     private func carriedInRow(_ carriedIn: CarriedInTime) -> some View {
         let label = Text(carriedIn.label())
         return HStack(alignment: .firstTextBaseline, spacing: HugoLayout.Spacing.compact) {
-            Text(verbatim: "↘")
+            Image(systemName: "arrow.down.right")
                 .accessibilityHidden(true)
             label
         }

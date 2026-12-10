@@ -68,7 +68,9 @@ struct ReportingLineCard: View {
             let label = Text("report.line.carried-in.\(duration).\(months)")
 
             HStack(alignment: .firstTextBaseline, spacing: HugoLayout.Spacing.compact) {
-                Text(verbatim: "↘")
+                Image(systemName: "arrow.down.right")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
                 label
                     .font(.footnote)
@@ -254,25 +256,25 @@ struct ReportingLineCard: View {
             Text("report.line.handle-extra-minutes")
         case .roundedUp(let seconds):
             dispositionLabel(
-                glyph: "⤒",
+                systemImage: "arrow.up.to.line",
                 text: Text("report.line.rounded-up.\(ServiceDurationFormatter.accessibilityString(from: seconds))")
             )
         case .roundedDown(let seconds):
             dispositionLabel(
-                glyph: "⤓",
+                systemImage: "arrow.down.to.line",
                 text: Text("report.line.rounded-down.\(ServiceDurationFormatter.accessibilityString(from: seconds))")
             )
         case .transferred(let seconds):
             dispositionLabel(
-                glyph: "↗",
+                systemImage: "arrow.up.right",
                 text: Text("report.line.transferred.\(ServiceDurationFormatter.accessibilityString(from: seconds))")
             )
         }
     }
 
-    private func dispositionLabel(glyph: String, text: Text) -> some View {
+    private func dispositionLabel(systemImage: String, text: Text) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: HugoLayout.Spacing.compact) {
-            Text(verbatim: glyph)
+            Image(systemName: systemImage)
                 .accessibilityHidden(true)
             text
         }

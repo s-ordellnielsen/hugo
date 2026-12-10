@@ -92,7 +92,8 @@ extension MonthDetailView {
                 Text("report.status.submitted.\(submittedAt.formatted(date: .abbreviated, time: .omitted))"),
                 systemImage: "checkmark.circle.fill",
                 iconStyle: .hugoAccent,
-                textStyle: .hugoAccent
+                // Mint is too light for text in light mode; only the icon is tinted.
+                textStyle: .secondary
             )
         } else {
             statusLine(
