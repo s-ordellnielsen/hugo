@@ -24,5 +24,13 @@ struct AppTabTests {
         #expect(AppTab.year.showsTodayCommand)
         #expect(!AppTab.overview.showsTodayCommand)
         #expect(!AppTab.settings.showsTodayCommand)
+        #expect(!AppTab.addEntry.showsTodayCommand)
+    }
+
+    @Test
+    func addEntryTabOnlyInCompactTabBar() {
+        #expect(AppTab.addEntry.commandDigit == nil)
+        #expect(AppTab.addEntry.placement.isVisible(compact: true))
+        #expect(!AppTab.addEntry.placement.isVisible(compact: false))
     }
 }
