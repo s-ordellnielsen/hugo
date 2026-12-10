@@ -24,6 +24,8 @@ nonisolated enum HelpBlock: Identifiable, Sendable, Equatable {
     case quote(id: Int, blocks: [HelpBlock])
     case alert(id: Int, kind: HelpAlertKind, blocks: [HelpBlock])
     case divider(id: Int)
+    /// A custom block an article asks for with a Markdown directive.
+    case example(id: Int, example: HelpExample)
 
     var id: Int {
         switch self {
@@ -32,7 +34,8 @@ nonisolated enum HelpBlock: Identifiable, Sendable, Equatable {
             .list(let id, _, _, _),
             .quote(let id, _),
             .alert(let id, _, _),
-            .divider(let id):
+            .divider(let id),
+            .example(let id, _):
             id
         }
     }

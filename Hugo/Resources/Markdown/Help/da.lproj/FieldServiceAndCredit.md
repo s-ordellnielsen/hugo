@@ -22,6 +22,8 @@ Brug Godtgørelse til timer, du må rapportere som godtgørelse for andet godken
 
 Du er almindelig pioner. I marts har du 45 timer i forkyndelse og 15 timer i LDC. De første 10 timer i LDC bringer måneden op på 55 timer, så **55 timer** tæller med mod dit mål. De sidste 5 timer bliver stadig sendt med din rapport, men de tæller ikke med mod målet.
 
+@CreditLimitExample
+
 ## Timer fra skoler
 
 Timer fra en skole, fx Pionerskole, er også godtgørelse. Du tilføjer dem til en måned under Tjenesteår, ikke med en kategori. De tæller fuldt ud med mod dit årsmål og bliver sendt på deres egen linje.

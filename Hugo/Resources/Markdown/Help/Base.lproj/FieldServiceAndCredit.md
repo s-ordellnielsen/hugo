@@ -22,6 +22,8 @@ Use Credit for hours you may report as credit for other approved work, for examp
 
 You are a regular pioneer. In March you have 45 hours of Field Service and 15 hours of LDC. The first 10 hours of LDC bring the month to 55 hours, so **55 hours** count toward your goal. The other 5 hours are still sent on your report, but they don't count toward the goal.
 
+@CreditLimitExample
+
 ## School credit
 
 Hours from a school, such as Pioneer Service School, are credit too. You add them to a month on the Service Year tab, not with a category. They count in full toward your yearly goal and are sent on a line of their own.

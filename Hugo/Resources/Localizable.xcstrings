@@ -1384,6 +1384,142 @@
         }
       }
     },
+    "help.example.credit.eyebrow" : {
+      "comment" : "Small heading of the interactive example card in a help article.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv selv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it"
+          }
+        }
+      }
+    },
+    "help.example.credit.fieldService" : {
+      "comment" : "Name of the Field Service row in the example card in a help article.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forkyndelse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Field Service"
+          }
+        }
+      }
+    },
+    "help.example.credit.limit" : {
+      "comment" : "Label at the marker on the example bar; the argument is hours such as 55 hours.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grænse: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit: %@"
+          }
+        }
+      }
+    },
+    "help.example.credit.onlyReported" : {
+      "comment" : "Example row: time sent on the report that does not count toward the goal.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun på din rapport"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only on your report"
+          }
+        }
+      }
+    },
+    "help.example.credit.sent" : {
+      "comment" : "Example row: all time sent on the report.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendt på din rapport"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent on your report"
+          }
+        }
+      }
+    },
+    "help.example.rounding.a11y" : {
+      "comment" : "Spoken text of a rounding example; arguments are durations such as 1 hour, 30 minutes.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ bliver til %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ becomes %2$@"
+          }
+        }
+      }
+    },
+    "help.example.rounding.transfer.a11y" : {
+      "comment" : "Spoken text of the transfer rounding example; arguments are durations such as 1 hour, 30 minutes.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ bliver til %2$@, og %3$@ flyttes til næste måned"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ becomes %2$@, and %3$@ moves to next month"
+          }
+        }
+      }
+    },
+    "help.example.rounding.transferNote" : {
+      "comment" : "Note in the transfer example pill; the argument is a duration such as 30 min.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ %@ næste måned"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ %@ next month"
+          }
+        }
+      }
+    },
     "help.menu.label" : {
       "comment" : "The question-mark menu in the toolbar that lists help articles. VoiceOver reads it.",
       "localizations" : {

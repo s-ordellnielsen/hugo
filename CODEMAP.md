@@ -53,7 +53,8 @@ Tests: `HugoTests/Features/Entries/`.
 ## Features/Help
 
 In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`), parsed by swift-markdown and drawn with Hugo's own views. Supported syntax: `#` title, `##` and `###`, paragraphs, lists, bold, italic, code and links, `>` quotes as cards, and GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`).
-`HelpArticle`, `HelpDocument` (the parsed page) and `HelpDocumentParser` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu`, `HelpDocumentView` and `HelpCallout` (Views).
+Two directives, each alone on a line, draw custom blocks: `@RoundingExample(rule: up|down|transfer, minutes: 1...600)` draws an example pill from `ReportingLineCalculator`, and `@CreditLimitExample` draws the "Try it" credit limit card from the regular pioneer's `YearlyGoalRule`. An unknown directive or bad arguments draw nothing.
+`HelpArticle`, `HelpDocument` (the parsed page), `HelpDocumentParser`, `HelpExample`, `HelpRoundingExample` and `HelpCreditLimitExample` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu`, `HelpDocumentView`, `HelpCallout`, `HelpRoundingExampleView` and `HelpCreditLimitExampleView` (Views).
 Tests: `HugoTests/Features/Help/`.
 
 ## Features/Onboarding
@@ -152,7 +153,7 @@ Tests: `HugoTests/Features/Widget/`.
 | Change layout tokens | `Hugo/DesignSystem/Theme/Theme.swift` (`HugoLayout`) |
 | Add a preview fixture | `Hugo/PreviewSupport/ReportPreviewFixtures.swift`, or `PreviewModelContainer.swift` for stored data |
 | Add a test container or store | `HugoTests/TestSupport/InMemoryModelContainer.swift` |
-| Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift` |
+| Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift`; `@RoundingExample(rule:, minutes:)` and `@CreditLimitExample` add example blocks |
 | Change user-facing strings | `Hugo/Resources/Localizable.xcstrings` |
 | Add a build flag | `Configuration/*.xcconfig` and the table in `README.md` |
 | Change what the widget shows | `Hugo/Features/Widget/Domain/MonthProgress.swift`, `HugoWidget/MonthProgressWidgetView.swift` |

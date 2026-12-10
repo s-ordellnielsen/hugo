@@ -85,6 +85,14 @@ private struct HelpBlockView: View {
 
         case .divider:
             Divider()
+
+        case .example(_, let example):
+            switch example {
+            case .rounding(let rule, let minutes):
+                HelpRoundingExampleView(rule: rule, minutes: minutes)
+            case .creditLimit:
+                HelpCreditLimitExampleView()
+            }
         }
     }
 }
@@ -223,6 +231,10 @@ private struct HelpOrderedMarker: View {
         > A caution.
 
         ---
+
+        @RoundingExample(rule: up, minutes: 90)
+
+        @CreditLimitExample
 
         ## Second section
 

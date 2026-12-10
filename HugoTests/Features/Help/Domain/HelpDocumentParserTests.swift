@@ -148,6 +148,41 @@ struct HelpDocumentParserTests {
         #expect(Set(ids).count == ids.count)
     }
 
+    private func examples(in document: HelpDocument) -> [HelpExample] {
+        allBlocks(in: document).compactMap { block in
+            if case .example(_, let example) = block { example } else { nil }
+        }
+    }
+
+    @Test func roundingDirectiveBecomesAnExampleBlock() {
+        let document = HelpDocumentParser.parse("# T\n\n## S\n\n@RoundingExample(rule: transfer, minutes: 90)\n")
+        #expect(examples(in: document) == [.rounding(rule: .transfer, minutes: 90)])
+    }
+
+    @Test func creditLimitDirectiveBecomesAnExampleBlock() {
+        let document = HelpDocumentParser.parse("# T\n\n@CreditLimitExample\n")
+        #expect(examples(in: document) == [.creditLimit])
+    }
+
+    @Test func unknownDirectiveProducesNoBlock() {
+        let document = HelpDocumentParser.parse("First\n\n@Nope(a: b)\n\nSecond")
+        let blocks = allBlocks(in: document)
+        #expect(blocks.count == 2)
+        #expect(examples(in: document).isEmpty)
+    }
+
+    @Test(arguments: [
+        "@RoundingExample(rule: sideways, minutes: 90)",
+        "@RoundingExample(rule: up, minutes: abc)",
+        "@RoundingExample(rule: up, minutes: 0)",
+        "@RoundingExample(rule: up)",
+        "@RoundingExample()",
+    ])
+    func invalidRoundingArgumentsProduceNoBlock(source: String) {
+        let document = HelpDocumentParser.parse("First\n\n\(source)\n\nSecond")
+        #expect(examples(in: document).isEmpty)
+    }
+
     /// The tests run inside the app, so the app bundle holds every help
     /// and legal file in both localizations.
     @Test func everyBundledArticleParses() throws {

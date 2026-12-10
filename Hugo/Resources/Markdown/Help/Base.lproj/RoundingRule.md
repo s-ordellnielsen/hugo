@@ -22,19 +22,19 @@ Changing the rounding rule does not change your recorded entries. It only change
 
 The remaining minutes count as one additional whole hour.
 
-For example, **1 hour and 30 minutes** is submitted as **2 hours**.
+@RoundingExample(rule: up, minutes: 90)
 
 ## Round down
 
 The remaining minutes are removed from the submitted total.
 
-For example, **1 hour and 30 minutes** is submitted as **1 hour**.
+@RoundingExample(rule: down, minutes: 90)
 
 ## Transfer to next month
 
 The remaining minutes are saved and added to the following month's time.
 
-For example, **1 hour and 30 minutes** is submitted as **1 hour**, but the remaining 30 minutes will be added to the next month.
+@RoundingExample(rule: transfer, minutes: 90)
 
 ## Which rule should I choose?
 

@@ -22,19 +22,19 @@ Hvis du ændrer afrundingsreglen, ændrer det ikke dine registrerede aktiviteter
 
 De resterende minutter tæller som en ekstra hel time.
 
-For eksempel indsendes **1 time og 30 minutter** som **2 timer**.
+@RoundingExample(rule: up, minutes: 90)
 
 ## Rund ned
 
 De resterende minutter fjernes fra det samlede timetal, der indsendes.
 
-For eksempel indsendes **1 time og 30 minutter** som **1 time**.
+@RoundingExample(rule: down, minutes: 90)
 
 ## Overfør til næste måned
 
 De resterende minutter gemmes og lægges til den følgende måneds tid.
 
-For eksempel indsendes **1 time og 30 minutter** som **1 time**, mens de resterende **30 minutter** lægges til den følgende måned.
+@RoundingExample(rule: transfer, minutes: 90)
 
 ## Hvilken regel skal jeg vælge?
 

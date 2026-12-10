@@ -7,7 +7,7 @@ import Markdown
 nonisolated enum HelpDocumentParser {
     static func parse(_ markdown: String) -> HelpDocument {
         var builder = Builder()
-        return builder.document(from: Document(parsing: markdown))
+        return builder.document(from: Document(parsing: markdown, options: .parseBlockDirectives))
     }
 
     private struct Builder {
@@ -90,6 +90,9 @@ nonisolated enum HelpDocumentParser {
             case is ThematicBreak:
                 return .divider(id: makeID())
 
+            case let directive as BlockDirective:
+                return exampleBlock(directive)
+
             default:
                 return .paragraph(id: makeID(), text: AttributedString(plainText(of: markup)))
             }
@@ -102,6 +105,31 @@ nonisolated enum HelpDocumentParser {
             case let inline as any InlineMarkup: inline.plainText
             default: markup.format()
             }
+        }
+
+        /// An unknown directive or invalid arguments produce no block, so a
+        /// typo in an article draws nothing instead of crashing the page.
+        private mutating func exampleBlock(_ directive: BlockDirective) -> HelpBlock? {
+            var parseErrors: [DirectiveArgumentText.ParseError] = []
+            var arguments: [String: String] = [:]
+            for argument in directive.argumentText.parseNameValueArguments(parseErrors: &parseErrors) {
+                arguments[argument.name] = arguments[argument.name] ?? argument.value
+            }
+            let example: HelpExample
+            switch directive.name {
+            case "CreditLimitExample":
+                example = .creditLimit
+            case "RoundingExample":
+                guard
+                    let rule = arguments["rule"].flatMap(RoundingRule.init(rawValue:)),
+                    let minutes = arguments["minutes"].flatMap({ Int($0) }),
+                    (1...600).contains(minutes)
+                else { return nil }
+                example = .rounding(rule: rule, minutes: minutes)
+            default:
+                return nil
+            }
+            return .example(id: makeID(), example: example)
         }
 
         private mutating func listItems(_ list: some ListItemContainer) -> [HelpListItem] {
