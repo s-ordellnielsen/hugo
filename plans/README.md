@@ -158,7 +158,7 @@ Each plan has a Linear issue in workspace SebastianLN, project Hugo (team key `S
 | 177 | Stop sync merges from deleting tied placeholder reports and from looping on carried-in entries | P2 | M + owner | — | TODO | [SLN-355](https://linear.app/sebastianln/issue/SLN-355) |
 | 178 | Stop pager swipes from re-rendering every loaded Service Year and Planner page | P2 | M | — | TODO | [SLN-354](https://linear.app/sebastianln/issue/SLN-354) |
 | 179 | Render help pages with Hugo's own Markdown renderer | P2 | M + owner | — | DONE (committed on main as fd3ba8a; `Scripts/verify.sh` passed; owner check passed on the iPhone 2026-12-10) | [SLN-356](https://linear.app/sebastianln/issue/SLN-356) |
-| 180 | Add rounding example pills and a credit limit explainer to the help articles | P2 | M + owner | 179 | TODO | [SLN-357](https://linear.app/sebastianln/issue/SLN-357) |
+| 180 | Add rounding example pills and a credit limit explainer to the help articles | P2 | M + owner | 179 | DONE (committed on main as 3063894; `Scripts/verify.sh` passed), owner checks pending | [SLN-357](https://linear.app/sebastianln/issue/SLN-357) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
