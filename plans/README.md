@@ -155,6 +155,8 @@ Each plan has a Linear issue in workspace SebastianLN, project Hugo (team key `S
 | 174 | Move the SwiftData store into an App Group container | P2 | L + owner | — | DONE, owner checks pending | [SLN-350](https://linear.app/sebastianln/issue/SLN-350) |
 | 175 | Add the first widget: a small home screen widget for this month's progress | P2 | L + owner | 174 | DONE (Revision 1), owner checks pending | [SLN-351](https://linear.app/sebastianln/issue/SLN-351) |
 | 176 | Remove the minute interval setting and use the duration dial in Edit Entry and the plan form | P3 | M + owner | — | DONE | [SLN-352](https://linear.app/sebastianln/issue/SLN-352) |
+| 177 | Stop sync merges from deleting tied placeholder reports and from looping on carried-in entries | P2 | M + owner | — | TODO | [SLN-355](https://linear.app/sebastianln/issue/SLN-355) |
+| 178 | Stop pager swipes from re-rendering every loaded Service Year and Planner page | P2 | M | — | TODO | [SLN-354](https://linear.app/sebastianln/issue/SLN-354) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
@@ -312,7 +314,26 @@ Found while planning 060–066 (2026-11-03), not planned:
 * **Write-only report fields** (planned as 116). `SubmittedReport.categories`, the carried and rounded seconds, `fieldServiceSeconds` and `roundingRuleRaw` are written on every submission but read only by migrations. Stop writing them only after confirming that no supported build reads them through CloudKit (see plan 065).
 * Plans 124–126 (SLN-156, 2026-11-16, planned at `9d5a547`) record school credit such as Pioneer Service School. They run strictly in order: 124 adds schema V14 and the `School` catalog, 125 counts the credit and sends it on the report, 126 adds the Year tab UI. Before a TestFlight build ships V14, the owner deploys `CD_SchoolCredit` and `CD_SubmittedReport.CD_schoolCreditHours` to CloudKit Production.
 
+## Audit of 2026-12-10: findings not yet planned
+
+Confirmed findings from the `81de2c6` audit. Plans 177 and 178 cover the sync merges and the pagers. The items below are Small work under AGENTS.md section 9, so they get direct commits, not plans.
+
+* **Entries logged just after midnight land in the future.** With no start time, `AddEntryFormModel.inferredTime` takes now minus the duration, and `combinedDate` puts that hour on today's date: 2 hours logged at 00:10 becomes today 22:15. Clamp it to between the start of the day and now.
+* **No failure tests for `FileStoreCopier.verifyCopy`.** It is the only check before the legacy store is deleted, and `StoreRelocatorTests` replaces it with stubs. Test a missing destination file, a different size, a flipped byte, and a missing `-wal`, `-shm` or support file.
+* **Closures in the focused menu-command value.** `AppCommandActions` (`HugoCommands.swift`) holds four closures, and `AppRootView` rebuilds it on every body pass. The swiftui-specialist `environment.md` forbids closures in a `FocusedValueKey`.
+* **The widget is outside the lint gate.** `Scripts/verify.sh` and the pre-commit hook lint `Hugo` and `HugoTests` only, not `HugoWidget`.
+* **A double tap on Save can insert two entries.** `AddEntryView.submit()` has no guard against a second call. Check on device.
+* **Small rule slips.** `EntryContextMenu` reads `entry.tracker` for Duplicate. `SymbolSet` imports SwiftUI without using it. `WidgetSettings` imports SwiftData for one version string. The Buffer rule `includeBuffer ? extraHours : 0` is written in both `WidgetSettings` and `OverviewView`.
+* **Day grouping in the Overview view.** `OverviewListView` groups and sorts entries by day in a computed property with `Calendar.current`, and no unit test covers it. Move it into Domain with an injected calendar.
+* **CONTEXT.md is missing terms.** Duration dial, typed duration, month progress, widget settings and the secret accent.
+* **Direction ideas.** In this order: suggestion pills in Add Entry for the selected day's open plans (the seeds in `AddEntryFormModel` and `PlanLogSeed` already exist, but the + button, the plus tab and the month card open a bare `AddEntryView()`); a report reminder notification, off by default (`ReportReminderSchedule` has the due-month logic); Lock Screen accessory families for the month progress widget; removing the General settings page, which holds one row since plan 176 (the owner decides). Export as CSV stays an idea.
+
 ## Findings considered and rejected
+
+* **The store move deleting an unmarked App Group store** (2026-12-10): `abandonCopy()` deletes group files that have no marker. But the App Group entitlement (`f5b2c40`, 2026-11-27) is newer than the last `testflight` build, so no shipped build wrote an unmarked store there. Only Hugo Dev did, and its data came back from CloudKit.
+* **The widget reloading on every save** (2026-12-10): saves change what the widget shows, and reloads made while the app is in the foreground do not count against the WidgetKit budget.
+* **Creating form models in `State(initialValue:)` inside `init`** (2026-12-10): the standard pattern, with negligible cost.
+* **Unfiltered submission, category and school credit queries on each year page** (2026-12-10): tens of rows. Revisit only if profiling shows it.
 
 * **A gray sidebar capsule with a mint label** (2026-11-26): SwiftUI's `TabView` sidebar has no API for the selected row's style, and the label is always white. Only UIKit's `UITabSidebarItem` on the `UITabBarController` that SwiftUI creates could do it, which breaks the SwiftUI-only rule and could break with any iOS update. Plan 163 Revision 1 uses a neutral gray capsule instead.
 * **Help as a submenu of Submit Report's More menu** (2026-11-18): older users would not find the rounding help behind the ellipsis. Plan 130 puts a separate question mark next to the send button instead.
