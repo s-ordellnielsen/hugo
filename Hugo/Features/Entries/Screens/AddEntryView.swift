@@ -7,7 +7,6 @@ struct AddEntryView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The sheet height before the form's content is measured.
     private static let estimatedSheetHeight: CGFloat = 640
@@ -73,7 +72,7 @@ struct AddEntryView: View {
                 }
                 if form.showsBibleStudies {
                     Section {
-                        bibleStudiesRow
+                        BibleStudiesRow(count: $form.bibleStudies)
                     }
                 }
             }
@@ -162,72 +161,6 @@ struct AddEntryView: View {
                 Image(systemName: "circle").foregroundStyle(style)
             }
         }
-    }
-
-    /// A plain button while there are no Bible studies, since one is by far
-    /// the most common count. Once there is one, a stepper adds more or
-    /// takes the last one away.
-    @ViewBuilder
-    private var bibleStudiesRow: some View {
-        // One row, so the two states can transition into each other.
-        ZStack {
-            if form.bibleStudies == 0 {
-                Button {
-                    changeBibleStudies(form.incrementBibleStudies, swapsRow: true)
-                } label: {
-                    Label {
-                        Text("entry.biblestudies.add.label").foregroundStyle(.primary)
-                    } icon: {
-                        Image(systemName: "plus.circle.fill")
-                            .foregroundStyle(.primary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .transition(.blurReplace)
-            } else {
-                Stepper(
-                    onIncrement: { changeBibleStudies(form.incrementBibleStudies) },
-                    onDecrement: { changeBibleStudies(form.decrementBibleStudies, swapsRow: form.bibleStudies == 1) }
-                ) {
-                    HStack {
-                        Label {
-                            Text("entry.biblestudies.label")
-                        } icon: {
-                            Image(systemName: "book.fill").foregroundStyle(.primary)
-                        }
-                        Spacer()
-                        Text(form.bibleStudies, format: .number)
-                            .foregroundStyle(.secondary)
-                            .contentTransition(.numericText(value: Double(form.bibleStudies)))
-                    }
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("entry.biblestudies.label")
-                .accessibilityValue(Text(form.bibleStudies, format: .number))
-                .accessibilityAdjustableAction { direction in
-                    switch direction {
-                    case .increment: changeBibleStudies(form.incrementBibleStudies)
-                    case .decrement: changeBibleStudies(form.decrementBibleStudies, swapsRow: form.bibleStudies == 1)
-                    @unknown default: break
-                    }
-                }
-                .transition(.blurReplace)
-            }
-        }
-        .sensoryFeedback(trigger: form.bibleStudies) { old, new in
-            new > old ? .increase : .decrease
-        }
-    }
-
-    /// Animates the change. The button and the stepper are separate rows, so
-    /// the swap between them animates only when the change itself does.
-    /// `swapsRow` is true when the change swaps the button and the stepper.
-    /// That swap uses the quick animation, so the blur clears at once.
-    private func changeBibleStudies(_ change: () -> Void, swapsRow: Bool = false) {
-        let animation = swapsRow ? Motion.feedback : Motion.value
-        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : animation, change)
     }
 
     @ViewBuilder

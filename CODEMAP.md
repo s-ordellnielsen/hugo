@@ -33,7 +33,7 @@ Tests: `HugoTests/Domain/`.
 ## Features/Categories
 
 Add, edit, delete and pick categories, plus the Default category. The persisted model is `Tracker`.
-- `AddCategoryView`, `CategoryDetailView`, `CategoryListView` (Screens). `CategoryPicker` (Screens) is the sheet version and `CategoryPickerList` (Screens) is the pushable list inside it. Entries push the list; Planner and Edit Entry use the sheet.
+- `AddCategoryView`, `CategoryDetailView`, `CategoryListView` (Screens). `CategoryPicker` (Screens) is the sheet version and `CategoryPickerList` (Screens) is the pushable list inside it. Entries (Add and Edit) push the list; Planner uses the sheet.
 - `CategoryDeletionService`, `DefaultCategoryService` (Services). The latter also migrates the old per-category default flag.
 - `DefaultCategory`, `CategoryName` (Domain). `DefaultCategoryDefinition` defines the seeded Field Service category.
 - `CategoryColorPreset` (Domain) lists Category color choices. `TrackerCategoryColor.swift` extends `Tracker` with `setCategoryColor`.
@@ -45,7 +45,7 @@ Tests: `HugoTests/Features/Categories/`.
 Add, view and edit Entries. Read an entry's category through `entry.resolvedCategory()` in `EntryCategory.swift`, never `entry.tracker`.
 - `AddEntryFormModel` (State) holds the add and edit form workflow.
 - `AddEntryView`, `EntryDetailView`, `EntryTimePickerView` (Screens).
-- `EntryRow`, `DurationInput`, `DurationDial`, `DurationReadout`, `EntryContextMenu` (Views). `DurationInput` (typing), `DurationDial` (swipe area, hold to zoom), `DurationDialTicks` (tick drawing) and `DurationReadout` (hours and minutes) are the duration control in Add Entry, Edit Entry and the Planner's plan form.
+- `EntryRow`, `BibleStudiesRow` (button that becomes a stepper, shared by Add and Edit Entry), `DurationInput`, `DurationDial`, `DurationReadout`, `EntryContextMenu` (Views). `DurationInput` (typing), `DurationDial` (swipe area, hold to zoom), `DurationDialTicks` (tick drawing) and `DurationReadout` (hours and minutes) are the duration control in Add Entry, Edit Entry and the Planner's plan form.
 - `EntryCategory` (Domain) resolves the Category snapshot. `BibleStudiesRule`, `CategoryTotals` (Domain). `DurationDialScale` (anchored offset-to-minutes mapping, zoom and tick math) and `TypedDuration` (digit entry) (Domain).
 Terms: Entry, Category snapshot, Untracked entry, Logged time.
 Tests: `HugoTests/Features/Entries/`.

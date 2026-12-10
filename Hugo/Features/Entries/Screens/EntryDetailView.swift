@@ -4,8 +4,8 @@ import SwiftUI
 struct EntryDetailView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     var entry: Entry
-    @State var selectTrackerIsPresented: Bool = false
 
     @State private var deleteConfirmationShown: Bool = false
     @State private var deletionError: String?
@@ -28,8 +28,34 @@ struct EntryDetailView: View {
                 }
 
                 Section {
-                    DatePicker(selection: $entry.date) {
+                    DatePicker(
+                        selection: $entry.date, in: ...max(Date.now, entry.date),
+                        displayedComponents: .date
+                    ) {
                         Label("entry.date.label", systemImage: "calendar")
+                    }
+                    DatePicker(
+                        selection: $entry.date, displayedComponents: .hourAndMinute
+                    ) {
+                        Label("entry.time.label", systemImage: "clock")
+                    }
+                }
+
+                Section("entry.category.label") {
+                    // Pushed, not a second sheet, so choosing a category does
+                    // not lay out two sheets at once. The link draws the chevron.
+                    NavigationLink {
+                        CategoryPickerList(
+                            selection: Binding(
+                                get: { entry.tracker },
+                                set: { newValue in
+                                    entry.tracker = newValue
+                                    entry.refreshStoredTracker()
+                                }
+                            )
+                        )
+                    } label: {
+                        categoryLabel
                     }
                 }
 
@@ -37,30 +63,19 @@ struct EntryDetailView: View {
                     categoryAllows: category.allowsBibleStudies, count: entry.bibleStudies)
                 {
                     Section {
-                        Stepper(
-                            onIncrement: incrementBibleStudies,
-                            onDecrement: decrementBibleStudies
-                        ) {
-                            Label(
-                                "entry.biblestudies.count.label.\(entry.bibleStudies)",
-                                systemImage: "book"
-                            )
-                        }
+                        BibleStudiesRow(count: $entry.bibleStudies)
                     }
                 }
             }
             .contentMargins(.top, 0, for: .scrollContent)
             .toolbar {
-                ToolbarItem {
-                    Menu {
-                        Button("entry.action.tracker.change", systemImage: "checklist") {
-                            selectTrackerIsPresented = true
-                        }
-                        Button("entry.delete.label", systemImage: "trash", role: .destructive) {
-                            deleteConfirmationShown = true
-                        }
-                    } label: {
-                        Label("common.more", systemImage: "ellipsis")
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("navigation.done", systemImage: "checkmark") { dismiss() }
+                        .keyboardShortcut(.defaultAction)
+                }
+                ToolbarItem(placement: .secondaryAction) {
+                    Button("entry.delete.label", systemImage: "trash", role: .destructive) {
+                        deleteConfirmationShown = true
                     }
                     .confirmationDialog(
                         "entry.delete.confirmation.label",
@@ -81,18 +96,6 @@ struct EntryDetailView: View {
                         Text("entry.delete.confirmation.message")
                     }
                 }
-            }
-            .sheet(isPresented: $selectTrackerIsPresented) {
-                CategoryPicker(
-                    selection: Binding(
-                        get: { entry.tracker },
-                        set: { newValue in
-                            entry.tracker = newValue
-                            entry.refreshStoredTracker()
-                        }
-                    )
-                )
-                .presentationDetents([.medium, .large])
             }
             .errorAlert(message: $deletionError)
         }
@@ -119,16 +122,18 @@ struct EntryDetailView: View {
         .padding(.bottom, HugoLayout.Spacing.compact)
     }
 
-    private func incrementBibleStudies() {
-        entry.bibleStudies += 1
-    }
-
-    private func decrementBibleStudies() {
-        if entry.bibleStudies == 0 {
-            return
+    /// The category in its color. With Increase Contrast on, the name stays
+    /// in the normal text color and only the icon is tinted.
+    private var categoryLabel: some View {
+        let category = entry.resolvedCategory()
+        let style = CategoryColorStyle(category.color)
+        let nameStyle =
+            colorSchemeContrast == .increased ? AnyShapeStyle(.primary) : AnyShapeStyle(style)
+        return Label {
+            Text(category.name).foregroundStyle(nameStyle)
+        } icon: {
+            Image(systemName: category.iconName).foregroundStyle(style)
         }
-
-        entry.bibleStudies -= 1
     }
 }
 
