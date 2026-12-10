@@ -161,6 +161,26 @@ Classify every request before starting, and name the tier in one line. Move up a
 
 The process rules for each tier (executors, review, revisions, delegation) are in the `workflow-tiers` memory.
 
+## 10. Skills
+
+Load a matching skill before starting the work it covers. Do not wait to be asked. `/improve`, `/ship` and `/steward` are the exceptions and need an explicit request.
+
+| Work | Skill |
+| --- | --- |
+| Any SwiftUI view, list, navigation, `@Observable` state, localization | `swiftui-specialist` |
+| Any Swift code, especially concurrency, actors, `@MainActor`, Sendable errors | `write-swift` |
+| A bug, crash, hang or slow screen | `diagnosing-bugs`, then `xctrace` for device profiling |
+| Checking a UI change on the simulator or device | `device-interaction`, `run` |
+| A new domain term, `CONTEXT.md` or an ADR | `domain-modeling` |
+| Deciding where a new type, seam or module goes | `codebase-design` |
+| Widget or Shortcuts intents | `app-intents-specialist` |
+| iPad layout or window resizing | `app-resizability` |
+| Motion in `DesignSystem/Motion` | `find-animation-opportunities` |
+| Leftover XCTest or new test structure | `modernize-tests` |
+| After finishing a change | `simplify`, and `code-review` for Large work |
+
+Subagents differ. `plan-executor` has no `Skill` tool, so it cannot load any of these. When `plan-writer` writes a plan, it loads the skills that fit the work and copies the rules that apply into the plan as concrete instructions. The executor then follows the plan alone.
+
 ## Final repository conventions
 
 * Put new code where section 7 says. Do not add catch-all folders; generic UI goes in `Hugo/DesignSystem` under its admission rule.
