@@ -37,7 +37,7 @@ struct HelpView: View {
 
     /// Side margins narrow at accessibility text sizes, so more words fit on a line.
     private var sideMargin: CGFloat {
-        dynamicTypeSize.isAccessibilitySize ? HugoLayout.Spacing.spacious : HugoLayout.Spacing.roomy
+        dynamicTypeSize.isAccessibilitySize ? HugoLayout.Spacing.spacious : HugoLayout.Spacing.card
     }
 
     private var loadID: String {

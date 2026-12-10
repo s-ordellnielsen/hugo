@@ -24,7 +24,7 @@ struct HelpCallout<Content: View>: View {
                         .frame(width: symbolWidth)
                         .accessibilityHidden(true)
 
-                    VStack(alignment: .leading, spacing: HugoLayout.Spacing.tight) {
+                    VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
                         Text(kind.title)
                             .font(.headline)
                         content.font(.body)
@@ -36,7 +36,7 @@ struct HelpCallout<Content: View>: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(HugoLayout.Spacing.roomy)
+        .padding(HugoLayout.Spacing.card)
         .background(
             Color(.secondarySystemGroupedBackground),
             in: .rect(cornerRadius: HugoLayout.CornerRadius.compactCard)

@@ -3,12 +3,29 @@ import SwiftUI
 /// A parsed help page: the page title, then each section. The screen owns the
 /// scroll view and reads `titleHeight` to know when the title has scrolled
 /// under the navigation bar.
+/// Spacing of a help page. Articles are read, not scanned, so they get more
+/// room than a list or a form.
+private enum HelpSpacing {
+    /// Between the page title and the first section.
+    static let belowTitle = HugoLayout.Spacing.section + HugoLayout.Spacing.compact
+    /// Between two sections.
+    static let betweenSections = HugoLayout.Spacing.section + HugoLayout.Spacing.regular
+    /// Between blocks of a section, and between a heading and its first block.
+    static let betweenBlocks = HugoLayout.Spacing.spacious
+    /// Extra room above and below a card, so it stands apart from the text.
+    static let aroundCard = HugoLayout.Spacing.compact
+    /// Extra leading between the lines of a paragraph.
+    static let betweenLines = HugoLayout.Spacing.tight / 2
+    /// Between the items of a list.
+    static let betweenListItems = HugoLayout.Spacing.regular
+}
+
 struct HelpDocumentView: View {
     let document: HelpDocument
     @Binding var titleHeight: CGFloat
 
     var body: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.section) {
+        VStack(alignment: .leading, spacing: HelpSpacing.belowTitle) {
             if let title = document.title {
                 Text(title)
                     .font(.system(.largeTitle, design: .serif, weight: .bold))
@@ -21,7 +38,7 @@ struct HelpDocumentView: View {
                     }
             }
 
-            VStack(alignment: .leading, spacing: HugoLayout.Spacing.section) {
+            VStack(alignment: .leading, spacing: HelpSpacing.betweenSections) {
                 ForEach(Array(document.sections.enumerated()), id: \.element.id) { offset, section in
                     HelpSectionView(section: section, hasLead: offset == 0)
                 }
@@ -36,7 +53,7 @@ private struct HelpSectionView: View {
     let hasLead: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.regular) {
+        VStack(alignment: .leading, spacing: HelpSpacing.betweenBlocks) {
             if let heading = section.heading {
                 Text(heading)
                     .font(.system(.title2, design: .serif, weight: .bold))
@@ -68,7 +85,7 @@ private struct HelpBlockView: View {
                 .font(.system(.title3, design: .serif, weight: .bold))
                 .accessibilityAddTraits(.isHeader)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, HugoLayout.Spacing.compact)
+                .padding(.top, HugoLayout.Spacing.regular)
 
         case .list(_, let ordered, let startIndex, let items):
             HelpListView(ordered: ordered, startIndex: startIndex, items: items)
@@ -77,11 +94,13 @@ private struct HelpBlockView: View {
             HelpCallout {
                 HelpBlocksView(blocks: blocks)
             }
+            .padding(.vertical, HelpSpacing.aroundCard)
 
         case .alert(_, let kind, let blocks):
             HelpCallout(kind: kind) {
                 HelpBlocksView(blocks: blocks)
             }
+            .padding(.vertical, HelpSpacing.aroundCard)
 
         case .divider:
             Divider()
@@ -92,6 +111,7 @@ private struct HelpBlockView: View {
                 HelpRoundingExampleView(rule: rule, minutes: minutes)
             case .creditLimit:
                 HelpCreditLimitExampleView()
+                    .padding(.vertical, HelpSpacing.aroundCard)
             }
         }
     }
@@ -101,7 +121,7 @@ private struct HelpBlocksView: View {
     let blocks: [HelpBlock]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.regular) {
+        VStack(alignment: .leading, spacing: HelpSpacing.betweenBlocks) {
             ForEach(blocks) { block in
                 HelpBlockView(block: block)
             }
@@ -117,6 +137,7 @@ private struct HelpParagraphView: View {
         if isLead {
             Text(underliningLinks(in: text))
                 .font(.title3)
+                .lineSpacing(HelpSpacing.betweenLines)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 // Sets the lead apart from what follows it in the same section.
@@ -124,6 +145,7 @@ private struct HelpParagraphView: View {
         } else {
             Text(underliningLinks(in: text))
                 .font(.body)
+                .lineSpacing(HelpSpacing.betweenLines)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -145,7 +167,7 @@ private struct HelpListView: View {
     let items: [HelpListItem]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
+        VStack(alignment: .leading, spacing: HelpSpacing.betweenListItems) {
             ForEach(Array(items.enumerated()), id: \.element.id) { offset, item in
                 HStack(alignment: .firstTextBaseline, spacing: HugoLayout.Spacing.regular) {
                     if ordered {

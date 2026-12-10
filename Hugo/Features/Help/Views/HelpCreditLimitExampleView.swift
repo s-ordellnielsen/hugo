@@ -23,7 +23,7 @@ struct HelpCreditLimitExampleView: View {
 
     private func content(_ example: HelpCreditLimitExample) -> some View {
         HelpCallout {
-            VStack(alignment: .leading, spacing: HugoLayout.Spacing.regular) {
+            VStack(alignment: .leading, spacing: HugoLayout.Spacing.roomy) {
                 Text("help.example.credit.eyebrow")
                     .font(.caption.weight(.semibold))
                     .textCase(.uppercase)
@@ -60,7 +60,7 @@ struct HelpCreditLimitExampleView: View {
                     .font(.caption)
                 }
 
-                VStack(spacing: HugoLayout.Spacing.compact) {
+                VStack(spacing: HugoLayout.Spacing.regular) {
                     resultRow(
                         label: Text("year.header.counted.label"),
                         value: hoursText(example.countedSeconds),
