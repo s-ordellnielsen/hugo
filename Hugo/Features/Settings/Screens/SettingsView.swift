@@ -132,8 +132,11 @@ struct SettingsView: View {
                 }
             #endif
 
-            if let supportEmailURL = Self.supportEmailURL {
-                Section {
+            Section {
+                NavigationLink(destination: HelpArticleListView()) {
+                    Label("help.menu.label", systemImage: "questionmark.circle")
+                }
+                if let supportEmailURL = Self.supportEmailURL {
                     Button {
                         openURL(supportEmailURL)
                     } label: {

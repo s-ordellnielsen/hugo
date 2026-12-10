@@ -107,6 +107,10 @@ private struct PlannerPager: View {
         .scrollEdgeEffectHidden(!isScrolledFromTop, for: .top)
         .toolbar {
             ToolbarItem {
+                HelpMenu(articles: HelpArticle.planner)
+            }
+            ToolbarSpacer(.fixed)
+            ToolbarItem {
                 SettingsButton(sizeClass: .compact)
             }
         }

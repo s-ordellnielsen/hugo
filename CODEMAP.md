@@ -52,7 +52,7 @@ Tests: `HugoTests/Features/Entries/`.
 
 ## Features/Help
 
-In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`). `HelpArticle` (Domain), `HelpView` (Screens), `HelpMenu` (Views).
+In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`). `HelpArticle` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu` (Views).
 Tests: `HugoTests/Features/Help/`.
 
 ## Features/Onboarding

@@ -46,6 +46,9 @@ nonisolated enum HelpArticle: String, CaseIterable, Identifiable, Sendable {
     /// without a rule; the types explain the report's lines.
     static let submitReport: [HelpArticle] = [.roundingRules, .fieldServiceAndCredit]
 
+    /// The Planner tab: the target article explains the monthly target and the Buffer.
+    static let planner: [HelpArticle] = [.targetThisMonth]
+
     /// Settings > Report.
     static let reportSettings: [HelpArticle] = [.roundingRules]
 
