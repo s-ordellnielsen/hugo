@@ -16,6 +16,7 @@
 - **Category**: ui
 - **Planned at**: commit `5b890c0`, 2026-12-10
 - **Issue**: [SLN-356](https://linear.app/sebastianln/issue/SLN-356)
+- **Result**: DONE in fd3ba8a, 2026-12-10, owner checks pending. Deviations: the package swap is in the same commit as the code (neither builds alone); links are underlined, because the app tint is `.primary`; the lead paragraph gets `regular` extra bottom padding; the bundled-file test walks the app bundle instead of the source tree (the `#filePath` version hung in the simulator).
 
 ## Why this matters
 

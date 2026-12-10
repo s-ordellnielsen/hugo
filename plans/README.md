@@ -157,7 +157,7 @@ Each plan has a Linear issue in workspace SebastianLN, project Hugo (team key `S
 | 176 | Remove the minute interval setting and use the duration dial in Edit Entry and the plan form | P3 | M + owner | — | DONE | [SLN-352](https://linear.app/sebastianln/issue/SLN-352) |
 | 177 | Stop sync merges from deleting tied placeholder reports and from looping on carried-in entries | P2 | M + owner | — | TODO | [SLN-355](https://linear.app/sebastianln/issue/SLN-355) |
 | 178 | Stop pager swipes from re-rendering every loaded Service Year and Planner page | P2 | M | — | TODO | [SLN-354](https://linear.app/sebastianln/issue/SLN-354) |
-| 179 | Render help pages with Hugo's own Markdown renderer | P2 | M + owner | — | TODO | [SLN-356](https://linear.app/sebastianln/issue/SLN-356) |
+| 179 | Render help pages with Hugo's own Markdown renderer | P2 | M + owner | — | DONE (committed on main as fd3ba8a; `Scripts/verify.sh` passed), owner checks pending | [SLN-356](https://linear.app/sebastianln/issue/SLN-356) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
