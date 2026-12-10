@@ -19,6 +19,8 @@ nonisolated struct YearlyGoalProgress: Equatable, Sendable {
     let scaleEndMonth: YearMonth?
     /// True once the year's last month is over.
     let isYearOver: Bool
+    /// Months of the year that are not over, counting the current one. Zero once the year is over.
+    let monthsLeft: Int
 
     /// One month on the year detail screen.
     struct Month: Identifiable, Equatable, Sendable {
@@ -47,6 +49,9 @@ nonisolated struct YearlyGoalProgress: Equatable, Sendable {
         return min(max(creditedSeconds / scaleEndSeconds, 0), 1)
     }
 
+    /// True when there is a bar to draw: the year has started and the scale is above zero.
+    var hasGoalBar: Bool { fillFraction != nil && scaleEndSeconds != nil && scaleEndMonth != nil }
+
     /// Where "Target today" sits on the scale, from 0 to 1. Nil before the
     /// year starts and once it is over, because a finished year has no today.
     var markerFraction: Double? {
@@ -55,6 +60,18 @@ nonisolated struct YearlyGoalProgress: Equatable, Sendable {
     }
 
     var isOnTrack: Bool { abs(differenceSeconds ?? 0) < Self.differenceThreshold }
+
+    /// Counted time still missing from the yearly goal. Zero once the goal is met.
+    var remainingSeconds: TimeInterval { max(yearlyGoalSeconds - creditedSeconds, 0) }
+
+    /// Counted time per month, from now on, that reaches the yearly goal. The
+    /// missing time is spread evenly over the months left, including the
+    /// current one, and rounded up to a whole minute. Nil when the goal is
+    /// met or no month is left.
+    var neededPerMonthSeconds: TimeInterval? {
+        guard monthsLeft > 0, remainingSeconds > 0 else { return nil }
+        return (remainingSeconds / Double(monthsLeft) / 60).rounded(.up) * 60
+    }
 
     /// Nil when the status has no yearly goal.
     static func make(
@@ -106,7 +123,8 @@ nonisolated struct YearlyGoalProgress: Equatable, Sendable {
             months: months,
             scaleEndSeconds: scaleEndSeconds,
             scaleEndMonth: scaleEndMonth,
-            isYearOver: isYearOver)
+            isYearOver: isYearOver,
+            monthsLeft: report.months.count { $0.id >= current })
     }
 
     /// How much of the current month's goal is expected by `now`: today's day
@@ -136,5 +154,30 @@ extension YearlyGoalProgress {
         return String(
             localized: "year.header.behind", defaultValue: "\(amount) behind",
             comment: "Counted time is behind the expected time. The argument is a duration such as 3 hours.")
+    }
+}
+
+extension YearlyGoalProgress {
+    /// What VoiceOver reads for the goal bar: the counted time against the
+    /// scale, then the pace. The bar's drawing is hidden from VoiceOver.
+    var spokenSummary: String {
+        let spoken = ServiceDurationFormatter.hoursString(from: creditedSeconds)
+        if let scaleEndSeconds, let scaleEndMonth {
+            let goal = ServiceDurationFormatter.hoursString(from: scaleEndSeconds)
+            let month = scaleEndMonth.monthName()
+            let pace = paceSentence ?? ""
+            return String(
+                localized: "year.header.a11y.goalBar",
+                defaultValue: "Counted toward yearly goal: \(spoken) of \(goal) by the end of \(month). \(pace)",
+                comment:
+                    "Spoken summary of the year header with its goal bar. Arguments: the counted time, the goal by the end of the month, the month's name, and whether the user is ahead, behind or on pace."
+            )
+        }
+        return String(
+            localized: "year.header.a11y.label",
+            defaultValue: "Counted toward yearly goal: \(spoken). \(paceSentence ?? "")",
+            comment:
+                "Spoken summary of the year header. The first argument is the counted time, the second is whether the user is ahead, behind or on pace."
+        )
     }
 }

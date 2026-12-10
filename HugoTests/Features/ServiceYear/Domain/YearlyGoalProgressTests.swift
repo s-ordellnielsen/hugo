@@ -268,6 +268,50 @@ struct YearlyGoalProgressTests {
         #expect(!october.showsTotal)
     }
 
+    @Test
+    func neededPerMonthSpreadsTheMissingTimeOverTheMonthsLeftIncludingThisOne() {
+        let progress = makeProgress(entries: septemberAndOctober(), now: date(2026, 11, 15, hour: 12))
+        #expect(progress.monthsLeft == 10)
+        #expect(progress.remainingSeconds == TimeInterval(500 * 3_600))
+        #expect(progress.neededPerMonthSeconds == TimeInterval(50 * 3_600))
+    }
+
+    @Test
+    func neededPerMonthBeforeTheYearStartsCoversAllTwelveMonths() {
+        let progress = makeProgress(entries: [], now: date(2026, 8, 15))
+        #expect(progress.monthsLeft == 12)
+        #expect(progress.neededPerMonthSeconds == TimeInterval(50 * 3_600))
+    }
+
+    @Test
+    func neededPerMonthRoundsUpToTheNextMinute() {
+        let entries = [Entry(date: date(2026, 9, 1), duration: 600 * 3_600 - 1, tracker: main)]
+        let progress = makeProgress(entries: entries, now: date(2026, 11, 15, hour: 12))
+        #expect(progress.neededPerMonthSeconds == 60)
+    }
+
+    @Test
+    func neededPerMonthIsNilOnceTheGoalIsMet() {
+        let entries = [Entry(date: date(2026, 9, 1), duration: 600 * 3_600, tracker: main)]
+        let progress = makeProgress(entries: entries, now: date(2026, 11, 15, hour: 12))
+        #expect(progress.remainingSeconds == 0)
+        #expect(progress.neededPerMonthSeconds == nil)
+    }
+
+    @Test
+    func neededPerMonthIsNilOnceTheYearIsOver() {
+        let progress = makeProgress(entries: septemberAndOctober(), now: date(2028, 1, 15))
+        #expect(progress.monthsLeft == 0)
+        #expect(progress.neededPerMonthSeconds == nil)
+    }
+
+    @Test
+    func neededPerMonthDoesNotDependOnTheBuffer() {
+        let now = date(2026, 11, 15, hour: 12)
+        let buffered = makeProgress(entries: septemberAndOctober(), now: now, bufferSeconds: 5 * 3_600)
+        #expect(buffered.neededPerMonthSeconds == TimeInterval(50 * 3_600))
+    }
+
     private func septemberAndOctober() -> [Entry] {
         [
             Entry(date: date(2026, 9, 1), duration: 50 * 3_600, tracker: main),

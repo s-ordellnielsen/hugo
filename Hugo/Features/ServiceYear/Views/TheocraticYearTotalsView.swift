@@ -44,32 +44,9 @@ struct TheocraticYearTotalsView: View {
                 .foregroundStyle(.secondary)
             }
 
-            if let progress, let fillFraction = progress.fillFraction,
-                let scaleEndSeconds = progress.scaleEndSeconds, let scaleEndMonth = progress.scaleEndMonth
-            {
-                VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
-                    MarkedProgressBar(
-                        filled: fillFraction,
-                        marker: progress.markerFraction,
-                        trackColor: .hugoLightTrack
-                    ) {
-                        Text("year.goalBar.marker")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                    if let paceSentence = progress.paceSentence {
-                        Text(paceSentence)
-                            .font(.subheadline)
-                            .fontWeight(.semibold)
-                    }
-                    Text(
-                        "year.goalBar.scaleEnd.\(ServiceDurationFormatter.hoursString(from: scaleEndSeconds)).\(scaleEndMonth.monthName())"
-                    )
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.top, HugoLayout.Spacing.compact)
+            if let progress, progress.hasGoalBar {
+                YearGoalBarView(progress: progress, showsPace: true)
+                    .padding(.top, HugoLayout.Spacing.compact)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -102,25 +79,7 @@ struct TheocraticYearTotalsView: View {
     }
 
     private var accessibilityLabelText: String {
-        let spoken = ServiceDurationFormatter.hoursString(from: primarySeconds)
-        guard let progress else { return spoken }
-        if let scaleEndSeconds = progress.scaleEndSeconds, let scaleEndMonth = progress.scaleEndMonth {
-            let goal = ServiceDurationFormatter.hoursString(from: scaleEndSeconds)
-            let month = scaleEndMonth.monthName()
-            let pace = progress.paceSentence ?? ""
-            return String(
-                localized: "year.header.a11y.goalBar",
-                defaultValue: "Counted toward yearly goal: \(spoken) of \(goal) by the end of \(month). \(pace)",
-                comment:
-                    "Spoken summary of the year header with its goal bar. Arguments: the counted time, the goal by the end of the month, the month's name, and whether the user is ahead, behind or on pace."
-            )
-        }
-        return String(
-            localized: "year.header.a11y.label",
-            defaultValue: "Counted toward yearly goal: \(spoken). \(progress.paceSentence ?? "")",
-            comment:
-                "Spoken summary of the year header. The first argument is the counted time, the second is whether the user is ahead, behind or on pace."
-        )
+        progress?.spokenSummary ?? ServiceDurationFormatter.hoursString(from: primarySeconds)
     }
 }
 

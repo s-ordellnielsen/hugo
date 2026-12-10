@@ -396,6 +396,25 @@ struct TheocraticYearReportBuilderTests {
         #expect(report.totalSeconds == 5_400)
     }
 
+    @Test
+    func categoryTotalsSumTheYearLongestFirst() {
+        let field = Tracker(name: "Field Service", type: .main, iconName: "figure.walk")
+        let bethel = Tracker(name: "Bethel", type: .separate, iconName: "building")
+        let report = makeReport(entries: [
+            Entry(date: date(2026, 9, 1), duration: 3_600, tracker: field),
+            Entry(date: date(2026, 9, 2), duration: 7_200, tracker: bethel),
+            Entry(date: date(2026, 10, 3), duration: 7_200, tracker: field),
+        ])
+        let totals = report.categoryTotals
+        #expect(totals.map(\.name) == ["Field Service", "Bethel"])
+        #expect(totals.map(\.duration) == [10_800, 7_200])
+    }
+
+    @Test
+    func categoryTotalsAreEmptyForAnEmptyYear() {
+        #expect(makeReport(entries: []).categoryTotals.isEmpty)
+    }
+
     private func makeReport(entries: [Entry]) -> TheocraticYearReport {
         makeReport(for: TheocraticYear(startYear: 2026), entries: entries, now: date(2026, 10, 15))
     }

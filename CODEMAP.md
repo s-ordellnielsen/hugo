@@ -108,10 +108,11 @@ Tests: `HugoTests/Features/SchoolCredits/`.
 
 The Service Year tab and the theocratic year logic.
 - `TheocraticYear` (Domain) is the only place for theocratic year date logic.
-- `TheocraticYearReportBuilder`, `TheocraticYearReport` (Domain) aggregate months for a year.
-- `YearlyGoalRule`, `YearlyGoalProgress` (Domain) apply the Credit allowance to the Yearly goal.
+- `TheocraticYearReportBuilder`, `TheocraticYearReport` (Domain) aggregate months for a year. `TheocraticYearReport.categoryTotals` sums categories over the year.
+- `YearDetailMonthLine` (Domain) is one month row on the year details screen.
+- `YearlyGoalRule`, `YearlyGoalProgress` (Domain) apply the Credit allowance to the Yearly goal and work out the time needed each month.
 - `ServiceYearView`, `ServiceYearDetailView`, `MonthDetailView` (Screens).
-- `ServiceYearMonthRow`, `TheocraticYearPicker` (Views).
+- `ServiceYearMonthRow`, `TheocraticYearPicker`, `YearGoalBarView`, `YearMonthChartView` (Views).
 Terms: Theocratic year, Year total, Counted time, Credit allowance, Yearly goal, Expected time.
 Tests: `HugoTests/Features/ServiceYear/`.
 

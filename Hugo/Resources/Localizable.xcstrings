@@ -6814,70 +6814,87 @@
         }
       }
     },
-    "year.detail.credited" : {
-      "comment" : "Row label on the year details screen: time that counts toward the yearly goal.",
+    "year.detail.hero.counted.%@" : {
+      "comment" : "Headline label on the year details screen under the counted time. The argument is the yearly goal, such as 600 hours.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tæller med mod målet"
+            "value" : "Tæller med mod dit mål på %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Counted toward goal"
+            "value" : "Counted toward your goal of %@"
           }
         }
       }
     },
-    "year.detail.difference" : {
-      "comment" : "Row label on the year details screen: how far ahead or behind pace the user is.",
+    "year.detail.neededPerMonth" : {
+      "comment" : "Row label on the year details screen: the time to count each month from now on to reach the yearly goal.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sammenlignet med tempo"
+            "value" : "Nødvendigt hver måned fra nu"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compared to pace"
+            "value" : "Needed each month from now"
           }
         }
       }
     },
-    "year.detail.expected" : {
-      "comment" : "Row label on the year details screen: time expected by today to be on pace.",
+    "year.detail.neededPerMonth.info" : {
+      "comment" : "Text of the popover opened by the info button next to the time needed each month on the year details screen. Explains how the figure is worked out.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forventet indtil nu"
+            "value" : "Den tid, der mangler, fordelt jævnt over årets resterende måneder, denne måned med"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expected so far"
+            "value" : "The time still missing, spread evenly over the months left in the year, including this one"
           }
         }
       }
     },
-    "year.detail.goal" : {
-      "comment" : "Row label on the year details screen: the yearly goal in hours.",
+    "year.detail.neededPerMonth.info.a11y" : {
+      "comment" : "Accessibility label of the info button next to the time needed each month on the year details screen.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mål"
+            "value" : "Mere om dette tal"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Goal"
+            "value" : "More about this figure"
+          }
+        }
+      }
+    },
+    "year.detail.remaining" : {
+      "comment" : "Row label on the year details screen: the counted time still missing to reach the yearly goal.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mangler endnu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still to go"
           }
         }
       }
@@ -6895,6 +6912,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "School credit"
+          }
+        }
+      }
+    },
+    "year.detail.section.categories" : {
+      "comment" : "Section header on the year details screen for the logged time per category over the whole year.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efter kategori"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By category"
           }
         }
       }
@@ -7014,6 +7048,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Target today"
+          }
+        }
+      }
+    },
+    "year.goalBar.marker.%@" : {
+      "comment" : "Label of the marker on the year details goal bar: the time expected by today. The argument is a duration such as 125 hours.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mål i dag · %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target today · %@"
           }
         }
       }

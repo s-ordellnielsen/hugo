@@ -55,7 +55,7 @@ struct ServiceYearPageView: View {
             VStack(spacing: HugoLayout.Spacing.card) {
                 if report.hasEntries {
                     NavigationLink {
-                        ServiceYearDetailView(report: report, progress: progress)
+                        ServiceYearDetailView(report: report, progress: progress, schoolCredits: creditsByMonth)
                     } label: {
                         TheocraticYearTotalsView(report: report, progress: progress)
                     }
