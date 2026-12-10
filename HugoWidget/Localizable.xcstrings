@@ -459,6 +459,7 @@
     },
     "widget.month.of.goal %lld" : {
       "comment" : "The Monthly goal under the widget's number. Argument: goal in hours.",
+      "extractionState" : "stale",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -476,6 +477,7 @@
     },
     "widget.month.of.planned %lld" : {
       "comment" : "The planned time under the widget's number when there is no Monthly goal. Argument: planned hours.",
+      "extractionState" : "stale",
       "localizations" : {
         "da" : {
           "stringUnit" : {
