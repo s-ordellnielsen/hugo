@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		E02102A4302624F200108377 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = E02102A3302624F200108377 /* MarkdownUI */; };
+		E02102A4302624F200108377 /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = E02102A3302624F200108377 /* Markdown */; };
 		E028BF5C2EB3A8DD0006B910 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E028BF5B2EB3A8DD0006B910 /* PrivacyInfo.xcprivacy */; };
 		E0F594AE30B99B6800027235 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0F594AD30B99B6800027235 /* WidgetKit.framework */; };
 		E0F594B030B99B6800027235 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E0F594AF30B99B6800027235 /* SwiftUI.framework */; };
@@ -173,7 +173,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E02102A4302624F200108377 /* MarkdownUI in Frameworks */,
+				E02102A4302624F200108377 /* Markdown in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -254,7 +254,7 @@
 			);
 			name = Hugo;
 			packageProductDependencies = (
-				E02102A3302624F200108377 /* MarkdownUI */,
+				E02102A3302624F200108377 /* Markdown */,
 			);
 			productName = Hugo;
 			productReference = E090544F2E91E99900254125 /* Hugo.app */;
@@ -338,7 +338,7 @@
 			mainGroup = E09054462E91E99900254125;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				E02102A2302624F200108377 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
+				E02102A2302624F200108377 /* XCRemoteSwiftPackageReference "swift-markdown" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E09054502E91E99900254125 /* Products */;
@@ -1050,21 +1050,21 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		E02102A2302624F200108377 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
+		E02102A2302624F200108377 /* XCRemoteSwiftPackageReference "swift-markdown" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/gonzalezreal/swift-markdown-ui";
+			repositoryURL = "https://github.com/swiftlang/swift-markdown";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.4.1;
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.9.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		E02102A3302624F200108377 /* MarkdownUI */ = {
+		E02102A3302624F200108377 /* Markdown */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E02102A2302624F200108377 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
-			productName = MarkdownUI;
+			package = E02102A2302624F200108377 /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

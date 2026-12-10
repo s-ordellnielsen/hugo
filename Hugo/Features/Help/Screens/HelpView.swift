@@ -5,14 +5,13 @@
 //  Created by Sebastian Nielsen on 07/08/2026.
 //
 
-import MarkdownUI
 import OSLog
 import SwiftUI
 
 struct HelpView: View {
     private enum ContentState {
         case loading
-        case loaded(content: String)
+        case loaded(document: HelpDocument)
         case unavailable
     }
 
@@ -30,7 +29,16 @@ struct HelpView: View {
     private let bundle: Bundle
     private let presentation: Presentation
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     @State private var state: ContentState = .loading
+    @State private var titleHeight: CGFloat = 0
+    @State private var showsBarTitle = false
+
+    /// Side margins narrow at accessibility text sizes, so more words fit on a line.
+    private var sideMargin: CGFloat {
+        dynamicTypeSize.isAccessibilitySize ? HugoLayout.Spacing.spacious : HugoLayout.Spacing.roomy
+    }
 
     private var loadID: String {
         "\(bundle.bundleURL.path)|\(resourceName)"
@@ -72,12 +80,8 @@ struct HelpView: View {
             case .loading:
                 ProgressView()
 
-            case .loaded(let content):
-                ScrollView {
-                    Markdown(content)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding()
-                }
+            case .loaded(let document):
+                loadedPage(document)
 
             case .unavailable:
                 ContentUnavailableView(
@@ -90,6 +94,29 @@ struct HelpView: View {
         .background(Color(.systemGroupedBackground))
         .task(id: loadID) {
             await loadContent()
+        }
+    }
+
+    @ViewBuilder
+    private func loadedPage(_ document: HelpDocument) -> some View {
+        let scrollView = ScrollView {
+            HelpDocumentView(document: document, titleHeight: $titleHeight)
+                .padding(.horizontal, sideMargin)
+                .padding(.vertical, HugoLayout.Spacing.regular)
+                .readableContentWidth()
+        }
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top > titleHeight
+        } action: { _, isPastTitle in
+            withAnimation(Motion.value) {
+                showsBarTitle = isPastTitle
+            }
+        }
+
+        if let title = document.title {
+            scrollView.editorialNavigationTitle(title, isVisible: showsBarTitle)
+        } else {
+            scrollView
         }
     }
 
@@ -113,17 +140,18 @@ struct HelpView: View {
         }
 
         do {
-            let content = try await Task.detached(priority: .utility) {
+            let document = try await Task.detached(priority: .utility) {
                 try Task.checkCancellation()
 
-                return try String(
+                let content = try String(
                     contentsOf: url,
                     encoding: .utf8
                 )
+                return HelpDocumentParser.parse(content)
             }.value
 
             try Task.checkCancellation()
-            state = .loaded(content: content)
+            state = .loaded(document: document)
         } catch is CancellationError {
             // The sheet was dismissed or its identity changed. Do nothing
         } catch {

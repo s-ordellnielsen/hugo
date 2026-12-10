@@ -52,7 +52,8 @@ Tests: `HugoTests/Features/Entries/`.
 
 ## Features/Help
 
-In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`). `HelpArticle` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu` (Views).
+In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`), parsed by swift-markdown and drawn with Hugo's own views. Supported syntax: `#` title, `##` and `###`, paragraphs, lists, bold, italic, code and links, `>` quotes as cards, and GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`).
+`HelpArticle`, `HelpDocument` (the parsed page) and `HelpDocumentParser` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu`, `HelpDocumentView` and `HelpCallout` (Views).
 Tests: `HugoTests/Features/Help/`.
 
 ## Features/Onboarding
@@ -151,7 +152,7 @@ Tests: `HugoTests/Features/Widget/`.
 | Change layout tokens | `Hugo/DesignSystem/Theme/Theme.swift` (`HugoLayout`) |
 | Add a preview fixture | `Hugo/PreviewSupport/ReportPreviewFixtures.swift`, or `PreviewModelContainer.swift` for stored data |
 | Add a test container or store | `HugoTests/TestSupport/InMemoryModelContainer.swift` |
-| Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/`, then `Hugo/Features/Help/Domain/HelpArticle.swift` |
+| Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift` |
 | Change user-facing strings | `Hugo/Resources/Localizable.xcstrings` |
 | Add a build flag | `Configuration/*.xcconfig` and the table in `README.md` |
 | Change what the widget shows | `Hugo/Features/Widget/Domain/MonthProgress.swift`, `HugoWidget/MonthProgressWidgetView.swift` |

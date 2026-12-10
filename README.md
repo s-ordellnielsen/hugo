@@ -71,6 +71,6 @@ All three schemes run the tests in the Debug configuration, because the tests us
 * `HugoTests` — domain, feature, persistence, and migration tests.
 * `Configuration` — project-only xcconfig and entitlement inputs; these are not app resources.
 
-The only Swift package dependency is MarkdownUI, used by the help screen.
+The only Swift package dependency is swift-markdown (Apple), which parses the help and legal pages.
 
 The UI uses **Category** terminology, while SwiftData persistence deliberately retains **Tracker** names and identities. Historical schema shapes are compatibility APIs and must not be edited casually; add a tested migration stage for future changes.

@@ -2,13 +2,12 @@
 
 Reports are always submitted in whole hours. If your monthly total time is not a whole number of hours, the rounding rule determines what happens to the remaining minutes.
 
-## Important
-
-Always enter and report your actual time in Hugo. Do **not** add or subtract minutes from the total before sending your report.
-
-Instead, select the rounding rule that applies to you and let Hugo calculate the submitted hours. Hugo keeps track of the actual time, the rounding adjustments, and any minutes transferred to the following month.
-
-If you adjust the total yourself, Hugo cannot distinguish those minutes from your actual time. This can cause your yearly totals to become inaccurate.
+> [!IMPORTANT]
+> Always enter and report your actual time in Hugo. Do **not** add or subtract minutes from the total before sending your report.
+>
+> Instead, select the rounding rule that applies to you and let Hugo calculate the submitted hours. Hugo keeps track of the actual time, the rounding adjustments, and any minutes transferred to the following month.
+>
+> If you adjust the total yourself, Hugo cannot distinguish those minutes from your actual time. This can cause your yearly totals to become inaccurate.
 
 ## What this means for you
 

@@ -2,13 +2,12 @@
 
 Rapporter indsendes altid i hele timer. Hvis dit samlede timetal for måneden ikke er et helt antal timer, bestemmer afrundingsreglen, hvad der sker med de resterende minutter.
 
-## Vigtigt
-
-Registrér og rapportér altid den tid, du faktisk har brugt, i Hugo. Du må **ikke lægge minutter til eller trække minutter fra det samlede timetal**, før du sender din rapport.
-
-Vælg i stedet den afrundingsregel, der gælder for dig, og lad Hugo beregne det antal timer, der skal indsendes. Hugo holder styr på den faktiske tid, afrundingsjusteringerne og eventuelle minutter, der overføres til den følgende måned.
-
-Hvis du selv justerer det samlede timetal, kan Hugo ikke skelne disse minutter fra din faktiske tid. Det kan medføre, at dine årstotaler bliver unøjagtige.
+> [!IMPORTANT]
+> Registrér og rapportér altid den tid, du faktisk har brugt, i Hugo. Du må **ikke lægge minutter til eller trække minutter fra det samlede timetal**, før du sender din rapport.
+>
+> Vælg i stedet den afrundingsregel, der gælder for dig, og lad Hugo beregne det antal timer, der skal indsendes. Hugo holder styr på den faktiske tid, afrundingsjusteringerne og eventuelle minutter, der overføres til den følgende måned.
+>
+> Hvis du selv justerer det samlede timetal, kan Hugo ikke skelne disse minutter fra din faktiske tid. Det kan medføre, at dine årstotaler bliver unøjagtige.
 
 ## Hvad betyder det for dig?
 
