@@ -107,9 +107,9 @@ struct PlannerMonthPage: View {
     /// Arrow keys move the highlight, ⌘← and ⌘→ change month, Return or Space
     /// opens the highlighted day (Space closes it again), Esc removes the highlight.
     private func handleKey(_ press: KeyPress, in plannerMonth: PlannerMonth) -> KeyPress.Result {
-        // Arrow keys report the function and numeric-pad flags; only ⌘ and the
-        // other modifiers count.
-        let modifiers = press.modifiers.subtracting([.numericPad, .function])
+        // Arrow keys also report the function and numeric-pad flags, so keep
+        // only the modifiers the user holds down.
+        let modifiers = press.modifiers.intersection([.command, .shift, .option, .control])
         if modifiers == .command {
             switch press.key {
             case .leftArrow:
