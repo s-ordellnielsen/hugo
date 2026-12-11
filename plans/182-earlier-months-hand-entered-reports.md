@@ -343,3 +343,165 @@ Stop and report (do not improvise) if:
 - Old builds that do not know `originRaw` still show a hand-entered report as sent; if such a build re-submits the month, the next new build's `ReportSubmissionService` resets the origin to sent only when it re-submits, so mixed-version households should update both devices.
 - A reviewer should scrutinize: the V15 copy files are byte-identical to V14 apart from the schema name and the one new property; `EarlierMonthsService.save` never touches a sent report; the onboarding step sequence and progress numbering at September versus other months.
 - Owner checks (on Hugo Dev on the iPhone; never install from Xcode over the TestFlight Hugo): (1) English and Danish; (2) largest text size (rows stack, nothing clips, the keyboard Done button works); (3) VoiceOver reads month, line and hours for every field; (4) a mid-year device date (for example set the date to 2026-12-11) and a September date (the step must not appear; the progress bar then shows 2 segments, not 3); (5) add a Credit category from the page and see its row appear in every month without losing typed hours; (6) finish onboarding, then open Service Year: hand-entered months show "Entered by hand", the year total and goal bar include them, the month page offers Edit hours and no submit button, and clearing a month's hours removes its report; (7) a second device signed in to the same iCloud account receives the hand-entered reports and shows the same totals; (8a) a month with entries and a month with a sent report show as greyed cards with the right explanation, and their fields can't be typed in; (8b) a sent month's page shows its usual buttons and no Edit hours; (8) **deploy the CloudKit schema to Production before any TestFlight build ships this** (new field `originRaw` on `SubmittedReport`).
+
+## Revision 1 (2026-12-11)
+
+> **Drift check for this revision**: `git diff --stat 4fb1446..HEAD -- Hugo/Features/EarlierMonths Hugo/Features/Onboarding HugoTests/Features/EarlierMonths HugoTests/Features/Onboarding Hugo/Resources/Localizable.xcstrings`
+> Expected: no output (only this plan file changed). Otherwise compare with the code; on a mismatch, STOP.
+
+Owner feedback after trying the build on the iPhone. The stored data, schema V15, `EarlierMonthsService`, `EarlierMonthsFormModel`, `EarlierMonthsPlan`, the lock rules, `ServiceMonth` and the month detail changes all stay as they are. Only the screens and the onboarding wiring change.
+
+### Owner decisions (2026-12-11)
+
+1. **No separate onboarding page.** Filling in earlier months is an option on the publisher status page, offered only for a status with a yearly goal (and not in September, when there are no earlier months). A card there has a button that opens `EarlierMonthsView` as a sheet. The sheet saves on its own Save button.
+2. **The editor is a native `Form`**, grouped by month: one `Section` per month (header: the month name), and inside it one row per category line (Field Service first, then the Credit categories). The custom cards go away.
+
+### R1. The sheet becomes a native `Form`
+
+Rewrite `Screens/EarlierMonthsView.swift` (keep `init(year:)`, the toolbar with Cancel and Save, the keyboard Done item, `.task { load() }`, `.errorAlert`, the add-category sheet, and the empty state):
+
+```swift
+Form {
+    ForEach(model.months, id: \.self) { month in
+        let lock = model.lock(for: month)
+        Section {
+            ForEach(model.lines) { line in
+                EarlierMonthsLineRow(model: model, month: month, line: line, isLocked: lock != nil, isEditing: $isEditing)
+            }
+        } header: {
+            Text(month.monthYearString(locale: locale))
+        } footer: {
+            if let lock {
+                Label { Text(lock.explanation) } icon: { Image(systemName: "lock.fill") }
+            }
+        }
+    }
+    Section {
+        Button("earlierMonths.addCredit.button", systemImage: "plus") { isAddingCategory = true }
+    } footer: {
+        Text("earlierMonths.footer.help")
+    }
+}
+.scrollDismissesKeyboard(.interactively)
+```
+
+- Use the default `Form` style (inset grouped). No custom backgrounds, paddings, corner radii or spacing anywhere in the sheet.
+- Read `@Environment(\.locale)` for the month header.
+- `.presentationDetents([.large])` where it is presented is not needed; the default sheet is fine.
+
+Rewrite `Views/EarlierMonthsLineRow.swift` as a plain row:
+
+```swift
+LabeledContent {
+    if isLocked {
+        Text(verbatim: "—").foregroundStyle(.secondary)
+    } else {
+        HStack(spacing: HugoLayout.Spacing.tight) {
+            TextField("earlierMonths.hours.placeholder", value: binding, format: .number)
+                .keyboardType(.numberPad)
+                .multilineTextAlignment(.trailing)
+                .monospacedDigit()
+                .frame(maxWidth: fieldWidth)   // @ScaledMetric(relativeTo: .body) var fieldWidth: CGFloat = 72
+                .focused(isEditing)
+            Text("earlierMonths.hours.unit").foregroundStyle(.secondary)
+        }
+    }
+} label: {
+    Label { lineTitle } icon: { Image(systemName: line.iconName) }
+}
+.disabled(isLocked)
+.foregroundStyle(isLocked ? .secondary : .primary)
+```
+
+- `lineTitle`: `Text("monthlyReport.detail.largeTotal.main.label")` for the Field Service line (`line.id.isEmpty`), else `Text(verbatim: line.name)`.
+- Keep the field's `accessibilityLabel` ("September 2026, Field Service, hours") on the `TextField`. For a locked row add `.accessibilityValue(Text(lock explanation is in the footer; use "earlierMonths.locked.a11y"))`, see strings.
+- Remove the `ViewThatFits`, the stacked layout and the `dynamicTypeSize` branch: `LabeledContent` in a `Form` already stacks at accessibility sizes.
+- Inputs: `model`, `month`, `line`, `isLocked: Bool`, `isEditing: FocusState<Bool>.Binding`.
+
+Delete `Views/EarlierMonthsEditor.swift` and `Views/EarlierMonthsMonthCard.swift`.
+
+### R2. Remove the onboarding page
+
+- `OnboardingStep`: remove `case earlierMonths = 3` and its hero symbol. `sequence(now:calendar:)` becomes `static let sequence: [OnboardingStep] = [.welcome, .publisherStatus, .overseer]`; keep `setupNumber(in:)`, `setupCount(in:)`, `next(in:)`, `previous(in:)` (they still work for a fixed sequence). Keep the explicit raw values 0, 1, 2. Update the doc comments (no more conditional page).
+- `OnboardingFlow`: `steps = OnboardingStep.sequence`; remove `.earlierMonths` from `canContinue` and `showsCloudNote(for:)`.
+- `OnboardingView`: remove `earlierMonths`, `saveError`, `modelContext`, the `.errorAlert`, the `advance()` special case (the bottom bar calls `flow.advance()` again), the `.earlierMonths` page case and the `SwiftData` import if nothing else needs it.
+- Delete `Screens/OnboardingEarlierMonthsPage.swift`.
+- Tests: `OnboardingStepTests` and `OnboardingFlowTests` drop the September/December sequence cases and the earlier-months cases; the sequence is always welcome, status, overseer with `setupCount == 2`; finishing takes three advances again. Keep the raw-values test for 0, 1, 2.
+
+### R3. The card on the status page
+
+`OnboardingFlow` gets (with the injected `now` and `calendar`):
+
+```swift
+/// The theocratic year the earlier months card fills in: the current one.
+var earlierMonthsYear: TheocraticYear { TheocraticYear.containing(now, calendar: calendar) }
+
+/// Whether the status page offers to fill in earlier months: the chosen status has a yearly
+/// goal, and today is past the first month (September) of the theocratic year.
+var offersEarlierMonths: Bool {
+    guard PublisherStatus.status(for: publisherStatus)?.yearlyGoalRule != nil else { return false }
+    return now.yearMonth(using: calendar) != earlierMonthsYear.months[0]
+}
+```
+
+New `Hugo/Features/EarlierMonths/Domain/EarlierMonthsSummary.swift`:
+
+```swift
+/// How much a theocratic year already holds in hand-entered reports, for the card that opens the editor.
+nonisolated struct EarlierMonthsSummary: Equatable, Sendable {
+    let months: Int
+    let hours: Int
+    init(source: EarlierMonthsSource) {
+        months = source.handEntered.values.filter { $0.values.contains { $0 > 0 } }.count
+        hours = source.handEntered.values.reduce(0) { $0 + $1.values.reduce(0, +) }
+    }
+    var isEmpty: Bool { months == 0 }
+}
+```
+
+New `Hugo/Features/Onboarding/Views/OnboardingEarlierMonthsCard.swift`: inputs `summary: EarlierMonthsSummary?`, `action: () -> Void`. Same card look as the overseer card on `OnboardingOverseerPage` (padding `HugoLayout.Spacing.card`, `Color(.secondarySystemGroupedBackground)`, `.clipShape(.rect(cornerRadius: HugoLayout.CornerRadius.card))`, full width, leading aligned):
+
+- A `Label` with `calendar.badge.clock` (accent color icon, `.accessibilityHidden` on the icon) and the title `onboarding.earlierMonths.card.title` in `.headline`.
+- Below it, when `summary` is nil or empty: `onboarding.earlierMonths.card.detail` in `.subheadline`, `.secondary`. Otherwise: `Text("onboarding.earlierMonths.card.summary.\(summary.months).\(summary.hours)")` in `.subheadline`, `.secondary`, `.monospacedDigit()`, `.contentTransition(.numericText())`.
+- A full-width button, `.buttonStyle(.glass)`, `.controlSize(.large)`, titled `onboarding.earlierMonths.card.add` when empty, `onboarding.earlierMonths.card.edit` otherwise.
+- `.accessibilityElement(children: .contain)`.
+
+`OnboardingPublisherStatusPage`:
+
+- Under the status cards, `if flow.offersEarlierMonths { OnboardingEarlierMonthsCard(summary: summary) { isShowingEarlierMonths = true }.transition(.opacity) }`. The existing `.motion(Motion.presence, value: flow.publisherStatus)` on the container animates it in and out.
+- `@State private var isShowingEarlierMonths = false`, `@State private var summary: EarlierMonthsSummary?`, `@Environment(\.modelContext) private var modelContext`.
+- `.sheet(isPresented: $isShowingEarlierMonths, onDismiss: loadSummary) { EarlierMonthsView(year: flow.earlierMonthsYear) }`.
+- `loadSummary()`: `summary = try? EarlierMonthsSummary(source: EarlierMonthsService(context: modelContext).load(year: flow.earlierMonthsYear))`. Call it from `.task(id: isCurrent)` when `isCurrent` is true, and from the sheet's `onDismiss`.
+
+Tests:
+- `OnboardingFlowTests`: `offersEarlierMonths` is false with no status, false for auxiliary pioneer and publisher, true for regular pioneer on 2026-12-11, false for regular pioneer on 2026-09-15; `earlierMonthsYear` is `2026/2027` on 2026-12-11.
+- New `HugoTests/Features/EarlierMonths/Domain/EarlierMonthsSummaryTests.swift`: empty source gives 0/0 and `isEmpty`; two hand-entered months (Field Service 50 and 40, plus Credit 5 in the first) give months 2, hours 95.
+
+### R4. Strings
+
+Remove: `onboarding.earlierMonths.title`, `onboarding.earlierMonths.explanation`. Keep every other `earlierMonths.*` key that is still used; delete any that no code uses after R1 and R2 (check with `grep`).
+
+Add (with a `comment` each):
+
+| Key | English | Danish |
+|---|---|---|
+| `earlierMonths.hours.unit` | h | t |
+| `earlierMonths.locked.a11y` | Locked | Låst |
+| `onboarding.earlierMonths.card.title` | Started partway through the year? | Startede du midt i året? |
+| `onboarding.earlierMonths.card.detail` | Add the hours you already reported, so your goal progress is right. | Tilføj de timer, du allerede har rapporteret, så din fremgang mod målet passer. |
+| `onboarding.earlierMonths.card.summary.%lld.%lld` | Months: %1$lld · Hours: %2$lld | Måneder: %1$lld · Timer: %2$lld |
+| `onboarding.earlierMonths.card.add` | Add Earlier Months | Tilføj tidligere måneder |
+| `onboarding.earlierMonths.card.edit` | Edit Earlier Months | Redigér tidligere måneder |
+
+### R5. CODEMAP
+
+`Features/EarlierMonths`: replace `EarlierMonthsEditor` and `EarlierMonthsMonthCard` with `EarlierMonthsLineRow`; add `EarlierMonthsSummary` (Domain); say the sheet is a native `Form` grouped by month. `Features/Onboarding`: remove `OnboardingEarlierMonthsPage` and the September rule; add `OnboardingEarlierMonthsCard` (Views) and say the status page offers it for a status with a yearly goal.
+
+### Revision 1 verify and commit
+
+1. `grep -rn "OnboardingEarlierMonthsPage\|EarlierMonthsEditor\|EarlierMonthsMonthCard\|case earlierMonths\|onboarding.earlierMonths.title" Hugo HugoTests CODEMAP.md` prints nothing.
+2. `Scripts/test-quick.sh` for `OnboardingStepTests`, `OnboardingFlowTests`, `EarlierMonthsSummaryTests`, `EarlierMonthsFormModelTests` passes.
+3. `Scripts/verify.sh` exits 0.
+4. Commit on `main`: `fix(earlier-months): native form grouped by month, opened from the status page`.
+
+Owner checks for this revision (Hugo Dev on the iPhone): the setup flow is welcome, status, overseer with two progress segments; the card appears only for Regular Pioneer (and not in September); the sheet looks like a Settings form, one section per month with Field Service and Credit rows; locked months are greyed with the lock footer; after saving, the card shows the months and hours and its button says Edit; Edit hours on a hand-entered month's page opens the same sheet; the largest text size stacks the rows.
