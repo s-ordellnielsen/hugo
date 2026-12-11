@@ -7,8 +7,7 @@ struct HelpPlannerDayExampleView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.calendar) private var calendar
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .body) private var cellWidth: CGFloat = 56
+    @ScaledMetric(relativeTo: .body) private var cellWidth: CGFloat = 72
 
     private var example: HelpPlannerDayExample {
         HelpPlannerDayExample(
@@ -24,26 +23,21 @@ struct HelpPlannerDayExampleView: View {
         HelpCallout {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.roomy) {
                 HelpExampleEyebrow(key: "help.example.credit.eyebrow")
-
-                if dynamicTypeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: HugoLayout.Spacing.roomy) {
-                        cell(example)
-                        stepper(example)
-                    }
-                } else {
-                    HStack(spacing: HugoLayout.Spacing.spacious) {
-                        cell(example)
-                        stepper(example)
-                    }
-                }
+                stepper(example)
+                cell(example)
             }
         }
     }
 
+    /// The day on a small tile of its own, centered under the stepper.
     private func cell(_ example: HelpPlannerDayExample) -> some View {
         PlannerDayCell(day: example.day)
             .frame(width: cellWidth)
+            .padding(.vertical, HugoLayout.Spacing.regular)
+            .padding(.horizontal, HugoLayout.Spacing.compact)
+            .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: HugoLayout.CornerRadius.card))
             .motion(Motion.value, value: example)
+            .frame(maxWidth: .infinity)
             .accessibilityHidden(true)
     }
 
