@@ -1,17 +1,24 @@
 import SwiftUI
 
-/// Every help article in one list. Pushed from Settings, and shown in a sheet from the Tab menu.
+/// Every help article in one list, grouped by `HelpTopic`. Pushed from Settings, and shown
+/// in a sheet from the Tab menu.
 struct HelpArticleListView: View {
     @Environment(\.dismiss) private var dismiss
 
     var showDismiss: Bool = false
 
     var body: some View {
-        List(HelpArticle.allCases) { article in
-            NavigationLink {
-                HelpView(for: article.resourceName, presentation: .pushed)
-            } label: {
-                Text(article.title)
+        List(HelpTopic.allCases) { topic in
+            Section {
+                ForEach(topic.articles) { article in
+                    NavigationLink {
+                        HelpView(for: article.resourceName, presentation: .pushed)
+                    } label: {
+                        Text(article.title)
+                    }
+                }
+            } header: {
+                Text(topic.title)
             }
         }
         .readableListWidth()

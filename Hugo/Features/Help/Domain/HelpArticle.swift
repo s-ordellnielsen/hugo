@@ -16,6 +16,15 @@ nonisolated enum HelpArticle: String, CaseIterable, Identifiable, Sendable {
 
     var resourceName: String { rawValue }
 
+    /// Where the article sits in the list of all help articles.
+    var topic: HelpTopic {
+        switch self {
+        case .sendingYourReport, .roundingRules, .fieldServiceAndCredit: .reports
+        case .planningYourMonth: .planner
+        case .targetThisMonth, .yearTotal, .earlierMonths: .serviceYear
+        }
+    }
+
     var title: LocalizedStringResource {
         switch self {
         case .sendingYourReport:
