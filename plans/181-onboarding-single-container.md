@@ -215,3 +215,63 @@ On the iPhone (Mona), after installing a TestFlight or Hugo Dev build (remember 
 
 - Adding a step means a new `OnboardingStep` case, a page in the container's `ZStack`, and a hero symbol.
 - `onboardingChangedSteps` is device-only on purpose. Never add it to `SyncedSettings.keys`.
+
+## Revision 1 (2026-12-11)
+
+> **Drift check for this revision**: `git diff --stat 98eea49..HEAD -- Hugo/Features/Onboarding HugoTests/Features/Onboarding Hugo/Features/Help HugoTests/Features/Help Hugo/Resources/Markdown/Help Hugo/DesignSystem/Components/MarkedProgressBar.swift`
+> Expected: no output (only this plan file changed). Otherwise compare with the code below; on a mismatch, STOP.
+
+Owner feedback after trying the build on the iPhone. Four changes, all inside the scope of the original plan. No schema change.
+
+### R1. Overseer page: say the greeting can be changed later
+
+`Views/OnboardingGreetingBubble.swift`: add a third input `footnote: LocalizedStringKey` and show it below the bubble, `.font(.footnote)`, `.foregroundStyle(.secondary)`, leading aligned, `.fixedSize(horizontal: false, vertical: true)`. It stays inside the bubble view's combined accessibility element. `OnboardingOverseerPage` passes `"onboarding.overseer.greetingFootnote"`. Update the preview.
+
+New string (with a `comment`):
+
+| Key | English | Danish |
+|---|---|---|
+| `onboarding.overseer.greetingFootnote` | You can change this greeting later in Settings under Report. | Du kan ændre hilsenen senere under Rapport i Indstillinger. |
+
+### R2. Status page: the goal figure goes above the status cards
+
+`Screens/OnboardingPublisherStatusPage.swift`: the content order becomes goal figure, then the status cards. The figure must not make the cards jump when the first status is picked or when the status changes:
+
+- `Views/OnboardingGoalFigureView.swift` always reserves the height of its tallest layout (the two-line yearly layout). Do it with a `ZStack(alignment: .topLeading)` whose first child is the two-line layout for a fixed 50/600 figure with `.hidden()` and `.accessibilityHidden(true)`, and whose second child is the real content.
+- `OnboardingGoalFigure` gets a way to say "no status chosen yet": change `init(status:)` so the page can pass nil, and add `let hasStatus: Bool` (false for a nil status). When `hasStatus` is false the view shows `Text("onboarding.publisherStatus.goalPrompt")` in `.title3`, `.secondary`, instead of the figure. A chosen status with no goal still shows `publisher.status.goal.description.none`.
+- The page always shows the figure view (drop the `if !flow.publisherStatus.isEmpty`). Keep `.contentTransition(.numericText())` on the numbers.
+- Update `OnboardingGoalFigureTests` for `hasStatus` (nil status false, each real status true).
+
+New string:
+
+| Key | English | Danish |
+|---|---|---|
+| `onboarding.publisherStatus.goalPrompt` | Pick your status to see your goal. | Vælg din status for at se dit mål. |
+
+### R3. Remove the mid-year note and its help article
+
+Entries are capped at 24 hours (`AddEntryView.maxDuration`), so "one entry per month" is impossible advice. A proper way to fill in earlier months will be its own plan. Remove everything plan 181 added for the note:
+
+- `OnboardingPublisherStatusPage`: the note, the learn-more button, `presentedHelp` and its `.sheet`, and the `.motion` on `showsCatchUpNote`.
+- `OnboardingFlow.showsCatchUpNote`, and its tests in `OnboardingFlowTests`.
+- `Domain/OnboardingCatchUp.swift` and `HugoTests/Features/Onboarding/Domain/OnboardingCatchUpTests.swift` (delete both files).
+- `HelpArticle.catchUpEarlierMonths` (case, title, symbol, and its entry in `HelpArticle.year`, which goes back to `[.targetThisMonth, .fieldServiceAndCredit]`), and the matching line in `HelpArticleTests.screensListTheAgreedArticles`.
+- `Hugo/Resources/Markdown/Help/Base.lproj/CatchUpEarlierMonths.md` and `da.lproj/CatchUpEarlierMonths.md` (delete).
+- Strings `onboarding.catchUp.note`, `onboarding.catchUp.learnMore`, `help.article.catchUpEarlierMonths`.
+- `CODEMAP.md`: drop `OnboardingCatchUp` and the help article.
+
+Check afterwards: `grep -rn "catchUp\|CatchUp" Hugo HugoTests CODEMAP.md` prints nothing.
+
+### R4. Progress bar fill: reuse `MarkedProgressBar`
+
+The custom fill scales a capsule from zero width. While it is narrower than it is tall it can't be fully rounded and draws outside the track. `MarkedProgressBar` (`Hugo/DesignSystem/Components/MarkedProgressBar.swift`) already solves this: its fill is clipped to the track and starts left of it (`MarkedProgressBarGeometry.fillCapsuleOrigin`), so it is round from the first frame, and it animates with `Motion.progress` and honors Reduce Motion itself.
+
+`Views/OnboardingProgressBar.swift`: each segment becomes `MarkedProgressBar(filled: (current ?? 0) >= number ? 1 : 0)`. Remove the two `Capsule`s, the `scaleEffect`, the fixed 6 pt height and the outer `.motion(Motion.progress, value: current)`. The segments take `MarkedProgressBar`'s height (`HugoLayout.Size.goalTrackHeight`, the same as the goal bars elsewhere in the app). Keep the `HStack` spacing and the bar's accessibility element and label exactly as they are. Do not change `MarkedProgressBar`.
+
+### Revision 1 verify and commit
+
+1. `Scripts/test-quick.sh HugoTests/OnboardingFlowTests`, `HugoTests/OnboardingGoalFigureTests` and `HugoTests/HelpArticleTests` pass.
+2. `Scripts/verify.sh` exits 0.
+3. Commit on `main`: `fix(onboarding): goal figure above the statuses, greeting footnote, rounded progress fill, no mid-year note`.
+
+Owner checks for this revision (on the iPhone): the goal figure sits above the cards and nothing jumps when picking or changing a status; the greeting footnote shows below the bubble; the progress fill is round from the first frame when moving from the welcome page to step 1 and from step 1 to step 2.
