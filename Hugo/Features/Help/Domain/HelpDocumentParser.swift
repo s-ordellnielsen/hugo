@@ -119,6 +119,12 @@ nonisolated enum HelpDocumentParser {
             switch directive.name {
             case "CreditLimitExample":
                 example = .creditLimit
+            case "ReportMessageExample":
+                example = .reportMessage
+            case "PlannerDayExample":
+                example = .plannerDay
+            case "YearTotalExample":
+                example = .yearTotal
             case "RoundingExample":
                 guard
                     let rule = arguments["rule"].flatMap(RoundingRule.init(rawValue:)),

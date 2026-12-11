@@ -164,6 +164,26 @@ struct HelpDocumentParserTests {
         #expect(examples(in: document) == [.creditLimit])
     }
 
+    @Test func reportMessageDirectiveBecomesAnExampleBlock() {
+        let document = HelpDocumentParser.parse("# T\n\n@ReportMessageExample\n")
+        #expect(examples(in: document) == [.reportMessage])
+    }
+
+    @Test func plannerDayDirectiveBecomesAnExampleBlock() {
+        let document = HelpDocumentParser.parse("# T\n\n@PlannerDayExample\n")
+        #expect(examples(in: document) == [.plannerDay])
+    }
+
+    @Test func yearTotalDirectiveBecomesAnExampleBlock() {
+        let document = HelpDocumentParser.parse("# T\n\n@YearTotalExample\n")
+        #expect(examples(in: document) == [.yearTotal])
+    }
+
+    @Test func yearTotalDirectiveIgnoresArguments() {
+        let document = HelpDocumentParser.parse("First\n\n@YearTotalExample(rule: up)\n\nSecond")
+        #expect(examples(in: document) == [.yearTotal])
+    }
+
     @Test func unknownDirectiveProducesNoBlock() {
         let document = HelpDocumentParser.parse("First\n\n@Nope(a: b)\n\nSecond")
         let blocks = allBlocks(in: document)

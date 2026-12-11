@@ -1756,6 +1756,91 @@
         }
       }
     },
+    "help.example.message.eyebrow" : {
+      "comment" : "Small heading of the report message card in a help article.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempelbesked"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example message"
+          }
+        }
+      }
+    },
+    "help.example.message.footnote" : {
+      "comment" : "Note under the example report message in a help article.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navnet og tallene er opdigtede."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name and the numbers are made up."
+          }
+        }
+      }
+    },
+    "help.example.planner.notPlanned" : {
+      "comment" : "Logged time in a category with no plan in the Planner day example. The argument is a duration.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ikke planlagt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, not planned"
+          }
+        }
+      }
+    },
+    "help.example.planner.planProgress" : {
+      "comment" : "Logged time of a plan in the Planner day example, such as 1 hour of 2 hours. The arguments are durations.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ af %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "help.example.planner.stepper" : {
+      "comment" : "Label of the stepper in the Planner day example card; its value is a duration.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registreret i forkyndelse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged in Field Service"
+          }
+        }
+      }
+    },
     "help.example.rounding.a11y" : {
       "comment" : "Spoken text of a rounding example; arguments are durations such as 1 hour, 30 minutes.",
       "localizations" : {
@@ -1803,6 +1888,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+ %@ next month"
+          }
+        }
+      }
+    },
+    "help.example.year.notSubmitted" : {
+      "comment" : "Second line of the month that is not submitted in the year total example. The argument is a duration.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registreret %@, ikke indsendt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged %@, not submitted"
+          }
+        }
+      }
+    },
+    "help.example.year.rule" : {
+      "comment" : "Label of the rounding rule menu in the year total example card.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afrundingsregel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounding rule"
+          }
+        }
+      }
+    },
+    "help.example.year.submitted" : {
+      "comment" : "Second line of the submitted month in the year total example. The argument is a duration.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registreret %@, indsendt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged %@, submitted"
+          }
+        }
+      }
+    },
+    "help.example.year.total" : {
+      "comment" : "Label of the last row of the year total example card.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Årstotal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Year total"
           }
         }
       }

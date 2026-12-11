@@ -4,4 +4,10 @@ nonisolated enum HelpExample: Sendable, Equatable {
     case rounding(rule: RoundingRule, minutes: Int)
     /// `@CreditLimitExample`
     case creditLimit
+    /// `@ReportMessageExample`
+    case reportMessage
+    /// `@PlannerDayExample`
+    case plannerDay
+    /// `@YearTotalExample`
+    case yearTotal
 }

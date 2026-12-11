@@ -112,6 +112,15 @@ private struct HelpBlockView: View {
             case .creditLimit:
                 HelpCreditLimitExampleView()
                     .padding(.vertical, HelpSpacing.aroundCard)
+            case .reportMessage:
+                HelpReportMessageExampleView()
+                    .padding(.vertical, HelpSpacing.aroundCard)
+            case .plannerDay:
+                HelpPlannerDayExampleView()
+                    .padding(.vertical, HelpSpacing.aroundCard)
+            case .yearTotal:
+                HelpYearTotalExampleView()
+                    .padding(.vertical, HelpSpacing.aroundCard)
             }
         }
     }
@@ -257,6 +266,12 @@ private struct HelpOrderedMarker: View {
         @RoundingExample(rule: up, minutes: 90)
 
         @CreditLimitExample
+
+        @ReportMessageExample
+
+        @PlannerDayExample
+
+        @YearTotalExample
 
         ## Second section
 
