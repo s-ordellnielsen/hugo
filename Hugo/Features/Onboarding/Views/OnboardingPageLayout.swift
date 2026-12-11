@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// The layout every onboarding page shares: the step counter (setup pages
-/// only), a serif title, a short explanation, a note when the setting came
-/// from iCloud, then the page's own content. It scrolls, so the pages work at
-/// the largest text sizes. `OnboardingView` puts the buttons in a bar below it.
+/// The content of every onboarding page: a hero symbol, a serif title, a
+/// short explanation, a note when the setting came from iCloud, then the
+/// page's own content. It scrolls, so the pages work at the largest text
+/// sizes. `OnboardingView` draws the background and the fixed bars around it.
 struct OnboardingPageLayout<Content: View>: View {
-    private let step: OnboardingStep
+    private let heroSymbol: String
+    private let isCurrent: Bool
     private let title: LocalizedStringKey
     private let explanation: LocalizedStringKey
     private let showsCloudNote: Bool
@@ -14,13 +15,15 @@ struct OnboardingPageLayout<Content: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
-        step: OnboardingStep,
+        heroSymbol: String,
+        isCurrent: Bool,
         title: LocalizedStringKey,
         explanation: LocalizedStringKey,
         showsCloudNote: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
-        self.step = step
+        self.heroSymbol = heroSymbol
+        self.isCurrent = isCurrent
         self.title = title
         self.explanation = explanation
         self.showsCloudNote = showsCloudNote
@@ -29,7 +32,7 @@ struct OnboardingPageLayout<Content: View>: View {
 
     /// Wide side margins keep the text in a comfortable column. At
     /// accessibility text sizes they narrow, so more words fit on a line.
-    /// `OnboardingStepBar` uses the same margins for its buttons.
+    /// `OnboardingTopBar` and `OnboardingStepBar` use the same margins.
     private var sideMargin: CGFloat {
         dynamicTypeSize.isAccessibilitySize ? HugoLayout.Spacing.spacious : HugoLayout.Spacing.section
     }
@@ -38,14 +41,7 @@ struct OnboardingPageLayout<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.section) {
                 VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
-                    if let number = step.setupNumber {
-                        Text("onboarding.step.\(number).\(OnboardingStep.setupCount)")
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                            .textCase(.uppercase)
-                            .tracking(HugoLayout.Typography.eyebrowTracking)
-                            .foregroundStyle(.secondary)
-                    }
+                    OnboardingHeroSymbol(symbol: heroSymbol, isCurrent: isCurrent)
                     Text(title)
                         .font(.system(.largeTitle, design: .serif, weight: .bold))
                         .accessibilityAddTraits(.isHeader)
@@ -62,22 +58,20 @@ struct OnboardingPageLayout<Content: View>: View {
             .padding(.horizontal, sideMargin)
             .padding(.vertical)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .readableContentWidth()
             .motion(Motion.presence, value: showsCloudNote)
         }
-        .background(Color(.systemGroupedBackground))
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
-    NavigationStack {
-        OnboardingPageLayout(
-            step: .publisherStatus,
-            title: "onboarding.publisherStatus.title",
-            explanation: "onboarding.publisherStatus.explanation",
-            showsCloudNote: true
-        ) {
-            Text(verbatim: "Content")
-        }
+    OnboardingPageLayout(
+        heroSymbol: OnboardingStep.publisherStatus.heroSymbol,
+        isCurrent: true,
+        title: "onboarding.publisherStatus.title",
+        explanation: "onboarding.publisherStatus.explanation",
+        showsCloudNote: true
+    ) {
+        Text(verbatim: "Content")
     }
 }

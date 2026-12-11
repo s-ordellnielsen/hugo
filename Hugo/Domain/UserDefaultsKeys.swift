@@ -1,6 +1,8 @@
 nonisolated enum UserDefaultsKeys {
     static let isOnboarding = "isOnboarding"
     static let hasRunInitialSetup = "hasRunInitialSetup"
+    /// The onboarding steps whose setting the user changed, as an array of `OnboardingStep` raw values. Kept until onboarding finishes so the iCloud note stays correct after the app quits. Device-only: never add it to `SyncedSettings.keys`.
+    static let onboardingChangedSteps = "onboardingChangedSteps"
 
     static let publisherStatus = "publisherStatus"
     static let plannerTargetBase = "plannerTargetBase"

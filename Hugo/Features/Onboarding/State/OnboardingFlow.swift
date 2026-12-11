@@ -1,0 +1,160 @@
+import Foundation
+import Observation
+
+/// The onboarding workflow: which page is showing, the settings the pages
+/// write, and which of those the user changed during this onboarding. It is
+/// the only onboarding type that reads or writes the onboarding settings in
+/// `UserDefaults`, so the pages keep no copies of their own.
+@MainActor
+@Observable
+final class OnboardingFlow {
+    private let defaults: UserDefaults
+    private let now: Date
+    private let calendar: Calendar
+    private let locale: Locale
+
+    private(set) var step: OnboardingStep = .welcome
+    /// The steps whose setting the user changed. Persisted until `finish()`.
+    private(set) var changedSteps: Set<OnboardingStep>
+    /// The publisher status id, or "" when none is chosen.
+    private(set) var publisherStatus: String
+    private(set) var overseer: OverseerChoice
+    private(set) var greetingTemplate: String
+    /// True from the last Continue until onboarding closes, so the button stays off.
+    private(set) var isFinishing = false
+
+    init(
+        defaults: UserDefaults = .standard,
+        now: Date = .now,
+        calendar: Calendar = .current,
+        locale: Locale = .current
+    ) {
+        self.defaults = defaults
+        self.now = now
+        self.calendar = calendar
+        self.locale = locale
+        let stored = defaults.array(forKey: UserDefaultsKeys.onboardingChangedSteps) as? [Int] ?? []
+        changedSteps = Set(stored.compactMap { OnboardingStep(rawValue: $0) })
+        publisherStatus = defaults.string(forKey: UserDefaultsKeys.publisherStatus) ?? ""
+        overseer = Self.readOverseer(from: defaults)
+        greetingTemplate = defaults.string(forKey: UserDefaultsKeys.overseerGreetingTemplate) ?? ""
+    }
+
+    // MARK: Navigation
+
+    /// Continue can be pressed. Only the status page requires a choice.
+    var canContinue: Bool {
+        guard !isFinishing else { return false }
+        switch step {
+        case .welcome, .overseer: return true
+        case .publisherStatus: return !publisherStatus.isEmpty
+        }
+    }
+
+    var canGoBack: Bool { step.previous != nil }
+
+    var isLastStep: Bool { step.next == nil }
+
+    /// Moves to the next page, or finishes onboarding on the last one.
+    func advance() {
+        guard canContinue else { return }
+        if let next = step.next {
+            step = next
+        } else {
+            finish()
+        }
+    }
+
+    func back() {
+        if let previous = step.previous {
+            step = previous
+        }
+    }
+
+    // MARK: Writing settings
+
+    /// Saves the status the user picked. Picking does not advance.
+    func selectStatus(_ id: String) {
+        defaults.set(id, forKey: UserDefaultsKeys.publisherStatus)
+        publisherStatus = id
+        markChanged(.publisherStatus)
+    }
+
+    func chooseOverseer(_ choice: OverseerChoice) {
+        defaults.set(choice.fullName, forKey: UserDefaultsKeys.overseerFullName)
+        defaults.set(choice.phoneNumber, forKey: UserDefaultsKeys.overseerPhoneNumber)
+        defaults.set(choice.firstName, forKey: UserDefaultsKeys.overseerFirstName)
+        defaults.set(choice.lastName, forKey: UserDefaultsKeys.overseerLastName)
+        overseer = choice
+        markChanged(.overseer)
+    }
+
+    /// Re-reads the settings, because iCloud can fill them in while onboarding
+    /// is open. Leaves `changedSteps` alone. Assigns only values that differ.
+    func refreshFromDefaults() {
+        let status = defaults.string(forKey: UserDefaultsKeys.publisherStatus) ?? ""
+        if status != publisherStatus { publisherStatus = status }
+        let choice = Self.readOverseer(from: defaults)
+        if choice != overseer { overseer = choice }
+        let template = defaults.string(forKey: UserDefaultsKeys.overseerGreetingTemplate) ?? ""
+        if template != greetingTemplate { greetingTemplate = template }
+    }
+
+    /// Ends onboarding and forgets which settings the user changed.
+    func finish() {
+        isFinishing = true
+        defaults.removeObject(forKey: UserDefaultsKeys.onboardingChangedSteps)
+        changedSteps = []
+    }
+
+    private func markChanged(_ step: OnboardingStep) {
+        changedSteps.insert(step)
+        let raw = changedSteps.map(\.rawValue).sorted()
+        defaults.set(raw, forKey: UserDefaultsKeys.onboardingChangedSteps)
+    }
+
+    // MARK: Derived values for the pages
+
+    /// Whether the page for `step` says its setting came from iCloud.
+    func showsCloudNote(for step: OnboardingStep) -> Bool {
+        let hasValue: Bool
+        switch step {
+        case .welcome: hasValue = false
+        case .publisherStatus: hasValue = !publisherStatus.isEmpty
+        case .overseer: hasValue = !overseer.fullName.isEmpty
+        }
+        return step.showsCloudNote(hasValue: hasValue, changedSteps: changedSteps)
+    }
+
+    var goalFigure: OnboardingGoalFigure {
+        OnboardingGoalFigure(status: PublisherStatus.status(for: publisherStatus))
+    }
+
+    var showsCatchUpNote: Bool {
+        OnboardingCatchUp.isNeeded(
+            for: PublisherStatus.status(for: publisherStatus), now: now, calendar: calendar)
+    }
+
+    /// The greeting the report will start with, or nil before an overseer is chosen.
+    var greetingPreview: String? {
+        guard !overseer.fullName.isEmpty else { return nil }
+        return OnboardingGreeting.render(
+            template: greetingTemplate,
+            firstName: overseer.firstName,
+            fullName: overseer.fullName,
+            lastName: overseer.lastName,
+            now: now,
+            calendar: calendar,
+            locale: locale
+        )
+    }
+
+    private static func readOverseer(from defaults: UserDefaults) -> OverseerChoice {
+        OverseerChoice(
+            fullName: defaults.string(forKey: UserDefaultsKeys.overseerFullName) ?? "",
+            phoneNumber: defaults.string(forKey: UserDefaultsKeys.overseerPhoneNumber) ?? "",
+            firstName: defaults.string(forKey: UserDefaultsKeys.overseerFirstName) ?? "",
+            lastName: defaults.string(forKey: UserDefaultsKeys.overseerLastName) ?? ""
+        )
+    }
+}

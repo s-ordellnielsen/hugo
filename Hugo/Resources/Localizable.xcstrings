@@ -1333,6 +1333,23 @@
         }
       }
     },
+    "help.article.catchUpEarlierMonths" : {
+      "comment" : "Help menu item and article title: adding entries for months before the user installed Hugo.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indhent tidligere måneder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catching up on earlier months"
+          }
+        }
+      }
+    },
     "help.article.fieldServiceAndCredit" : {
       "comment" : "Help menu item and article title: the two category types.",
       "localizations" : {
@@ -1923,6 +1940,23 @@
         }
       }
     },
+    "onboarding.action.back" : {
+      "comment" : "Accessibility label of the back button in the onboarding top bar.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
     "onboarding.action.continue" : {
       "comment" : "Button that moves to the next onboarding page.",
       "localizations" : {
@@ -1940,19 +1974,36 @@
         }
       }
     },
-    "onboarding.action.skip" : {
-      "comment" : "Button that leaves an onboarding step for later.",
+    "onboarding.catchUp.learnMore" : {
+      "comment" : "Button that opens the help article about adding earlier months, on the onboarding publisher status page.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spring over"
+            "value" : "Sådan tilføjer du tidligere måneder"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skip for Now"
+            "value" : "How to add earlier months"
+          }
+        }
+      }
+    },
+    "onboarding.catchUp.note" : {
+      "comment" : "Note on the onboarding publisher status page for users who started partway through the theocratic year.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er du startet midt i året? Tilføj én registrering for hver tidligere måned, så dit målforløb passer."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Started partway through the year? Add one entry for each earlier month so your goal progress is right."
           }
         }
       }
@@ -1997,13 +2048,30 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo ser kun den person, du vælger, og navn og nummer bliver hos dig. Hvis du hellere vil undgå at bruge kontakter, kan du springe over og skrive navn og nummer senere under Rapport i Indstillinger."
+            "value" : "Hugo ser kun den person, du vælger. Du kan også fortsætte uden at vælge og skrive navn og nummer under Rapport i Indstillinger."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo only sees the person you choose, and their name and number stay with you. If you'd rather not use Contacts, skip this step and type the name and number later in Settings under Report."
+            "value" : "Hugo only sees the person you choose. You can also continue without choosing and type the name and number in Settings under Report."
+          }
+        }
+      }
+    },
+    "onboarding.overseer.greetingCaption" : {
+      "comment" : "Caption above the preview of the report greeting on the onboarding overseer page.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din rapport begynder sådan her"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your report will start like this"
           }
         }
       }
@@ -2014,13 +2082,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo sender din månedsrapport til din gruppetjener og skriver vedkommendes navn i hilsenen øverst, for eksempel \"Hej Anna!\". Vælg vedkommende blandt dine kontakter, eller spring over indtil videre. Du kan ændre både gruppetjener og hilsen senere under Rapport i Indstillinger."
+            "value" : "Hugo sender din månedsrapport til din gruppetjener. Vælg vedkommende blandt dine kontakter."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo sends your monthly report to your group overseer and puts their name in the greeting at the top, such as \"Hi Anna!\". Choose them from your contacts, or skip this for now. You can change both the overseer and the greeting later in Settings under Report."
+            "value" : "Hugo sends your monthly report to your group overseer. Choose them from your contacts."
           }
         }
       }

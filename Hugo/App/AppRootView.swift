@@ -161,7 +161,7 @@ struct AppRootView: View {
                 settingsSync?.pushToCloud()
                 widgetRefresh?.request()
             }
-            .sheet(isPresented: $needsOnboarding) { OnboardingView { needsOnboarding = false } }
+            .fullScreenCover(isPresented: $needsOnboarding) { OnboardingView { needsOnboarding = false } }
             .sheet(isPresented: $isAddingEntry) { AddEntryView() }
             .sheet(isPresented: $isShowingSettingsSheet) {
                 NavigationStack {

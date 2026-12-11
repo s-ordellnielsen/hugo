@@ -1,4 +1,5 @@
 import Testing
+import UIKit
 
 @testable import Hugo
 
@@ -26,5 +27,19 @@ struct OnboardingStepTests {
     func anEmptyOrChangedSettingShowsNoCloudNote() {
         #expect(!OnboardingStep.publisherStatus.showsCloudNote(hasValue: false, changedSteps: []))
         #expect(!OnboardingStep.overseer.showsCloudNote(hasValue: true, changedSteps: [.overseer]))
+    }
+
+    @Test
+    func everyStepHasAPreviousStep() {
+        #expect(OnboardingStep.welcome.previous == nil)
+        #expect(OnboardingStep.publisherStatus.previous == .welcome)
+        #expect(OnboardingStep.overseer.previous == .publisherStatus)
+    }
+
+    @Test
+    func everyHeroSymbolExists() {
+        for step in OnboardingStep.allCases {
+            #expect(UIImage(systemName: step.heroSymbol) != nil)
+        }
     }
 }

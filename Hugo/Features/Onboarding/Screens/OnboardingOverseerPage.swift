@@ -1,25 +1,20 @@
 import SwiftUI
 
-/// Onboarding step 2 of 2: the group overseer, chosen from Contacts. It saves
+/// Onboarding page 2 of 2: the group overseer, chosen from Contacts. It saves
 /// the same settings as Settings → Report → Group Overseer
-/// (`OverseerSettingsView`). `OnboardingView` offers Skip for Now while no
-/// overseer is chosen. Typing the details by hand is only offered in Settings.
+/// (`OverseerSettingsView`). Continue is always on, so this page is optional.
+/// Typing the details by hand is only offered in Settings.
 struct OnboardingOverseerPage: View {
-    /// Whether to say that the overseer came from the user's other devices.
-    let showsCloudNote: Bool
-    /// Called when the user picks an overseer on this page.
-    let onChange: () -> Void
-
-    @AppStorage(UserDefaultsKeys.overseerFullName) private var fullName = ""
-    @AppStorage(UserDefaultsKeys.overseerPhoneNumber) private var phoneNumber = ""
-    @AppStorage(UserDefaultsKeys.overseerFirstName) private var firstName = ""
-    @AppStorage(UserDefaultsKeys.overseerLastName) private var lastName = ""
+    let flow: OnboardingFlow
+    /// Whether this page is the one on screen.
+    let isCurrent: Bool
 
     @State private var isPickingContact = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var pickTitle: LocalizedStringKey {
-        fullName.isEmpty ? "report.overseer.pick" : "onboarding.overseer.change"
+        flow.overseer.fullName.isEmpty ? "report.overseer.pick" : "onboarding.overseer.change"
     }
 
     /// The symbol beside the name normally, and above it at accessibility
@@ -32,41 +27,55 @@ struct OnboardingOverseerPage: View {
 
     var body: some View {
         OnboardingPageLayout(
-            step: .overseer,
+            heroSymbol: OnboardingStep.overseer.heroSymbol,
+            isCurrent: isCurrent,
             title: "onboarding.overseer.title",
             explanation: "onboarding.overseer.introduction",
-            showsCloudNote: showsCloudNote
+            showsCloudNote: flow.showsCloudNote(for: .overseer)
         ) {
             card
             // Onboarding only offers Contacts. Users who would rather not use
             // Contacts skip and type the details in `OverseerSettingsView`.
             OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.overseer.contactsNote")
+
+            if let greeting = flow.greetingPreview {
+                OnboardingGreetingBubble(text: greeting, caption: "onboarding.overseer.greetingCaption")
+                    .transition(
+                        reduceMotion
+                            ? .opacity
+                            : .move(edge: .bottom).combined(with: .opacity)
+                    )
+                    .motion(Motion.presence, value: flow.greetingPreview)
+            }
         }
         .background {
             OverseerContactPicker(isPresented: $isPickingContact) {
                 pickedFullName, pickedPhone, pickedFirst, pickedLast in
-                fullName = pickedFullName
-                phoneNumber = pickedPhone
-                firstName = pickedFirst
-                lastName = pickedLast
-                onChange()
+                flow.chooseOverseer(
+                    OverseerChoice(
+                        fullName: pickedFullName,
+                        phoneNumber: pickedPhone,
+                        firstName: pickedFirst,
+                        lastName: pickedLast
+                    ))
             }
         }
     }
 
     private var card: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.spacious) {
+        let overseer = flow.overseer
+        return VStack(alignment: .leading, spacing: HugoLayout.Spacing.spacious) {
             nameLayout {
-                Image(systemName: fullName.isEmpty ? "person.crop.circle" : "person.crop.circle.fill")
+                Image(systemName: overseer.fullName.isEmpty ? "person.crop.circle" : "person.crop.circle.fill")
                     .font(.largeTitle)
-                    .foregroundStyle(fullName.isEmpty ? Color.secondary : Color.hugoAccent)
+                    .foregroundStyle(overseer.fullName.isEmpty ? Color.secondary : Color.hugoAccent)
                     .contentTransition(.symbolEffect(.replace))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: HugoLayout.Spacing.tight) {
-                    Text(fullName.isEmpty ? String(localized: "report.overseer.empty") : fullName)
+                    Text(overseer.fullName.isEmpty ? String(localized: "report.overseer.empty") : overseer.fullName)
                         .font(.headline)
-                    if !fullName.isEmpty, !phoneNumber.isEmpty {
-                        Text(phoneNumber)
+                    if !overseer.fullName.isEmpty, !overseer.phoneNumber.isEmpty {
+                        Text(overseer.phoneNumber)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -87,12 +96,10 @@ struct OnboardingOverseerPage: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(.rect(cornerRadius: HugoLayout.CornerRadius.card))
-        .motion(Motion.presence, value: fullName)
+        .motion(Motion.presence, value: overseer.fullName)
     }
 }
 
 #Preview {
-    NavigationStack {
-        OnboardingOverseerPage(showsCloudNote: false, onChange: {})
-    }
+    OnboardingOverseerPage(flow: OnboardingFlow(), isCurrent: true)
 }

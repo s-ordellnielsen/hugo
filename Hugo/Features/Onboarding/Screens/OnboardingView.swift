@@ -1,74 +1,80 @@
+import Combine
 import SwiftUI
 
-/// The first-run setup: a welcome page, then one page per setting, pushed in
-/// a navigation stack so the user can go back.
+/// The first-run setup, shown full screen. One container holds the three
+/// pages side by side. The top bar (back button and progress) and the bottom
+/// button stay fixed; only the page content slides.
 struct OnboardingView: View {
     let onComplete: () -> Void
 
-    @AppStorage(UserDefaultsKeys.publisherStatus) private var currentStatus = ""
-    @AppStorage(UserDefaultsKeys.overseerFullName) private var overseerFullName = ""
-
-    @State private var path: [OnboardingStep] = []
-    /// The steps whose setting the user changed during this onboarding. It
-    /// lives here, not in the pages, because going back and forward again
-    /// creates a page anew.
-    @State private var changedSteps: Set<OnboardingStep> = []
+    @State private var flow = OnboardingFlow()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        NavigationStack(path: $path) {
-            page(for: .welcome)
-                .navigationDestination(for: OnboardingStep.self) { step in
-                    page(for: step)
-                }
+        ZStack {
+            ForEach(OnboardingStep.allCases, id: \.self) { step in
+                let index = step.rawValue
+                let current = flow.step.rawValue
+                let reduce = reduceMotion
+                page(for: step)
+                    .visualEffect { content, proxy in
+                        content
+                            .offset(x: reduce ? 0 : CGFloat(index - current) * proxy.size.width)
+                            .opacity(index == current ? 1 : 0)
+                    }
+                    .accessibilityHidden(step != flow.step)
+                    .allowsHitTesting(step == flow.step)
+            }
+        }
+        .motion(Motion.presence, value: flow.step)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { Color(.systemGroupedBackground).ignoresSafeArea() }
+        .safeAreaBar(edge: .top) {
+            OnboardingTopBar(step: flow.step, canGoBack: flow.canGoBack) {
+                flow.back()
+            }
+        }
+        .safeAreaBar(edge: .bottom) {
+            OnboardingStepBar(
+                titleKey: flow.isLastStep ? "splash.action.complete" : "onboarding.action.continue",
+                isEnabled: flow.canContinue
+            ) {
+                flow.advance()
+            }
+        }
+        .onChange(of: flow.step) {
+            AccessibilityNotification.ScreenChanged().post()
+        }
+        .onReceive(
+            NotificationCenter.default
+                .publisher(for: UserDefaults.didChangeNotification)
+                .receive(on: RunLoop.main)
+        ) { _ in
+            flow.refreshFromDefaults()
+        }
+        .sensoryFeedback(.success, trigger: flow.isFinishing) { _, finishing in finishing }
+        .task(id: flow.isFinishing) {
+            guard flow.isFinishing else { return }
+            do {
+                try await Task.sleep(for: .milliseconds(350))
+            } catch {
+                return
+            }
+            onComplete()
         }
         .interactiveDismissDisabled(true)
     }
 
-    private func advance(from step: OnboardingStep) {
-        if let next = step.next {
-            path.append(next)
-        } else {
-            onComplete()
-        }
-    }
-
-    private func markChanged(_ step: OnboardingStep) {
-        changedSteps.insert(step)
-    }
-
     @ViewBuilder
     private func page(for step: OnboardingStep) -> some View {
-        let isLast = step.next == nil
+        let isCurrent = step == flow.step
         switch step {
         case .welcome:
-            OnboardingWelcomePage()
-                .safeAreaBar(edge: .bottom) {
-                    OnboardingStepBar(isLast: isLast) { advance(from: step) }
-                }
+            OnboardingWelcomePage(isCurrent: isCurrent)
         case .publisherStatus:
-            OnboardingPublisherStatusPage(
-                showsCloudNote: step.showsCloudNote(hasValue: !currentStatus.isEmpty, changedSteps: changedSteps),
-                onChange: { markChanged(step) }
-            )
-            .safeAreaBar(edge: .bottom) {
-                OnboardingStepBar(isLast: isLast, canContinue: !currentStatus.isEmpty) {
-                    advance(from: step)
-                }
-            }
+            OnboardingPublisherStatusPage(flow: flow, isCurrent: isCurrent)
         case .overseer:
-            OnboardingOverseerPage(
-                showsCloudNote: step.showsCloudNote(hasValue: !overseerFullName.isEmpty, changedSteps: changedSteps),
-                onChange: { markChanged(step) }
-            )
-            .safeAreaBar(edge: .bottom) {
-                OnboardingStepBar(
-                    isLast: isLast,
-                    canContinue: !overseerFullName.isEmpty,
-                    onSkip: overseerFullName.isEmpty ? { advance(from: step) } : nil
-                ) {
-                    advance(from: step)
-                }
-            }
+            OnboardingOverseerPage(flow: flow, isCurrent: isCurrent)
         }
     }
 }

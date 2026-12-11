@@ -1,42 +1,62 @@
 import SwiftUI
 
-/// Onboarding step 1 of 2: the publisher status, which sets the user's goal.
-/// `OnboardingView` keeps Continue off until a status is chosen.
+/// Onboarding page 1 of 2: the publisher status, which sets the user's goal.
+/// Picking a status does not advance. The container keeps Continue off until
+/// a status is chosen.
 struct OnboardingPublisherStatusPage: View {
-    /// Whether to say that the status came from the user's other devices.
-    let showsCloudNote: Bool
-    /// Called when the user picks a status on this page.
-    let onChange: () -> Void
+    let flow: OnboardingFlow
+    /// Whether this page is the one on screen.
+    let isCurrent: Bool
 
-    @AppStorage(UserDefaultsKeys.publisherStatus) private var currentStatus = ""
+    @State private var presentedHelp: HelpArticle?
 
-    /// The stored status. Setting it also calls `onChange`.
+    /// The stored status, read from and written to `flow`.
     private var selection: Binding<String> {
         Binding(
-            get: { currentStatus },
-            set: { newValue in
-                currentStatus = newValue
-                onChange()
-            }
+            get: { flow.publisherStatus },
+            set: { flow.selectStatus($0) }
         )
     }
 
     var body: some View {
         OnboardingPageLayout(
-            step: .publisherStatus,
+            heroSymbol: OnboardingStep.publisherStatus.heroSymbol,
+            isCurrent: isCurrent,
             title: "onboarding.publisherStatus.title",
             explanation: "onboarding.publisherStatus.explanation",
-            showsCloudNote: showsCloudNote
+            showsCloudNote: flow.showsCloudNote(for: .publisherStatus)
         ) {
-            VStack(spacing: HugoLayout.Spacing.compact) {
-                PublisherStatusOptionsView(selection: selection, rowStyle: .card)
+            VStack(alignment: .leading, spacing: HugoLayout.Spacing.spacious) {
+                VStack(spacing: HugoLayout.Spacing.compact) {
+                    PublisherStatusOptionsView(selection: selection, rowStyle: .card)
+                }
+                .sensoryFeedback(.selection, trigger: flow.publisherStatus)
+
+                if !flow.publisherStatus.isEmpty {
+                    OnboardingGoalFigureView(figure: flow.goalFigure)
+                        .transition(.opacity)
+                }
+
+                if flow.showsCatchUpNote {
+                    OnboardingNote(symbol: "calendar.badge.clock", text: "onboarding.catchUp.note")
+                    Button("onboarding.catchUp.learnMore") {
+                        presentedHelp = .catchUpEarlierMonths
+                    }
+                    .buttonStyle(.borderless)
+                    .frame(minHeight: HugoLayout.Size.minimumHitTarget)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .transition(.opacity)
+                }
             }
+            .motion(Motion.presence, value: flow.publisherStatus)
+            .motion(Motion.presence, value: flow.showsCatchUpNote)
+        }
+        .sheet(item: $presentedHelp) { article in
+            HelpView(for: article.resourceName)
         }
     }
 }
 
 #Preview {
-    NavigationStack {
-        OnboardingPublisherStatusPage(showsCloudNote: true, onChange: {})
-    }
+    OnboardingPublisherStatusPage(flow: OnboardingFlow(), isCurrent: true)
 }

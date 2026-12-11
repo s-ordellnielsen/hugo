@@ -1,21 +1,29 @@
 import SwiftUI
 
 /// The first onboarding page: what Hugo does, in four rows, and that Hugo
-/// collects nothing. Once the sheet has slid up, the rows fade in and rise one
-/// after another. With Reduce Motion on, they fade in together as the page
-/// opens, without moving.
+/// collects nothing. When the page becomes current, the rows fade in and rise
+/// one after another. With Reduce Motion on, they fade in together, without
+/// moving.
 struct OnboardingWelcomePage: View {
-    /// How long the rows wait after the page appears. The sheet slides up
-    /// during that time, and its movement would hide the rows' animation.
+    /// How long the rows wait after the page appears, so the slide in has
+    /// mostly finished before they start.
     private static let firstRowDelay: Double = 0.6
     /// The time between one row starting and the next.
     private static let rowStagger: Double = 0.12
+
+    /// Whether this page is the one on screen.
+    let isCurrent: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShowingRows = false
 
     var body: some View {
-        OnboardingPageLayout(step: .welcome, title: "splash.title", explanation: "splash.subtitle") {
+        OnboardingPageLayout(
+            heroSymbol: OnboardingStep.welcome.heroSymbol,
+            isCurrent: isCurrent,
+            title: "splash.title",
+            explanation: "splash.subtitle"
+        ) {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.section) {
                 appearing(0) {
                     OnboardingFeatureRow(
@@ -50,10 +58,9 @@ struct OnboardingWelcomePage: View {
                 }
             }
         }
-        // The setup pages start below their back button. This page has none,
-        // and its title gets more room above it than theirs.
-        .contentMargins(.top, HugoLayout.Spacing.section * 2, for: .scrollContent)
-        .onAppear { isShowingRows = true }
+        .onChange(of: isCurrent, initial: true) { _, current in
+            if current { isShowingRows = true }
+        }
     }
 
     /// Fades a row in after the rows above it, and slides it up a little
@@ -70,7 +77,5 @@ struct OnboardingWelcomePage: View {
 }
 
 #Preview {
-    NavigationStack {
-        OnboardingWelcomePage()
-    }
+    OnboardingWelcomePage(isCurrent: true)
 }

@@ -1,50 +1,42 @@
 import SwiftUI
 
-/// The buttons at the bottom of every onboarding page: the main button and,
-/// on optional steps, a skip button. `OnboardingView` puts it in a
-/// `safeAreaBar`, so the page scrolls under it.
+/// The main button at the bottom of every onboarding page. `OnboardingView`
+/// puts it in a `safeAreaBar`, so it stays put while the pages slide.
 struct OnboardingStepBar: View {
-    let isLast: Bool
-    var canContinue = true
-    var onSkip: (() -> Void)? = nil
-    let onContinue: () -> Void
+    /// The localization key of the button title, such as "onboarding.action.continue".
+    let titleKey: String
+    let isEnabled: Bool
+    let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private var continueTitle: LocalizedStringKey {
-        isLast ? "splash.action.complete" : "onboarding.action.continue"
-    }
-
-    /// The same side margins as `OnboardingPageLayout`, so the buttons line up
-    /// with the text above them.
+    /// The same side margins as `OnboardingPageLayout`, so the button lines up
+    /// with the text above it.
     private var sideMargin: CGFloat {
         dynamicTypeSize.isAccessibilitySize ? HugoLayout.Spacing.spacious : HugoLayout.Spacing.section
     }
 
     var body: some View {
-        VStack(spacing: HugoLayout.Spacing.compact) {
-            Button(action: onContinue) {
-                Text(continueTitle)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.glassProminent)
-            .tint(.hugoAccent)
-            .controlSize(.large)
-            .disabled(!canContinue)
-
-            if let onSkip {
-                Button("onboarding.action.skip", action: onSkip)
-                    .frame(minHeight: HugoLayout.Size.minimumHitTarget)
-            }
+        Button(action: action) {
+            Text(LocalizedStringKey(titleKey))
+                .frame(maxWidth: .infinity)
+                .contentTransition(.interpolate)
+                .motion(Motion.value, value: titleKey)
         }
+        .buttonStyle(.glassProminent)
+        .tint(.hugoAccent)
+        .controlSize(.large)
+        .disabled(!isEnabled)
         .padding(.horizontal, sideMargin)
         .padding(.vertical, HugoLayout.Spacing.compact)
+        .readableContentWidth()
+        .frame(maxWidth: .infinity)
     }
 }
 
 #Preview {
     VStack {
         Spacer()
-        OnboardingStepBar(isLast: false, canContinue: false, onSkip: {}, onContinue: {})
+        OnboardingStepBar(titleKey: "onboarding.action.continue", isEnabled: false) {}
     }
 }
