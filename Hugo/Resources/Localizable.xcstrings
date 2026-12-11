@@ -2349,35 +2349,35 @@
       }
     },
     "onboarding.overseer.greetingCaption" : {
-      "comment" : "Caption above the preview of the report greeting on the onboarding overseer page.",
+      "comment" : "Caption above the example report on the onboarding overseer page.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Din rapport begynder sådan her"
+            "value" : "Din rapport ser sådan her ud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your report will start like this"
+            "value" : "Your report will look like this"
           }
         }
       }
     },
     "onboarding.overseer.greetingFootnote" : {
-      "comment" : "Footnote under the greeting preview on the onboarding overseer page, saying the greeting can be changed later.",
+      "comment" : "Footnote under the example report on the onboarding overseer page, saying the numbers are an example and the greeting can be changed later.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kan ændre hilsenen senere under Rapport i Indstillinger."
+            "value" : "Tallene er et eksempel. Du kan ændre hilsenen senere under Rapport i Indstillinger."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change this greeting later in Settings under Report."
+            "value" : "The numbers are an example. You can change the greeting later in Settings under Report."
           }
         }
       }

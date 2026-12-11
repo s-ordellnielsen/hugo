@@ -33,17 +33,13 @@ struct OnboardingOverseerPage: View {
             explanation: "onboarding.overseer.introduction"
         ) {
             card
-            // Onboarding only offers Contacts. Users who would rather not use
-            // Contacts continue without choosing and type the details in
-            // `OverseerSettingsView`.
-            OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.overseer.contactsNote")
 
             // The animation sits on a container that stays, so the bubble's
             // insertion transition plays.
             VStack {
-                if let greeting = flow.greetingPreview {
+                if let report = flow.reportPreview {
                     OnboardingGreetingBubble(
-                        text: greeting,
+                        text: report,
                         caption: "onboarding.overseer.greetingCaption",
                         footnote: "onboarding.overseer.greetingFootnote"
                     )
@@ -54,7 +50,7 @@ struct OnboardingOverseerPage: View {
                     )
                 }
             }
-            .motion(Motion.presence, value: flow.greetingPreview)
+            .motion(Motion.presence, value: flow.reportPreview)
         }
         .background {
             OverseerContactPicker(isPresented: $isPickingContact) {
@@ -99,6 +95,14 @@ struct OnboardingOverseerPage: View {
             }
             .buttonStyle(.glass)
             .controlSize(.large)
+
+            // Onboarding only offers Contacts. The note also tells users who
+            // would rather not use Contacts that they can continue and type
+            // the details in `OverseerSettingsView`.
+            Text("onboarding.overseer.contactsNote")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(HugoLayout.Spacing.card)
         .frame(maxWidth: .infinity, alignment: .leading)

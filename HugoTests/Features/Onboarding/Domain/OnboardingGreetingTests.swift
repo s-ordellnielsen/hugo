@@ -17,8 +17,8 @@ struct OnboardingGreetingTests {
     private let locale = Locale(identifier: "en_US")
 
     @Test
-    func defaultTemplateRendersTheFirstNameAndMonth() {
-        let greeting = OnboardingGreeting.render(
+    func defaultTemplateRendersTheFirstNameAndMonthAboveTheSampleNumbers() {
+        let report = OnboardingGreeting.sampleReport(
             template: "",
             firstName: "Anna",
             fullName: "Anna Larsen",
@@ -27,12 +27,12 @@ struct OnboardingGreetingTests {
             calendar: calendar,
             locale: locale
         )
-        #expect(greeting == "Hi Anna!\nHere is my report for December.")
+        #expect(report == "Hi Anna!\nHere is my report for December.\n\nField Service: 10 h\nBible studies: 2")
     }
 
     @Test
     func customTemplateIsUsed() {
-        let greeting = OnboardingGreeting.render(
+        let report = OnboardingGreeting.sampleReport(
             template: "Dear {first} {last}, {month} {year}",
             firstName: "Anna",
             fullName: "Anna Larsen",
@@ -41,12 +41,12 @@ struct OnboardingGreetingTests {
             calendar: calendar,
             locale: locale
         )
-        #expect(greeting == "Dear Anna Larsen, December 2026")
+        #expect(report == "Dear Anna Larsen, December 2026\n\nField Service: 10 h\nBible studies: 2")
     }
 
     @Test
     func emptyFirstNameFallsBackToTheFullName() {
-        let greeting = OnboardingGreeting.render(
+        let report = OnboardingGreeting.sampleReport(
             template: "",
             firstName: "",
             fullName: "Anna Larsen",
@@ -55,6 +55,6 @@ struct OnboardingGreetingTests {
             calendar: calendar,
             locale: locale
         )
-        #expect(greeting == "Hi Anna Larsen!\nHere is my report for December.")
+        #expect(report == "Hi Anna Larsen!\nHere is my report for December.\n\nField Service: 10 h\nBible studies: 2")
     }
 }

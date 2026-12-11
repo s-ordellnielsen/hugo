@@ -139,10 +139,10 @@ final class OnboardingFlow {
         OnboardingGoalFigure(status: PublisherStatus.status(for: publisherStatus))
     }
 
-    /// The greeting the report will start with, or nil before an overseer is chosen.
-    var greetingPreview: String? {
+    /// An example of the report with the greeting filled in, or nil before an overseer is chosen.
+    var reportPreview: String? {
         guard !overseer.fullName.isEmpty else { return nil }
-        return OnboardingGreeting.render(
+        return OnboardingGreeting.sampleReport(
             template: greetingTemplate,
             firstName: overseer.firstName,
             fullName: overseer.fullName,

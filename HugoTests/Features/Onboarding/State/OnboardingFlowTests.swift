@@ -146,14 +146,16 @@ struct OnboardingFlowTests {
     }
 
     @Test
-    func greetingPreviewNeedsAnOverseer() {
+    func reportPreviewNeedsAnOverseer() {
         let (defaults, name) = makeDefaults()
         defer { removeSuite(name) }
         let flow = OnboardingFlow(
             defaults: defaults, now: date(2026, 12, 11), calendar: calendar, locale: Locale(identifier: "en_US"))
-        #expect(flow.greetingPreview == nil)
+        #expect(flow.reportPreview == nil)
         flow.chooseOverseer(anna())
-        #expect(flow.greetingPreview == "Hi Anna!\nHere is my report for December.")
+        #expect(
+            flow.reportPreview
+                == "Hi Anna!\nHere is my report for December.\n\nField Service: 10 h\nBible studies: 2")
     }
 
     @Test
