@@ -62,15 +62,16 @@ struct DurationDialScaleTests {
         // Without a glide only the nearest tick counts.
         #expect(DurationDialScale.pulledMinute(landing: 62, glideMinutes: 0) == 60)
         #expect(DurationDialScale.pulledMinute(landing: 63, glideMinutes: 0) == nil)
-        // Half the pull: hours reach 5 minutes, quarters 3.25.
-        #expect(DurationDialScale.pulledMinute(landing: 64, glideMinutes: 22.5) == 60)
-        #expect(DurationDialScale.pulledMinute(landing: 72, glideMinutes: 22.5) == 75)
-        #expect(DurationDialScale.pulledMinute(landing: 71, glideMinutes: 22.5) == nil)
-        // Full pull: hours reach 7.5 minutes, quarters 4.
-        #expect(DurationDialScale.pulledMinute(landing: 67, glideMinutes: 200) == 60)
-        #expect(DurationDialScale.pulledMinute(landing: 71.5, glideMinutes: 200) == 75)
-        #expect(DurationDialScale.pulledMinute(landing: 69, glideMinutes: 200) == nil)
-        #expect(DurationDialScale.pulledMinute(landing: 81, glideMinutes: 200) == nil)
+        // A 45-minute glide: hours reach 9.375 minutes, quarters 5.
+        #expect(DurationDialScale.pulledMinute(landing: 69, glideMinutes: 45) == 60)
+        #expect(DurationDialScale.pulledMinute(landing: 71, glideMinutes: 45) == 75)
+        #expect(DurationDialScale.pulledMinute(landing: 81, glideMinutes: 45) == nil)
+        // A 90-minute glide: hours reach 16.25 minutes, quarters cover the rest.
+        #expect(DurationDialScale.pulledMinute(landing: 76, glideMinutes: 90) == 60)
+        #expect(DurationDialScale.pulledMinute(landing: 82, glideMinutes: 90) == 75)
+        // A very quick flick always stops on a whole hour.
+        #expect(DurationDialScale.pulledMinute(landing: 89, glideMinutes: 180) == 60)
+        #expect(DurationDialScale.pulledMinute(landing: 91, glideMinutes: 500) == 120)
     }
 
     @Test func aFlickSettlesOnThePullingMinute() {

@@ -67,30 +67,30 @@ nonisolated struct DurationDialScale: Equatable {
         }
     }
 
-    /// How far from a whole hour, in minutes, a flick at full pull still
-    /// settles on it.
-    static let hourReach = 7.5
-    /// How far from :15, :30 or :45 a flick at full pull still settles there.
-    static let quarterReach = 4.0
-    /// How many minutes a flick glides before it gets the full pull. Shorter
-    /// flicks pull less, and a drag that stops before the finger lifts does
-    /// not pull at all.
-    static let fullPullGlide = 45.0
+    /// How many minutes a flick glides before a whole hour catches it from
+    /// anywhere, up to 30 minutes away.
+    static let hourCatchAllGlide = 180.0
+    /// How many minutes a flick glides before quarters reach their furthest,
+    /// 7.5 minutes, so no 5-minute tick between them is left.
+    static let quarterFullGlide = 90.0
 
     /// The whole hour or quarter a flick that would stop at `landing` settles
-    /// on instead of the nearest tick, or nil if none is close enough. Without
-    /// pull every tick reaches half a step, 2.5 minutes. The longer the glide,
-    /// the further hours reach, up to `hourReach`, and quarters, up to
-    /// `quarterReach`. Hours come first, so a quick flick most often stops on
-    /// a whole hour, then on a quarter, then on any 5 minutes.
+    /// on instead of the nearest tick, or nil if none is close enough. The
+    /// scroll view sets the glide from the finger's speed, so the pull grows
+    /// with the force of the flick. Without a glide every tick reaches half a
+    /// step, 2.5 minutes. Hours reach further the longer the glide, until
+    /// `hourCatchAllGlide`, where every flick stops on a whole hour. Quarters
+    /// grow more slowly, and hours come first, so a flick stops on a whole
+    /// hour most often, then on a quarter, then on any 5 minutes.
     static func pulledMinute(landing: Double, glideMinutes: Double) -> Int? {
-        let strength = min(1, max(0, glideMinutes / fullPullGlide))
         let halfStep = Double(coarseStepMinutes) / 2
-        func reach(_ full: Double) -> Double { halfStep + (full - halfStep) * strength }
+        func reach(_ furthest: Double, at fullGlide: Double) -> Double {
+            halfStep + (furthest - halfStep) * min(1, max(0, glideMinutes / fullGlide))
+        }
         let hour = (landing / 60).rounded() * 60
-        if abs(landing - hour) < reach(hourReach) { return Int(hour) }
+        if abs(landing - hour) <= reach(30, at: hourCatchAllGlide) { return Int(hour) }
         let quarter = (landing / 15).rounded() * 15
-        if abs(landing - quarter) < reach(quarterReach) { return Int(quarter) }
+        if abs(landing - quarter) < reach(7.5, at: quarterFullGlide) { return Int(quarter) }
         return nil
     }
 
