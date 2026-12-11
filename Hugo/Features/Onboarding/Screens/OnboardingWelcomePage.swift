@@ -54,7 +54,7 @@ struct OnboardingWelcomePage: View {
                     )
                 }
                 appearing(4) {
-                    OnboardingNote(symbol: "lock.shield.fill", text: "onboarding.welcome.privacy")
+                    OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.welcome.privacy")
                 }
             }
         }

@@ -32,8 +32,7 @@ struct OnboardingNote: View {
 
 #Preview {
     VStack(spacing: HugoLayout.Spacing.spacious) {
-        OnboardingNote(symbol: "lock.shield.fill", text: "onboarding.welcome.privacy")
-        OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.overseer.contactsNote")
+        OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.welcome.privacy")
     }
     .padding()
     .background(Color(.systemGroupedBackground))
