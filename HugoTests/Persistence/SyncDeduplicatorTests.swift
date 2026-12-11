@@ -427,4 +427,20 @@ struct SyncDeduplicatorTests {
         #expect(repaired == 0)
         #expect(entry.date == utcDate(6, 30, hour: 22))
     }
+
+    @Test
+    func latestOfASentAndAHandEnteredReportWinsForOneMonth() throws {
+        let context = try makeContext()
+        let sentReport = makeReport(submittedAt: early, in: context)
+        let handEntered = makeReport(submittedAt: late, in: context)
+        handEntered.originRaw = "handEntered"
+        try context.save()
+
+        try SyncDeduplicator(context: context).mergeDuplicateMonthlyReports()
+
+        let reports = try context.fetch(FetchDescriptor<SubmittedReport>())
+        #expect(reports.count == 1)
+        #expect(reports.first === handEntered)
+        #expect(!reports.contains { $0 === sentReport })
+    }
 }

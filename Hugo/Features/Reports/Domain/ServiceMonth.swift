@@ -31,6 +31,17 @@ nonisolated struct ServiceMonth: Identifiable {
         submittedReport?.isSubmitted ?? false
     }
 
+    /// True when the month's report was typed in by hand, with no entries behind it.
+    var isHandEntered: Bool {
+        submittedReport?.isHandEntered ?? false
+    }
+
+    /// False for a hand-entered month: it is never built from entries, because
+    /// that would replace the typed hours with the month's entries.
+    var canSubmitFromEntries: Bool {
+        !isHandEntered
+    }
+
     /// The title of the action that sends this month's report: submit it,
     /// submit an updated report after changes, or submit it again.
     var submitActionTitle: LocalizedStringResource {
@@ -40,7 +51,7 @@ nonisolated struct ServiceMonth: Identifiable {
 
     /// True when the month was submitted and `entry` was created after the report was sent.
     func isUnreported(_ entry: Entry) -> Bool {
-        guard isSubmitted, let submittedReport else { return false }
+        guard isSubmitted, !isHandEntered, let submittedReport else { return false }
         return entry.createdAt > submittedReport.entriesCutoff
     }
 
@@ -49,7 +60,11 @@ nonisolated struct ServiceMonth: Identifiable {
     var contribution: MonthContribution {
         if let submission = submittedReport, submission.isSubmitted {
             let studies = submission.totalBibleStudies ?? 0
-            let credit = TimeInterval(submission.schoolCreditHours ?? 0) * 3_600
+            // A hand-entered report stores no school credit, so the month's live credit counts.
+            let credit =
+                isHandEntered
+                ? TimeInterval(schoolCreditHours) * 3_600
+                : TimeInterval(submission.schoolCreditHours ?? 0) * 3_600
 
             guard !submission.reportingLines.isEmpty else {
                 let main = TimeInterval(submission.submittedHours ?? 0) * 3_600
@@ -86,7 +101,9 @@ nonisolated struct ServiceMonth: Identifiable {
     /// month isn't submitted, its report has no saved lines, or nothing was
     /// rounded or transferred.
     var adjustments: ReportAdjustments? {
-        guard isSubmitted, let report = submittedReport, !report.reportingLines.isEmpty else { return nil }
+        guard isSubmitted, !isHandEntered, let report = submittedReport, !report.reportingLines.isEmpty else {
+            return nil
+        }
         let adjustments = ReportAdjustments(lines: report.reportingLines)
         return adjustments.isEmpty ? nil : adjustments
     }
@@ -134,11 +151,14 @@ nonisolated struct ServiceMonth: Identifiable {
     /// the month's current per-line totals or Bible studies differ from what was
     /// submitted. The comparison applies only to reports whose stored lines add
     /// up to their `actualTotalSeconds`; reports migrated from V10 may not, and
-    /// keep the creation-time rule alone.
+    /// keep the creation-time rule alone. A hand-entered report has no entries
+    /// to compare with, so it is never out of date.
     private static func unreportedChange(
         report: SubmittedReport?, monthEntries: [Entry], schoolCreditHours: Int, calendar: Calendar
     ) -> UnreportedChange? {
         guard let report, report.isSubmitted else { return nil }
+        // A hand-entered report has no entries to compare with, so it is never out of date.
+        if report.isHandEntered { return nil }
         let cutoff = report.entriesCutoff
         if monthEntries.contains(where: { $0.createdAt > cutoff }) { return .newEntries }
         if (report.schoolCreditHours ?? 0) != schoolCreditHours { return .changedTotals }

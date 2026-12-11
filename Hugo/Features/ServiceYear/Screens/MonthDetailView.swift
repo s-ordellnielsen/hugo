@@ -14,6 +14,7 @@ struct MonthDetailView: View {
 
     @State private var isPresentingAddEntry = false
     @State private var isPresentingSubmitSheet = false
+    @State private var isEditingHours = false
     @State private var addingSchool: School?
     @State private var editingSchoolCredit: SchoolCredit?
 
@@ -47,6 +48,9 @@ struct MonthDetailView: View {
             NavigationStack {
                 SubmitReportView(month: month.id)
             }
+        }
+        .sheet(isPresented: $isEditingHours) {
+            EarlierMonthsView(year: TheocraticYear.containing(month.id.date()))
         }
         .sheet(item: $addingSchool) { school in
             SchoolCreditFormView(month: month.id, defaultSchool: school)
@@ -87,7 +91,14 @@ extension MonthDetailView {
 
     @ViewBuilder
     private var reportStatus: some View {
-        if let submittedAt = month.submittedReport?.submittedDate {
+        if month.isHandEntered, let enteredAt = month.submittedReport?.submittedDate {
+            statusLine(
+                Text("report.status.enteredByHand.\(enteredAt.formatted(date: .abbreviated, time: .omitted))"),
+                systemImage: "square.and.pencil",
+                iconStyle: .hugoAccent,
+                textStyle: .secondary
+            )
+        } else if let submittedAt = month.submittedReport?.submittedDate {
             statusLine(
                 Text("report.status.submitted.\(submittedAt.formatted(date: .abbreviated, time: .omitted))"),
                 systemImage: "checkmark.circle.fill",
@@ -136,6 +147,31 @@ extension MonthDetailView {
 
     @ViewBuilder
     private var submitButton: some View {
+        if month.isHandEntered {
+            editHoursButton
+        } else {
+            sendReportButton
+        }
+    }
+
+    /// A hand-entered month has no entries to send; its typed hours are edited instead.
+    private var editHoursButton: some View {
+        Button {
+            isEditingHours = true
+        } label: {
+            Label {
+                Text("earlierMonths.edit.button")
+            } icon: {
+                Image(systemName: "square.and.pencil")
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .controlSize(.large)
+        .buttonStyle(.glass)
+    }
+
+    @ViewBuilder
+    private var sendReportButton: some View {
         let button = Button {
             isPresentingSubmitSheet = true
         } label: {
@@ -190,7 +226,11 @@ extension MonthDetailView {
         } header: {
             Text("monthDetail.section.summary")
         } footer: {
-            adjustmentsFooter
+            if month.isHandEntered {
+                Text("monthDetail.enteredByHand.note")
+            } else {
+                adjustmentsFooter
+            }
         }
     }
 

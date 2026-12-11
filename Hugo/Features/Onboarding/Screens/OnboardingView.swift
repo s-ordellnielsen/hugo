@@ -1,4 +1,5 @@
 import Combine
+import SwiftData
 import SwiftUI
 
 /// The first-run setup, shown full screen. One container holds the three
@@ -8,13 +9,16 @@ struct OnboardingView: View {
     let onComplete: () -> Void
 
     @State private var flow = OnboardingFlow()
+    @State private var earlierMonths = EarlierMonthsFormModel()
+    @State private var saveError: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         ZStack {
-            ForEach(OnboardingStep.allCases, id: \.self) { step in
-                let index = step.rawValue
-                let current = flow.step.rawValue
+            ForEach(flow.steps, id: \.self) { step in
+                let index = flow.steps.firstIndex(of: step) ?? 0
+                let current = flow.steps.firstIndex(of: flow.step) ?? 0
                 let reduce = reduceMotion
                 page(for: step)
                     .visualEffect { content, proxy in
@@ -30,7 +34,7 @@ struct OnboardingView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { Color(.systemGroupedBackground).ignoresSafeArea() }
         .safeAreaBar(edge: .top) {
-            OnboardingTopBar(step: flow.step, canGoBack: flow.canGoBack) {
+            OnboardingTopBar(stepNumber: flow.stepNumber, stepCount: flow.stepCount, canGoBack: flow.canGoBack) {
                 flow.back()
             }
         }
@@ -39,9 +43,10 @@ struct OnboardingView: View {
                 isLast: flow.isLastStep,
                 isEnabled: flow.canContinue
             ) {
-                flow.advance()
+                advance()
             }
         }
+        .errorAlert(message: $saveError)
         .onChange(of: flow.step) {
             AccessibilityNotification.ScreenChanged().post()
         }
@@ -73,9 +78,25 @@ struct OnboardingView: View {
             OnboardingWelcomePage(isCurrent: isCurrent)
         case .publisherStatus:
             OnboardingPublisherStatusPage(flow: flow, isCurrent: isCurrent)
+        case .earlierMonths:
+            OnboardingEarlierMonthsPage(model: earlierMonths, isCurrent: isCurrent)
         case .overseer:
             OnboardingOverseerPage(flow: flow, isCurrent: isCurrent)
         }
+    }
+
+    /// Saves the earlier months when leaving that page, then moves on. Going back does not save,
+    /// so typed hours stay in the model until Continue.
+    private func advance() {
+        if flow.step == .earlierMonths {
+            do {
+                try earlierMonths.save(using: EarlierMonthsService(context: modelContext))
+            } catch {
+                saveError = error.localizedDescription
+                return
+            }
+        }
+        flow.advance()
     }
 }
 

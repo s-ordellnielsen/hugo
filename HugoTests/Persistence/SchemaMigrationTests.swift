@@ -1112,6 +1112,64 @@ struct SchemaMigrationTests {
     }
 
     @Test
+    func migratingV14StoreKeepsReportsAndReadsThemAsSent() throws {
+        let store = try TemporaryStore()
+        defer { store.remove() }
+        let october = YearMonth(year: 2026, month: 10)
+        let fieldService = SchemaV14.Tracker(
+            name: "Field Service", type: .main, isDefault: true, iconName: "figure.walk"
+        )
+        let entry = SchemaV14.Entry(date: Date(), duration: 3_600, tracker: fieldService)
+        let report = SchemaV14.SubmittedReport(
+            year: 2026,
+            month: 10,
+            submittedHours: 1,
+            totalBibleStudies: 2,
+            reportingLines: [.init(typeRaw: "main", typeName: "", durationInSeconds: 3_600, submittedHours: 1)]
+        )
+        report.schoolCreditHours = 2
+        let credit = SchemaV14.SchoolCredit(schoolID: "pioneer-service-school", month: october, hours: 2)
+        try makeV14Store(
+            at: store.storeURL,
+            trackers: [fieldService],
+            entries: [entry],
+            reports: [report],
+            credits: [credit]
+        )
+
+        let container = try makeCurrentStore(at: store.storeURL)
+        let context = container.mainContext
+
+        let fetchedEntry = try #require(try context.fetch(FetchDescriptor<Entry>()).first)
+        #expect(fetchedEntry.tracker?.name == "Field Service")
+
+        let fetchedReport = try #require(try context.fetch(FetchDescriptor<SubmittedReport>()).first)
+        #expect(fetchedReport.reportingLines.count == 1)
+        #expect(fetchedReport.totalBibleStudies == 2)
+        #expect(fetchedReport.schoolCreditHours == 2)
+        #expect(fetchedReport.originRaw == nil)
+
+        let fetchedCredit = try #require(try context.fetch(FetchDescriptor<SchoolCredit>()).first)
+        #expect(fetchedCredit.hours == 2)
+    }
+
+    @Test
+    func currentStoreRoundTripsHandEnteredOrigin() throws {
+        let store = try TemporaryStore()
+        defer { store.remove() }
+
+        let container = try makeCurrentStore(at: store.storeURL)
+        let report = SubmittedReport(year: 2026, month: 9)
+        report.originRaw = "handEntered"
+        container.mainContext.insert(report)
+        try container.mainContext.save()
+
+        let reopened = try makeCurrentStore(at: store.storeURL)
+        let fetched = try #require(try reopened.mainContext.fetch(FetchDescriptor<SubmittedReport>()).first)
+        #expect(fetched.originRaw == "handEntered")
+    }
+
+    @Test
     func currentStoreRoundTripsSchoolCreditsAndReportCreditHours() throws {
         let store = try TemporaryStore()
         defer { store.remove() }
@@ -1304,6 +1362,24 @@ struct SchemaMigrationTests {
         let context = container.mainContext
         trackers.forEach(context.insert)
         entries.forEach(context.insert)
+        try context.save()
+    }
+
+    private func makeV14Store(
+        at url: URL,
+        trackers: [SchemaV14.Tracker] = [],
+        entries: [SchemaV14.Entry] = [],
+        reports: [SchemaV14.SubmittedReport] = [],
+        credits: [SchemaV14.SchoolCredit] = []
+    ) throws {
+        let schema = Schema(versionedSchema: SchemaV14.self)
+        let configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
+        let container = try ModelContainer(for: schema, configurations: [configuration])
+        let context = container.mainContext
+        trackers.forEach(context.insert)
+        entries.forEach(context.insert)
+        reports.forEach(context.insert)
+        credits.forEach(context.insert)
         try context.save()
     }
 

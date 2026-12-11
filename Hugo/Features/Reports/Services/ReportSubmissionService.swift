@@ -56,6 +56,7 @@ struct ReportSubmissionService {
         report.submittedHours = submittedHours
         report.totalBibleStudies = summary?.totalBibleStudies ?? 0
         report.schoolCreditHours = schoolCreditHours
+        report.originRaw = ReportOrigin.sent.rawValue
         report.reportingLines = results.map(\.persisted)
 
         reconcileCarriedInEntries(for: report, results: results, month: month, now: now)

@@ -13,6 +13,8 @@ final class OnboardingFlow {
     private let calendar: Calendar
     private let locale: Locale
 
+    /// The pages in order for the current month. The earlier months page is only in it outside September.
+    let steps: [OnboardingStep]
     private(set) var step: OnboardingStep = .welcome
     /// The steps whose setting the user changed. Persisted until `finish()`.
     private(set) var changedSteps: Set<OnboardingStep>
@@ -33,6 +35,8 @@ final class OnboardingFlow {
         self.now = now
         self.calendar = calendar
         self.locale = locale
+        steps = OnboardingStep.sequence(now: now, calendar: calendar)
+        step = steps[0]
         let stored = defaults.array(forKey: UserDefaultsKeys.onboardingChangedSteps) as? [Int] ?? []
         changedSteps = Set(stored.compactMap { OnboardingStep(rawValue: $0) })
         publisherStatus = defaults.string(forKey: UserDefaultsKeys.publisherStatus) ?? ""
@@ -46,19 +50,24 @@ final class OnboardingFlow {
     var canContinue: Bool {
         guard !isFinishing else { return false }
         switch step {
-        case .welcome, .overseer: return true
+        case .welcome, .overseer, .earlierMonths: return true
         case .publisherStatus: return !publisherStatus.isEmpty
         }
     }
 
-    var canGoBack: Bool { step.previous != nil }
+    var canGoBack: Bool { step.previous(in: steps) != nil }
 
-    var isLastStep: Bool { step.next == nil }
+    var isLastStep: Bool { step.next(in: steps) == nil }
+
+    /// The page's number in "Step N of …", or nil on the welcome page.
+    var stepNumber: Int? { step.setupNumber(in: steps) }
+
+    var stepCount: Int { OnboardingStep.setupCount(in: steps) }
 
     /// Moves to the next page, or finishes onboarding on the last one.
     func advance() {
         guard canContinue else { return }
-        if let next = step.next {
+        if let next = step.next(in: steps) {
             step = next
         } else {
             finish()
@@ -66,7 +75,7 @@ final class OnboardingFlow {
     }
 
     func back() {
-        if let previous = step.previous {
+        if let previous = step.previous(in: steps) {
             step = previous
         }
     }
@@ -122,6 +131,7 @@ final class OnboardingFlow {
         case .welcome: hasValue = false
         case .publisherStatus: hasValue = !publisherStatus.isEmpty
         case .overseer: hasValue = !overseer.fullName.isEmpty
+        case .earlierMonths: hasValue = false
         }
         return step.showsCloudNote(hasValue: hasValue, changedSteps: changedSteps)
     }

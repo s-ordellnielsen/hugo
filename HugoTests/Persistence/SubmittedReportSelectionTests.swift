@@ -58,4 +58,37 @@ struct SubmittedReportSelectionTests {
         #expect(byMonth[YearMonth(year: 2026, month: 6)] === juneReport)
         #expect(byMonth[YearMonth(year: 2026, month: 7)] === julyReport)
     }
+
+    @Test
+    func aHandEnteredReportWinsWhenItWasSubmittedLater() {
+        let sentReport = SubmittedReport(year: 2026, month: 6, submittedAt: sent)
+        let handEntered = SubmittedReport(year: 2026, month: 6, submittedAt: sent.addingTimeInterval(86_400))
+        handEntered.originRaw = "handEntered"
+
+        let canonical = SubmittedReportSelection.canonical(for: june, in: [sentReport, handEntered])
+
+        #expect(canonical === handEntered)
+    }
+
+    @Test
+    func aSentReportWinsWhenItWasSubmittedLater() {
+        let sentReport = SubmittedReport(year: 2026, month: 6, submittedAt: sent.addingTimeInterval(86_400))
+        let handEntered = SubmittedReport(year: 2026, month: 6, submittedAt: sent)
+        handEntered.originRaw = "handEntered"
+
+        let canonical = SubmittedReportSelection.canonical(for: june, in: [sentReport, handEntered])
+
+        #expect(canonical === sentReport)
+    }
+
+    @Test
+    func aHandEnteredReportBeatsAPlaceholder() {
+        let placeholder = SubmittedReport(year: 2026, month: 6, submittedAt: .distantPast)
+        let handEntered = SubmittedReport(year: 2026, month: 6, submittedAt: sent)
+        handEntered.originRaw = "handEntered"
+
+        let canonical = SubmittedReportSelection.canonical(for: june, in: [placeholder, handEntered])
+
+        #expect(canonical === handEntered)
+    }
 }

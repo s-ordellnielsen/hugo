@@ -20,6 +20,10 @@ struct AddCategoryView: View {
     @State private var iconPickerIsPresented = false
     @State private var errorMessage: String?
 
+    init(initialKind: TrackerType = .main) {
+        _type = State(initialValue: initialKind)
+    }
+
     var body: some View {
         NavigationStack {
             Form {

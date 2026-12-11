@@ -67,6 +67,10 @@ One month together with its entries and its canonical report. It tells whether t
 A saved report for a month that was never actually sent, left behind when older data was upgraded. It counts as not submitted.
 _Avoid_: Sentinel, backfill
 
+**Hand-entered report**:
+A submitted report the user typed in as whole hours for each reporting line, for a month without entries, such as a month before the user started using Hugo. It counts as submitted and holds no entries, so it is never built again from entries.
+_Avoid_: Backfill, manual report, imported report
+
 **Reporting line**:
 One line of a report: the Field Service line, which holds all Field Service time, or one Credit category. Each line is rounded on its own. School credit is sent on lines of its own but is not a reporting line.
 

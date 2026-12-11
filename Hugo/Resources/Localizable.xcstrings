@@ -830,6 +830,193 @@
         }
       }
     },
+    "earlierMonths.addCredit.button" : {
+      "comment" : "Button that adds a Credit category from the earlier months screen.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilføj en kreditkategori"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a Credit category"
+          }
+        }
+      }
+    },
+    "earlierMonths.edit.button" : {
+      "comment" : "Button on a hand-entered month's page that opens the earlier months screen.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redigér timer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit hours"
+          }
+        }
+      }
+    },
+    "earlierMonths.empty.description" : {
+      "comment" : "Description shown when a service year has no earlier months.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette tjenesteår har endnu ingen tidligere måneder."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service year has no earlier months yet."
+          }
+        }
+      }
+    },
+    "earlierMonths.empty.title" : {
+      "comment" : "Title shown when a service year has no earlier months.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen tidligere måneder at udfylde"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No earlier months to fill in"
+          }
+        }
+      }
+    },
+    "earlierMonths.footer.help" : {
+      "comment" : "Help text under the earlier months fields.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriv hele timer, som du rapporterede dem. Måneder, der står på 0, bliver ikke gemt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter whole hours, as you reported them. Months left at 0 are not saved."
+          }
+        }
+      }
+    },
+    "earlierMonths.hours.placeholder" : {
+      "comment" : "Placeholder of an hours field.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "earlierMonths.locked.entries" : {
+      "comment" : "Explains why a month's hours cannot be typed because the month already has entries.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har allerede tilføjet registreringer for denne måned, så dens tid kommer fra dem."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've already added entries for this month, so its time comes from them."
+          }
+        }
+      }
+    },
+    "earlierMonths.locked.sent" : {
+      "comment" : "Explains why a month's hours cannot be typed because a report was already sent.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har allerede sendt en rapport for denne måned."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've already sent a report for this month."
+          }
+        }
+      }
+    },
+    "earlierMonths.row.a11y.label.%@.%@" : {
+      "comment" : "VoiceOver label of an hours field. The first argument is the month, the second the reporting line.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, timer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, hours"
+          }
+        }
+      }
+    },
+    "earlierMonths.save.button" : {
+      "comment" : "Button that saves the earlier months hours.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gem"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "earlierMonths.title" : {
+      "comment" : "Title of the earlier months screen.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidligere måneder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier months"
+          }
+        }
+      }
+    },
     "entries.list.this_month.header" : {
       "comment" : "A heading for the list of entries for the current month.",
       "isCommentAutoGenerated" : true,
@@ -1731,6 +1918,23 @@
         }
       }
     },
+    "monthDetail.enteredByHand.note" : {
+      "comment" : "Footer on a hand-entered month's page explaining the hours were typed in.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disse timer er indtastet og ikke bygget ud fra registreringer. Tid, du registrerer i denne måned, bliver ikke lagt til."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These hours were typed in, not built from entries. Time logged in this month is not added to them."
+          }
+        }
+      }
+    },
     "monthDetail.schoolCredit.a11y.hint" : {
       "comment" : "VoiceOver hint on a school row on the month detail page.",
       "localizations" : {
@@ -1970,6 +2174,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filled in from your other devices through iCloud."
+          }
+        }
+      }
+    },
+    "onboarding.earlierMonths.explanation" : {
+      "comment" : "Explanation on the earlier months page in onboarding.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startede du midt i tjenesteåret? Skriv de hele timer, du allerede har rapporteret for hver måned. Du kan springe det over."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you start in the middle of the service year? Enter the whole hours you already reported for each month. You can skip this."
+          }
+        }
+      }
+    },
+    "onboarding.earlierMonths.title" : {
+      "comment" : "Title of the earlier months page in onboarding.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidligere måneder i år"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier months this year"
           }
         }
       }
@@ -4498,6 +4736,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Time to submit your %@ report"
+          }
+        }
+      }
+    },
+    "report.status.enteredByHand.%@" : {
+      "comment" : "Status line of a report typed in by hand. The argument is the date it was entered.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indtastet manuelt den %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entered by hand on %@"
           }
         }
       }

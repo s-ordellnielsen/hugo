@@ -19,11 +19,11 @@ Tests: `HugoTests/Domain/`.
 
 ## Persistence
 
-- Current schema: `SchemaV14` in `Hugo/Persistence/AppSchema.swift`. `CurrentSchema` is a typealias, and `Entry`, `Tracker`, `SubmittedReport`, `Plan` and `SchoolCredit` are typealiases to its models.
-- Model definitions per version: `Hugo/Persistence/SchemaVersions/V14/` (`EntryV14`, `TrackerV14`, `SubmittedReportV14`, `PlanV14`, `SchoolCreditV14`). Never edit an older version folder.
-- Migration plan: `HugoMigrationPlan` in `Hugo/Persistence/HugoMigrationPlan.swift`. Add the new schema to `schemas` and a stage such as `migrateV13toV14`.
+- Current schema: `SchemaV15` in `Hugo/Persistence/AppSchema.swift`. `CurrentSchema` is a typealias, and `Entry`, `Tracker`, `SubmittedReport`, `Plan` and `SchoolCredit` are typealiases to its models.
+- Model definitions per version: `Hugo/Persistence/SchemaVersions/V15/` (`EntryV15`, `TrackerV15`, `SubmittedReportV15`, `PlanV15`; `SchoolCredit` is still `SchemaV14.SchoolCredit` through the typealias). Never edit an older version folder.
+- Migration plan: `HugoMigrationPlan` in `Hugo/Persistence/HugoMigrationPlan.swift`. Add the new schema to `schemas` and a stage such as `migrateV14toV15`.
 - Container creation: `ModelContainerFactory`. Store location: `StoreRelocator` decides between the legacy store and the App Group copy with a marker file, and `StoreCopier` (`StoreCopying`, `FileStoreCopier`) copies and verifies the files. Sync repair: `SyncDeduplicator` (merges duplicate categories and monthly reports) run by `SyncDeduplicationScheduler`.
-- Other: `SubmittedReportSelection` picks the canonical report, `SubmittedReport+Submission` creates one, `ModelContext+IsolatedChange` holds the isolated-change helper. `Hugo/Persistence/Legacy/` holds `TrackerType` and old model leftovers.
+- Other: `SubmittedReportSelection` picks the canonical report, `SubmittedReport+Submission` creates one, `ReportOrigin` says whether a report was sent or hand-entered, `ModelContext+IsolatedChange` holds the isolated-change helper. `Hugo/Persistence/Legacy/` holds `TrackerType` and old model leftovers.
 - Tests: `HugoTests/Persistence/`. Schema migrations are tested in `SchemaMigrationTests.swift`, with helpers in `HugoTests/TestSupport/` (`InMemoryModelContainer`, `TemporaryStore`). `StoreRelocatorTests` and `ModelContainerFactoryTests` cover the store move. `StoreRelocator.markFreshInstallIfNeeded()` marks a fresh install's App Group store as confirmed, without overwriting an existing marker.
 
 ## PreviewSupport
@@ -39,6 +39,16 @@ Add, edit, delete and pick categories, plus the Default category. The persisted 
 - `CategoryColorPreset` (Domain) lists Category color choices. `TrackerCategoryColor.swift` extends `Tracker` with `setCategoryColor`.
 Terms: Category, Category kind, Field Service category, Credit category, Default category, Category color.
 Tests: `HugoTests/Features/Categories/`.
+
+## Features/EarlierMonths
+
+Typing the whole hours of months before the user started using Hugo, as hand-entered reports. Used by onboarding and by the Edit hours button on a hand-entered month's page.
+- `EarlierMonthsView` (Screens) is the sheet. `EarlierMonthsEditor` and `EarlierMonthsMonthCard` (Views) draw the cards. `EarlierMonthsLineRow` (Views) is one hours field.
+- `EarlierMonthsFormModel` (State) holds the typed hours and loads and saves them.
+- `EarlierMonthsPlan`, `EarlierMonthsSource`, `EarlierMonthsLine`, `EarlierMonthLock` (Domain) decide which months are listed, which are locked and which lines show.
+- `EarlierMonthsService` (Services) reads the year's entries and reports and writes the hand-entered reports.
+Terms: Hand-entered report.
+Tests: `HugoTests/Features/EarlierMonths/`.
 
 ## Features/Entries
 
@@ -60,8 +70,9 @@ Tests: `HugoTests/Features/Help/`.
 ## Features/Onboarding
 
 First-launch flow, shown as a full-screen cover (`AppRootView`). `OnboardingView` (Screens) is one container: a fixed top bar (back button and progress) and a fixed bottom button, with the pages sliding between them. The three pages `OnboardingWelcomePage`, `OnboardingPublisherStatusPage` and `OnboardingOverseerPage` (Screens) are content only.
+- `OnboardingEarlierMonthsPage` (Screens) is the optional earlier months page. It is only in the sequence when the current month is not September.
 - `OnboardingFlow` (State) holds the current step, the settings the pages write and the changed steps, which persist until onboarding finishes so the iCloud note survives a restart.
-- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain).
+- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingStep.sequence(now:calendar:)` gives the pages in order.
 - `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow` (Views).
 Terms: Overseer, Publisher status.
 Tests: `HugoTests/Features/Onboarding/`.
@@ -100,7 +111,7 @@ Building and sending the monthly report.
 - `SubmitReportFormModel` (State) drives `SubmitReportView` (Screens). It takes `now`, `calendar`, `locale` and `UserDefaults`.
 - `ReportSubmissionService` (Services) saves the `SubmittedReport`.
 - `CarriedInTime`, `ReportAdjustments`, `ReportReminderSchedule` (Domain).
-Terms: Report, Submitted report, Service month, Reporting line, Remainder, Rounding rule, Transfer, Reported hours, Unreported change, Due month, Greeting template, Canonical report, Placeholder report.
+Terms: Report, Submitted report, Service month, Reporting line, Remainder, Rounding rule, Transfer, Reported hours, Unreported change, Due month, Greeting template, Canonical report, Placeholder report, Hand-entered report.
 Tests: `HugoTests/Features/Reports/`.
 
 ## Features/SchoolCredits
@@ -158,6 +169,7 @@ Tests: `HugoTests/Features/Widget/`.
 | Add a test container or store | `HugoTests/TestSupport/InMemoryModelContainer.swift` |
 | Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift`; `@RoundingExample(rule:, minutes:)` and `@CreditLimitExample` add example blocks |
 | Change the onboarding steps or pages | `Hugo/Features/Onboarding/Domain/OnboardingStep.swift`, then the page in `Hugo/Features/Onboarding/Screens/` and `OnboardingView.swift` |
+| Change how a hand-entered month is shown or counted | `Hugo/Features/Reports/Domain/ServiceMonth.swift`, `Hugo/Features/EarlierMonths/` |
 | Change user-facing strings | `Hugo/Resources/Localizable.xcstrings` |
 | Add a build flag | `Configuration/*.xcconfig` and the table in `README.md` |
 | Change what the widget shows | `Hugo/Features/Widget/Domain/MonthProgress.swift`, `HugoWidget/MonthProgressWidgetView.swift` |

@@ -5,7 +5,8 @@ import Foundation
 /// default of every schema version, use `.distantPast`; `SyncDeduplicator`
 /// rewrites stored values to `nil`, but a device on an older build can still
 /// sync an unrewritten one in. Read the dates through these properties and
-/// never compare a stored date with `.distantPast` anywhere else.
+/// never compare a stored date with `.distantPast` anywhere else. A hand-entered
+/// report has real dates, so it counts as submitted.
 extension SubmittedReport {
     /// When the report was last sent, or nil for a placeholder report.
     var submittedDate: Date? {
@@ -28,6 +29,16 @@ extension SubmittedReport {
     /// no entries, so every entry is newer than `.distantPast`.
     var entriesCutoff: Date {
         entriesClosedAt ?? .distantPast
+    }
+
+    /// How the report was made. A raw value this build does not know reads as sent.
+    var origin: ReportOrigin {
+        originRaw.flatMap(ReportOrigin.init(rawValue:)) ?? .sent
+    }
+
+    /// True for a submitted report typed in by hand, with no entries behind it.
+    var isHandEntered: Bool {
+        isSubmitted && origin == .handEntered
     }
 
     private static func sent(_ date: Date?) -> Date? {

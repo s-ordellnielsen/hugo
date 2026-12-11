@@ -136,6 +136,10 @@
 				Persistence/SchemaVersions/V14/SchoolCreditV14.swift,
 				Persistence/SchemaVersions/V14/SubmittedReportV14.swift,
 				Persistence/SchemaVersions/V14/TrackerV14.swift,
+				Persistence/SchemaVersions/V15/EntryV15.swift,
+				Persistence/SchemaVersions/V15/PlanV15.swift,
+				Persistence/SchemaVersions/V15/SubmittedReportV15.swift,
+				Persistence/SchemaVersions/V15/TrackerV15.swift,
 				Persistence/StoreCopier.swift,
 				Persistence/StoreRelocator.swift,
 			);

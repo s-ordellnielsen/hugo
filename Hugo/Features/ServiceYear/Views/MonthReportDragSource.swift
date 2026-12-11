@@ -15,7 +15,7 @@ private struct MonthReportDragSource: ViewModifier {
     let month: ServiceMonth
 
     private var text: String? {
-        guard month.isSubmitted, let report = month.submittedReport else { return nil }
+        guard month.isSubmitted, !month.isHandEntered, let report = month.submittedReport else { return nil }
         return ReportComposer.reportedText(for: report, month: month.id)
     }
 

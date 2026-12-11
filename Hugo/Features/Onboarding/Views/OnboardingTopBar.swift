@@ -4,7 +4,9 @@ import SwiftUI
 /// bar. On the welcome page both keep their space but are hidden, so the
 /// page does not jump when the user moves on.
 struct OnboardingTopBar: View {
-    let step: OnboardingStep
+    /// The page's number, or nil on the welcome page, and the number of numbered pages.
+    let stepNumber: Int?
+    let stepCount: Int
     let canGoBack: Bool
     let back: () -> Void
 
@@ -25,7 +27,7 @@ struct OnboardingTopBar: View {
             .frame(minWidth: HugoLayout.Size.minimumHitTarget, minHeight: HugoLayout.Size.minimumHitTarget)
             .accessibilityLabel(Text("onboarding.action.back"))
 
-            OnboardingProgressBar(current: step.setupNumber, total: OnboardingStep.setupCount)
+            OnboardingProgressBar(current: stepNumber, total: stepCount)
         }
         .opacity(canGoBack ? 1 : 0)
         .accessibilityHidden(!canGoBack)
@@ -39,8 +41,8 @@ struct OnboardingTopBar: View {
 
 #Preview {
     VStack {
-        OnboardingTopBar(step: .publisherStatus, canGoBack: true) {}
-        OnboardingTopBar(step: .welcome, canGoBack: false) {}
+        OnboardingTopBar(stepNumber: 1, stepCount: 3, canGoBack: true) {}
+        OnboardingTopBar(stepNumber: nil, stepCount: 3, canGoBack: false) {}
         Spacer()
     }
 }

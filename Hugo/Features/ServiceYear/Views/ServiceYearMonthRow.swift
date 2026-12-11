@@ -86,13 +86,15 @@ struct ServiceYearMonthRow: View {
         Button("entry.add.label", systemImage: "plus") {
             isPresentingAddEntry = true
         }
-        Button {
-            isPresentingSubmitSheet = true
-        } label: {
-            Label {
-                Text(month.submitActionTitle)
-            } icon: {
-                Image(systemName: "doc.badge.arrow.up")
+        if month.canSubmitFromEntries {
+            Button {
+                isPresentingSubmitSheet = true
+            } label: {
+                Label {
+                    Text(month.submitActionTitle)
+                } icon: {
+                    Image(systemName: "doc.badge.arrow.up")
+                }
             }
         }
     }
@@ -144,9 +146,13 @@ extension ServiceYearMonthRow {
         VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
             // Mint is too light for text on a white card, so only the icon is tinted.
             Label {
-                Text("report.status.submitted.\(Self.dateFormatter.string(from: submittedAt))")
+                if month.isHandEntered {
+                    Text("report.status.enteredByHand.\(Self.dateFormatter.string(from: submittedAt))")
+                } else {
+                    Text("report.status.submitted.\(Self.dateFormatter.string(from: submittedAt))")
+                }
             } icon: {
-                Image(systemName: "checkmark.circle.fill")
+                Image(systemName: month.isHandEntered ? "square.and.pencil" : "checkmark.circle.fill")
                     .foregroundStyle(.hugoAccent)
             }
             .foregroundStyle(.secondary)

@@ -156,7 +156,20 @@ enum SchemaV14: VersionedSchema {
     }
 }
 
-typealias CurrentSchema = SchemaV14
+/// Adds the optional `SubmittedReport.originRaw`. `SubmittedReport` changes, so `Entry`,
+/// `Tracker` and `Plan` get V15 classes too, as in V14. `SchoolCredit` is unchanged.
+enum SchemaV15: VersionedSchema {
+    static let versionIdentifier = Schema.Version(12, 0, 0)
+
+    typealias Report = SchemaV13.Report
+    typealias SchoolCredit = SchemaV14.SchoolCredit
+
+    static var models: [any PersistentModel.Type] {
+        [Entry.self, Tracker.self, Report.self, SubmittedReport.self, Plan.self, SchoolCredit.self]
+    }
+}
+
+typealias CurrentSchema = SchemaV15
 
 // SchemaV8/V9.Report remains as migration compatibility ballast until a tested
 // future schema version can remove it safely.
