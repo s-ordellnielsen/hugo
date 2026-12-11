@@ -932,6 +932,40 @@
         }
       }
     },
+    "earlierMonths.hours.unit" : {
+      "comment" : "Unit label after an hours field in the earlier months form.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "t"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "h"
+          }
+        }
+      }
+    },
+    "earlierMonths.locked.a11y" : {
+      "comment" : "VoiceOver value of a locked earlier months row.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        }
+      }
+    },
     "earlierMonths.locked.entries" : {
       "comment" : "Explains why a month's hours cannot be typed because the month already has entries.",
       "localizations" : {
@@ -2178,36 +2212,87 @@
         }
       }
     },
-    "onboarding.earlierMonths.explanation" : {
-      "comment" : "Explanation on the earlier months page in onboarding.",
+    "onboarding.earlierMonths.card.add" : {
+      "comment" : "Button on the earlier months card in onboarding when nothing is saved yet.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startede du midt i tjenesteåret? Skriv de hele timer, du allerede har rapporteret for hver måned. Du kan springe det over."
+            "value" : "Tilføj tidligere måneder"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Did you start in the middle of the service year? Enter the whole hours you already reported for each month. You can skip this."
+            "value" : "Add Earlier Months"
           }
         }
       }
     },
-    "onboarding.earlierMonths.title" : {
-      "comment" : "Title of the earlier months page in onboarding.",
+    "onboarding.earlierMonths.card.detail" : {
+      "comment" : "Text of the earlier months card in onboarding when no hours are saved yet.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidligere måneder i år"
+            "value" : "Tilføj de timer, du allerede har rapporteret, så din fremgang mod målet passer."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Earlier months this year"
+            "value" : "Add the hours you already reported, so your goal progress is right."
+          }
+        }
+      }
+    },
+    "onboarding.earlierMonths.card.edit" : {
+      "comment" : "Button on the earlier months card in onboarding when hours are saved.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redigér tidligere måneder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Earlier Months"
+          }
+        }
+      }
+    },
+    "onboarding.earlierMonths.card.summary.%lld.%lld" : {
+      "comment" : "Summary of the earlier months card: saved months and hours. %1$lld is the month count, %2$lld the hours.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måneder: %1$lld · Timer: %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Months: %1$lld · Hours: %2$lld"
+          }
+        }
+      }
+    },
+    "onboarding.earlierMonths.card.title" : {
+      "comment" : "Title of the earlier months card on the publisher status page in onboarding.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startede du midt i året?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Started partway through the year?"
           }
         }
       }

@@ -1,21 +1,14 @@
 import Foundation
 
 /// One page of the first-run setup. The raw values are stored in `changedSteps`, so they never change.
-/// The order on screen is `sequence(now:calendar:)`, which is not the raw order.
+/// The order on screen is `sequence`, which matches the raw order.
 nonisolated enum OnboardingStep: Int, CaseIterable, Hashable {
     case welcome = 0
     case publisherStatus = 1
     case overseer = 2
-    case earlierMonths = 3
 
-    /// The pages in order. The earlier months page is only there when the current month is not
-    /// September: there are no earlier months then.
-    static func sequence(now: Date, calendar: Calendar) -> [OnboardingStep] {
-        let hasEarlierMonths = now.yearMonth(using: calendar).month != 9
-        return hasEarlierMonths
-            ? [.welcome, .publisherStatus, .earlierMonths, .overseer]
-            : [.welcome, .publisherStatus, .overseer]
-    }
+    /// The pages in order.
+    static let sequence: [OnboardingStep] = [.welcome, .publisherStatus, .overseer]
 
     /// The page's number in "Step N of …" within `sequence`. The welcome page has none.
     func setupNumber(in sequence: [OnboardingStep]) -> Int? {
@@ -47,7 +40,6 @@ nonisolated enum OnboardingStep: Int, CaseIterable, Hashable {
         case .welcome: "hand.wave.fill"
         case .publisherStatus: "person.crop.circle.badge.checkmark"
         case .overseer: "paperplane.fill"
-        case .earlierMonths: "calendar.badge.clock"
         }
     }
 

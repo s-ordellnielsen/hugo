@@ -49,12 +49,8 @@ struct OnboardingFlowTests {
         #expect(flow.step == .publisherStatus)
         flow.selectStatus("publisher")
         flow.advance()
-        #expect(flow.step == .earlierMonths)
-        flow.advance()
         #expect(flow.step == .overseer)
         #expect(flow.isLastStep)
-        flow.back()
-        #expect(flow.step == .earlierMonths)
         flow.back()
         #expect(flow.step == .publisherStatus)
         flow.back()
@@ -84,7 +80,6 @@ struct OnboardingFlowTests {
         flow.advance()
         flow.selectStatus("publisher")
         flow.advance()
-        flow.advance()
         #expect(flow.step == .overseer)
         #expect(flow.canContinue)
     }
@@ -95,7 +90,6 @@ struct OnboardingFlowTests {
         defer { removeSuite(name) }
         let flow = OnboardingFlow(defaults: defaults, now: date(2026, 12, 11), calendar: calendar)
         flow.selectStatus("publisher")
-        flow.advance()
         flow.advance()
         flow.advance()
         flow.advance()
@@ -168,12 +162,12 @@ struct OnboardingFlowTests {
     }
 
     @Test
-    func outsideSeptemberTheFlowHasThreeNumberedPages() {
+    func theFlowHasTwoNumberedSetupPages() {
         let (defaults, name) = makeDefaults()
         defer { removeSuite(name) }
         let flow = OnboardingFlow(defaults: defaults, now: date(2026, 12, 11), calendar: calendar)
-        #expect(flow.steps == [.welcome, .publisherStatus, .earlierMonths, .overseer])
-        #expect(flow.stepCount == 3)
+        #expect(flow.steps == [.welcome, .publisherStatus, .overseer])
+        #expect(flow.stepCount == 2)
         flow.advance()
         flow.selectStatus("publisher")
         flow.advance()
@@ -181,30 +175,33 @@ struct OnboardingFlowTests {
     }
 
     @Test
-    func inSeptemberTheEarlierMonthsPageIsSkipped() {
-        let (defaults, name) = makeDefaults()
-        defer { removeSuite(name) }
-        let flow = OnboardingFlow(defaults: defaults, now: date(2026, 9, 15), calendar: calendar)
-        #expect(flow.steps == [.welcome, .publisherStatus, .overseer])
-        #expect(flow.stepCount == 2)
-        flow.advance()
-        flow.selectStatus("publisher")
-        flow.advance()
-        #expect(flow.step == .overseer)
-    }
-
-    @Test
-    func theEarlierMonthsPageAlwaysContinuesAndLeavesChangedStepsAlone() {
+    func theEarlierMonthsCardIsOfferedOnlyForAStatusWithAYearlyGoal() {
         let (defaults, name) = makeDefaults()
         defer { removeSuite(name) }
         let flow = OnboardingFlow(defaults: defaults, now: date(2026, 12, 11), calendar: calendar)
-        flow.advance()
+        #expect(!flow.offersEarlierMonths)
+        flow.selectStatus("auxiliary-pioneer")
+        #expect(!flow.offersEarlierMonths)
         flow.selectStatus("publisher")
-        flow.advance()
-        #expect(flow.step == .earlierMonths)
-        #expect(flow.canContinue)
-        #expect(flow.canGoBack)
-        flow.advance()
-        #expect(flow.changedSteps == [.publisherStatus])
+        #expect(!flow.offersEarlierMonths)
+        flow.selectStatus("regular-pioneer")
+        #expect(flow.offersEarlierMonths)
+    }
+
+    @Test
+    func theEarlierMonthsCardIsNotOfferedInSeptember() {
+        let (defaults, name) = makeDefaults()
+        defer { removeSuite(name) }
+        let flow = OnboardingFlow(defaults: defaults, now: date(2026, 9, 15), calendar: calendar)
+        flow.selectStatus("regular-pioneer")
+        #expect(!flow.offersEarlierMonths)
+    }
+
+    @Test
+    func theEarlierMonthsYearIsTheCurrentTheocraticYear() {
+        let (defaults, name) = makeDefaults()
+        defer { removeSuite(name) }
+        let flow = OnboardingFlow(defaults: defaults, now: date(2026, 12, 11), calendar: calendar)
+        #expect(flow.earlierMonthsYear.displayName == "2026/2027")
     }
 }

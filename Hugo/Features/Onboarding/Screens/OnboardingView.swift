@@ -1,5 +1,4 @@
 import Combine
-import SwiftData
 import SwiftUI
 
 /// The first-run setup, shown full screen. One container holds the three
@@ -9,10 +8,7 @@ struct OnboardingView: View {
     let onComplete: () -> Void
 
     @State private var flow = OnboardingFlow()
-    @State private var earlierMonths = EarlierMonthsFormModel()
-    @State private var saveError: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         ZStack {
@@ -43,10 +39,9 @@ struct OnboardingView: View {
                 isLast: flow.isLastStep,
                 isEnabled: flow.canContinue
             ) {
-                advance()
+                flow.advance()
             }
         }
-        .errorAlert(message: $saveError)
         .onChange(of: flow.step) {
             AccessibilityNotification.ScreenChanged().post()
         }
@@ -78,25 +73,9 @@ struct OnboardingView: View {
             OnboardingWelcomePage(isCurrent: isCurrent)
         case .publisherStatus:
             OnboardingPublisherStatusPage(flow: flow, isCurrent: isCurrent)
-        case .earlierMonths:
-            OnboardingEarlierMonthsPage(model: earlierMonths, isCurrent: isCurrent)
         case .overseer:
             OnboardingOverseerPage(flow: flow, isCurrent: isCurrent)
         }
-    }
-
-    /// Saves the earlier months when leaving that page, then moves on. Going back does not save,
-    /// so typed hours stay in the model until Continue.
-    private func advance() {
-        if flow.step == .earlierMonths {
-            do {
-                try earlierMonths.save(using: EarlierMonthsService(context: modelContext))
-            } catch {
-                saveError = error.localizedDescription
-                return
-            }
-        }
-        flow.advance()
     }
 }
 

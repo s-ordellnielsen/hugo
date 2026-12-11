@@ -1,15 +1,15 @@
 import SwiftUI
 
-/// One line of a month: its icon and name, and a whole-hours field. Side by side when there is room,
-/// stacked when the text is large or the row is narrow.
+/// One line of a month in the earlier months form: its icon and name, and a whole-hours field.
+/// A locked month shows a dash instead of the field; the reason is in the section footer.
 struct EarlierMonthsLineRow: View {
     let model: EarlierMonthsFormModel
     let month: YearMonth
     let line: EarlierMonthsLine
+    let isLocked: Bool
     let isEditing: FocusState<Bool>.Binding
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .body) private var fieldWidth: CGFloat = 96
+    @ScaledMetric(relativeTo: .body) private var fieldWidth: CGFloat = 72
 
     private var binding: Binding<Int?> {
         Binding(
@@ -22,54 +22,36 @@ struct EarlierMonthsLineRow: View {
     }
 
     var body: some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                stacked
+        LabeledContent {
+            if isLocked {
+                Text(verbatim: "—")
+                    .foregroundStyle(.secondary)
             } else {
-                ViewThatFits(in: .horizontal) {
-                    inline
-                    stacked
+                HStack(spacing: HugoLayout.Spacing.tight) {
+                    TextField("earlierMonths.hours.placeholder", value: binding, format: .number)
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
+                        .monospacedDigit()
+                        .frame(maxWidth: fieldWidth)
+                        .focused(isEditing)
+                        .accessibilityLabel(Text("earlierMonths.row.a11y.label.\(month.monthYearString()).\(lineName)"))
+                    Text("earlierMonths.hours.unit")
+                        .foregroundStyle(.secondary)
                 }
             }
-        }
-        .frame(minHeight: HugoLayout.Size.minimumHitTarget)
-    }
-
-    private var inline: some View {
-        HStack(spacing: HugoLayout.Spacing.regular) {
-            title
-            Spacer(minLength: HugoLayout.Spacing.regular)
-            field
-                .frame(width: fieldWidth)
-        }
-    }
-
-    private var stacked: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.tight) {
-            title
-            field
-                .frame(maxWidth: .infinity)
-        }
-    }
-
-    private var title: some View {
-        HStack(spacing: HugoLayout.Spacing.compact) {
-            Image(systemName: line.iconName)
-                .accessibilityHidden(true)
-            if line.id.isEmpty {
-                Text("monthlyReport.detail.largeTotal.main.label")
-            } else {
-                Text(verbatim: line.name)
+        } label: {
+            Label {
+                if line.id.isEmpty {
+                    Text("monthlyReport.detail.largeTotal.main.label")
+                } else {
+                    Text(verbatim: line.name)
+                }
+            } icon: {
+                Image(systemName: line.iconName)
             }
         }
-    }
-
-    private var field: some View {
-        TextField("earlierMonths.hours.placeholder", value: binding, format: .number)
-            .keyboardType(.numberPad)
-            .multilineTextAlignment(.trailing)
-            .monospacedDigit()
-            .focused(isEditing)
-            .accessibilityLabel(Text("earlierMonths.row.a11y.label.\(month.monthYearString()).\(lineName)"))
+        .disabled(isLocked)
+        .foregroundStyle(isLocked ? .secondary : .primary)
+        .accessibilityValue(isLocked ? Text("earlierMonths.locked.a11y") : Text(verbatim: ""))
     }
 }

@@ -1,11 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// The sheet for typing the whole hours of earlier months in one theocratic year. Opened from the
-/// month detail page of a hand-entered month, and later from a year picker.
+/// The sheet for typing the whole hours of earlier months in one theocratic year. A native form,
+/// one section per month. Opened from the publisher status page and from a hand-entered month.
 struct EarlierMonthsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     @State private var model: EarlierMonthsFormModel
     @State private var errorMessage: String?
@@ -18,31 +19,26 @@ struct EarlierMonthsView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                content
-                    .padding(HugoLayout.Spacing.regular)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .background(Color(.systemGroupedBackground))
-            .editorialNavigationTitle("earlierMonths.title")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("common.dismiss", role: .cancel) {
-                        dismiss()
+            content
+                .editorialNavigationTitle("earlierMonths.title")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("common.dismiss", role: .cancel) {
+                            dismiss()
+                        }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("earlierMonths.save.button") {
+                            save()
+                        }
+                    }
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("common.done") {
+                            isEditing = false
+                        }
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("earlierMonths.save.button") {
-                        save()
-                    }
-                }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("common.done") {
-                        isEditing = false
-                    }
-                }
-            }
         }
         .task { load() }
         .errorAlert(message: $errorMessage)
@@ -59,10 +55,36 @@ struct EarlierMonthsView: View {
                 systemImage: "calendar",
                 description: Text("earlierMonths.empty.description"))
         } else {
-            EarlierMonthsEditor(
-                model: model,
-                isEditing: $isEditing,
-                onAddCreditCategory: { isAddingCategory = true })
+            Form {
+                ForEach(model.months, id: \.self) { month in
+                    let lock = model.lock(for: month)
+                    Section {
+                        ForEach(model.lines) { line in
+                            EarlierMonthsLineRow(
+                                model: model, month: month, line: line,
+                                isLocked: lock != nil, isEditing: $isEditing)
+                        }
+                    } header: {
+                        Text(month.monthYearString(locale: locale))
+                    } footer: {
+                        if let lock {
+                            Label {
+                                Text(lock.explanation)
+                            } icon: {
+                                Image(systemName: "lock.fill")
+                            }
+                        }
+                    }
+                }
+                Section {
+                    Button("earlierMonths.addCredit.button", systemImage: "plus") {
+                        isAddingCategory = true
+                    }
+                } footer: {
+                    Text("earlierMonths.footer.help")
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
         }
     }
 

@@ -13,7 +13,7 @@ final class OnboardingFlow {
     private let calendar: Calendar
     private let locale: Locale
 
-    /// The pages in order for the current month. The earlier months page is only in it outside September.
+    /// The pages in order.
     let steps: [OnboardingStep]
     private(set) var step: OnboardingStep = .welcome
     /// The steps whose setting the user changed. Persisted until `finish()`.
@@ -35,7 +35,7 @@ final class OnboardingFlow {
         self.now = now
         self.calendar = calendar
         self.locale = locale
-        steps = OnboardingStep.sequence(now: now, calendar: calendar)
+        steps = OnboardingStep.sequence
         step = steps[0]
         let stored = defaults.array(forKey: UserDefaultsKeys.onboardingChangedSteps) as? [Int] ?? []
         changedSteps = Set(stored.compactMap { OnboardingStep(rawValue: $0) })
@@ -50,7 +50,7 @@ final class OnboardingFlow {
     var canContinue: Bool {
         guard !isFinishing else { return false }
         switch step {
-        case .welcome, .overseer, .earlierMonths: return true
+        case .welcome, .overseer: return true
         case .publisherStatus: return !publisherStatus.isEmpty
         }
     }
@@ -131,7 +131,6 @@ final class OnboardingFlow {
         case .welcome: hasValue = false
         case .publisherStatus: hasValue = !publisherStatus.isEmpty
         case .overseer: hasValue = !overseer.fullName.isEmpty
-        case .earlierMonths: hasValue = false
         }
         return step.showsCloudNote(hasValue: hasValue, changedSteps: changedSteps)
     }
@@ -152,6 +151,16 @@ final class OnboardingFlow {
             calendar: calendar,
             locale: locale
         )
+    }
+
+    /// The theocratic year the earlier months card fills in: the current one.
+    var earlierMonthsYear: TheocraticYear { TheocraticYear.containing(now, calendar: calendar) }
+
+    /// Whether the status page offers to fill in earlier months: the chosen status has a yearly
+    /// goal, and today is past the first month (September) of the theocratic year.
+    var offersEarlierMonths: Bool {
+        guard PublisherStatus.status(for: publisherStatus)?.yearlyGoalRule != nil else { return false }
+        return now.yearMonth(using: calendar) != earlierMonthsYear.months[0]
     }
 
     private static func readOverseer(from defaults: UserDefaults) -> OverseerChoice {

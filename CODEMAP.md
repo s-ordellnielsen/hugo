@@ -43,9 +43,9 @@ Tests: `HugoTests/Features/Categories/`.
 ## Features/EarlierMonths
 
 Typing the whole hours of months before the user started using Hugo, as hand-entered reports. Used by onboarding and by the Edit hours button on a hand-entered month's page.
-- `EarlierMonthsView` (Screens) is the sheet. `EarlierMonthsEditor` and `EarlierMonthsMonthCard` (Views) draw the cards. `EarlierMonthsLineRow` (Views) is one hours field.
+- `EarlierMonthsView` (Screens) is the sheet: a native `Form`, one section per month. `EarlierMonthsLineRow` (Views) is one row per line with its hours field.
 - `EarlierMonthsFormModel` (State) holds the typed hours and loads and saves them.
-- `EarlierMonthsPlan`, `EarlierMonthsSource`, `EarlierMonthsLine`, `EarlierMonthLock` (Domain) decide which months are listed, which are locked and which lines show.
+- `EarlierMonthsPlan`, `EarlierMonthsSource`, `EarlierMonthsLine`, `EarlierMonthLock` (Domain) decide which months are listed, which are locked and which lines show. `EarlierMonthsSummary` (Domain) counts the saved months and hours for the status page card.
 - `EarlierMonthsService` (Services) reads the year's entries and reports and writes the hand-entered reports.
 Terms: Hand-entered report.
 Tests: `HugoTests/Features/EarlierMonths/`.
@@ -70,10 +70,10 @@ Tests: `HugoTests/Features/Help/`.
 ## Features/Onboarding
 
 First-launch flow, shown as a full-screen cover (`AppRootView`). `OnboardingView` (Screens) is one container: a fixed top bar (back button and progress) and a fixed bottom button, with the pages sliding between them. The three pages `OnboardingWelcomePage`, `OnboardingPublisherStatusPage` and `OnboardingOverseerPage` (Screens) are content only.
-- `OnboardingEarlierMonthsPage` (Screens) is the optional earlier months page. It is only in the sequence when the current month is not September.
+- `OnboardingEarlierMonthsCard` (Views) is the earlier months card on the publisher status page. The page shows it for a status with a yearly goal, and not in September.
 - `OnboardingFlow` (State) holds the current step, the settings the pages write and the changed steps, which persist until onboarding finishes so the iCloud note survives a restart.
-- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingStep.sequence(now:calendar:)` gives the pages in order.
-- `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow` (Views).
+- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingStep.sequence` gives the pages in order.
+- `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow`, `OnboardingEarlierMonthsCard` (Views).
 Terms: Overseer, Publisher status.
 Tests: `HugoTests/Features/Onboarding/`.
 
