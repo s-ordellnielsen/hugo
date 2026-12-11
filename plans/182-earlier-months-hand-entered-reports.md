@@ -387,7 +387,6 @@ Form {
 
 - Use the default `Form` style (inset grouped). No custom backgrounds, paddings, corner radii or spacing anywhere in the sheet.
 - Read `@Environment(\.locale)` for the month header.
-- `.presentationDetents([.large])` where it is presented is not needed; the default sheet is fine.
 
 Rewrite `Views/EarlierMonthsLineRow.swift` as a plain row:
 
@@ -414,7 +413,7 @@ LabeledContent {
 ```
 
 - `lineTitle`: `Text("monthlyReport.detail.largeTotal.main.label")` for the Field Service line (`line.id.isEmpty`), else `Text(verbatim: line.name)`.
-- Keep the field's `accessibilityLabel` ("September 2026, Field Service, hours") on the `TextField`. For a locked row add `.accessibilityValue(Text(lock explanation is in the footer; use "earlierMonths.locked.a11y"))`, see strings.
+- Keep the field's `accessibilityLabel` ("September 2026, Field Service, hours") on the `TextField`. A locked row gets `.accessibilityValue(Text("earlierMonths.locked.a11y"))` ("Locked"); the reason is read from the section footer.
 - Remove the `ViewThatFits`, the stacked layout and the `dynamicTypeSize` branch: `LabeledContent` in a `Form` already stacks at accessibility sizes.
 - Inputs: `model`, `month`, `line`, `isLocked: Bool`, `isEditing: FocusState<Bool>.Binding`.
 
