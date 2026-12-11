@@ -34,14 +34,13 @@ struct OnboardingView: View {
                     .allowsHitTesting(step == flow.step)
             }
         }
-        .motion(Motion.presence, value: flow.step)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { Color(.systemGroupedBackground).ignoresSafeArea() }
         .toolbar {
             if flow.canGoBack {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("onboarding.action.back", systemImage: "chevron.backward") {
-                        flow.back()
+                        changePage { flow.back() }
                     }
                 }
             }
@@ -51,7 +50,7 @@ struct OnboardingView: View {
                 isLast: flow.isLastStep,
                 isEnabled: flow.canContinue
             ) {
-                flow.advance()
+                changePage { flow.advance() }
             }
         }
         .onChange(of: flow.step) {
@@ -74,6 +73,12 @@ struct OnboardingView: View {
             }
             onComplete()
         }
+    }
+
+    /// Slides to another page. The animation has to be explicit: inside a
+    /// `NavigationStack`, an `.animation(_:value:)` on the pages did not run.
+    private func changePage(_ change: () -> Void) {
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : Motion.presence, change)
     }
 
     @ViewBuilder
