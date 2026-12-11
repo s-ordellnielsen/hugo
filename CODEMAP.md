@@ -9,7 +9,7 @@ Tests: `HugoTests/App/`.
 
 ## DesignSystem
 
-Generic UI with no feature types. Subfolders: `Components` (`AdaptiveTwoColumnStack`, `GradientSlider`, `MarkedProgressBar`, `SelectableOptionRow`), `Modifiers` (`ReadableContentWidth`, `ErrorAlert`, `ContentHeightSheetDetents`), `Styles` (`CardButtonStyle`, `HugoToggleStyle`), `Motion` (`Motion`) and `Theme` (`HugoLayout` in `Theme.swift`, `CategoryColorStyle`). Geometry helpers sit next to their view as `*Geometry.swift` so tests can reach them.
+Generic UI with no feature types. Subfolders: `Components` (`AdaptiveTwoColumnStack`, `GradientSlider`, `MarkedProgressBar`, `MessageBubble`, `SelectableOptionRow`), `Modifiers` (`ReadableContentWidth`, `ErrorAlert`, `ContentHeightSheetDetents`), `Styles` (`CardButtonStyle`, `HugoToggleStyle`), `Motion` (`Motion`) and `Theme` (`HugoLayout` in `Theme.swift`, `CategoryColorStyle`). Geometry helpers sit next to their view as `*Geometry.swift` so tests can reach them.
 Tests: `HugoTests/DesignSystem/`.
 
 ## Domain
@@ -63,8 +63,8 @@ Tests: `HugoTests/Features/Entries/`.
 ## Features/Help
 
 In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`), parsed by swift-markdown and drawn with Hugo's own views. Supported syntax: `#` title, `##` and `###`, paragraphs, lists, bold, italic, code and links, `>` quotes as cards, and GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`).
-Two directives, each alone on a line, draw custom blocks: `@RoundingExample(rule: up|down|transfer, minutes: 1...600)` draws an example pill from `ReportingLineCalculator`, and `@CreditLimitExample` draws the "Try it" credit limit card from the regular pioneer's `YearlyGoalRule`. An unknown directive or bad arguments draw nothing.
-`HelpArticle`, `HelpDocument` (the parsed page), `HelpDocumentParser`, `HelpExample`, `HelpRoundingExample` and `HelpCreditLimitExample` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help and the Tab menu's all-help sheet), `HelpMenu`, `HelpDocumentView`, `HelpCallout`, `HelpRoundingExampleView` and `HelpCreditLimitExampleView` (Views).
+Five directives, each alone on a line, draw custom blocks: `@RoundingExample(rule: up|down|transfer, minutes: 1...600)` draws an example pill from `ReportingLineCalculator`, and `@CreditLimitExample` draws the "Try it" credit limit card from the regular pioneer's `YearlyGoalRule`. `@ReportMessageExample` draws the message the overseer receives, built by `ReportComposer`; `@PlannerDayExample` draws a real `PlannerDayCell` from `PlanMatcher` with a stepper for logged Field Service time; `@YearTotalExample` draws September and October under a chosen rounding rule from `HelpRoundingExample`. These three take no arguments. An unknown directive or bad arguments draw nothing.
+`HelpArticle`, `HelpDocument` (the parsed page), `HelpDocumentParser`, `HelpExample`, `HelpRoundingExample`, `HelpCreditLimitExample`, `HelpReportMessageExample`, `HelpPlannerDayExample` and `HelpYearTotalExample` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help and the Tab menu's all-help sheet), `HelpMenu`, `HelpDocumentView`, `HelpCallout`, `HelpRoundingExampleView`, `HelpCreditLimitExampleView`, `HelpExampleEyebrow`, `HelpReportMessageExampleView`, `HelpPlannerDayExampleView` and `HelpYearTotalExampleView` (Views).
 Tests: `HugoTests/Features/Help/`.
 
 ## Features/Onboarding
@@ -172,7 +172,7 @@ Tests: `HugoTests/Features/Widget/`.
 | Change layout tokens | `Hugo/DesignSystem/Theme/Theme.swift` (`HugoLayout`) |
 | Add a preview fixture | `Hugo/PreviewSupport/ReportPreviewFixtures.swift`, or `PreviewModelContainer.swift` for stored data |
 | Add a test container or store | `HugoTests/TestSupport/InMemoryModelContainer.swift` |
-| Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift`; `@RoundingExample(rule:, minutes:)` and `@CreditLimitExample` add example blocks |
+| Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift`; `@RoundingExample(rule:, minutes:)`, `@CreditLimitExample`, `@ReportMessageExample`, `@PlannerDayExample` and `@YearTotalExample` add example blocks |
 | Add an item to a tab's menu | the tab's `TabMenu(helpArticles:) { ... }` call; a standard item for every tab: `Hugo/Features/TabMenu/Domain/TabMenuItem.swift` then `Views/TabMenu.swift` |
 | Change the onboarding steps or pages | `Hugo/Features/Onboarding/Domain/OnboardingStep.swift`, then the page in `Hugo/Features/Onboarding/Screens/` and `OnboardingView.swift` |
 | Change how a hand-entered month is shown or counted | `Hugo/Features/Reports/Domain/ServiceMonth.swift`, `Hugo/Features/EarlierMonths/` |
