@@ -3,7 +3,7 @@ import SwiftUI
 /// One dot for every onboarding setup page, in the middle of the navigation bar.
 /// The dots of the current and earlier pages are in the accent color, the
 /// later ones are white. The current dot grows and shrinks without changing
-/// color. VoiceOver reads it as one item, "Step 2 of 3".
+/// color. VoiceOver reads it as one item, "Step 2 of 2".
 struct OnboardingProgressDots: View {
     let count: Int
     /// The position of the current page, starting at 0.
