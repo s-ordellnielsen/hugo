@@ -146,22 +146,6 @@ struct OnboardingFlowTests {
     }
 
     @Test
-    func catchUpNoteFollowsTheMonthAndTheStatus() {
-        let (defaults, name) = makeDefaults()
-        defer { removeSuite(name) }
-        let october = OnboardingFlow(defaults: defaults, now: date(2026, 10, 15), calendar: calendar)
-        october.selectStatus("regular-pioneer")
-        #expect(october.showsCatchUpNote)
-
-        let september = OnboardingFlow(defaults: defaults, now: date(2026, 9, 15), calendar: calendar)
-        #expect(!september.showsCatchUpNote)
-
-        let auxiliary = OnboardingFlow(defaults: defaults, now: date(2026, 10, 15), calendar: calendar)
-        auxiliary.selectStatus("auxiliary-pioneer")
-        #expect(!auxiliary.showsCatchUpNote)
-    }
-
-    @Test
     func greetingPreviewNeedsAnOverseer() {
         let (defaults, name) = makeDefaults()
         defer { removeSuite(name) }

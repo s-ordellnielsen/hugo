@@ -55,14 +55,13 @@ Tests: `HugoTests/Features/Entries/`.
 In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`), parsed by swift-markdown and drawn with Hugo's own views. Supported syntax: `#` title, `##` and `###`, paragraphs, lists, bold, italic, code and links, `>` quotes as cards, and GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`).
 Two directives, each alone on a line, draw custom blocks: `@RoundingExample(rule: up|down|transfer, minutes: 1...600)` draws an example pill from `ReportingLineCalculator`, and `@CreditLimitExample` draws the "Try it" credit limit card from the regular pioneer's `YearlyGoalRule`. An unknown directive or bad arguments draw nothing.
 `HelpArticle`, `HelpDocument` (the parsed page), `HelpDocumentParser`, `HelpExample`, `HelpRoundingExample` and `HelpCreditLimitExample` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu`, `HelpDocumentView`, `HelpCallout`, `HelpRoundingExampleView` and `HelpCreditLimitExampleView` (Views).
-The Service Year screen lists `catchUpEarlierMonths` (also linked from onboarding), next to `targetThisMonth` and `fieldServiceAndCredit`.
 Tests: `HugoTests/Features/Help/`.
 
 ## Features/Onboarding
 
 First-launch flow, shown as a full-screen cover (`AppRootView`). `OnboardingView` (Screens) is one container: a fixed top bar (back button and progress) and a fixed bottom button, with the pages sliding between them. The three pages `OnboardingWelcomePage`, `OnboardingPublisherStatusPage` and `OnboardingOverseerPage` (Screens) are content only.
 - `OnboardingFlow` (State) holds the current step, the settings the pages write and the changed steps, which persist until onboarding finishes so the iCloud note survives a restart.
-- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingCatchUp`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingCatchUp` decides when the catch-up note and its help article show.
+- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain).
 - `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow` (Views).
 Terms: Overseer, Publisher status.
 Tests: `HugoTests/Features/Onboarding/`.

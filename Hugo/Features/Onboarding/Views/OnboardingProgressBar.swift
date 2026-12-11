@@ -10,19 +10,12 @@ struct OnboardingProgressBar: View {
     var body: some View {
         HStack(spacing: HugoLayout.Spacing.tight) {
             ForEach(1...total, id: \.self) { number in
-                let filled = (current ?? 0) >= number
-                ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(Color(.tertiarySystemFill))
-                    Capsule()
-                        .fill(Color.hugoAccent)
-                        .scaleEffect(x: filled ? 1 : 0, anchor: .leading)
+                MarkedProgressBar(filled: (current ?? 0) >= number ? 1 : 0) {
+                    EmptyView()
                 }
                 .frame(maxWidth: .infinity)
-                .frame(height: 6)
             }
         }
-        .motion(Motion.progress, value: current)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("onboarding.step.\(current ?? 0).\(total)"))
     }

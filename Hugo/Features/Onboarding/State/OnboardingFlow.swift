@@ -130,11 +130,6 @@ final class OnboardingFlow {
         OnboardingGoalFigure(status: PublisherStatus.status(for: publisherStatus))
     }
 
-    var showsCatchUpNote: Bool {
-        OnboardingCatchUp.isNeeded(
-            for: PublisherStatus.status(for: publisherStatus), now: now, calendar: calendar)
-    }
-
     /// The greeting the report will start with, or nil before an overseer is chosen.
     var greetingPreview: String? {
         guard !overseer.fullName.isEmpty else { return nil }

@@ -7,7 +7,6 @@ nonisolated enum HelpArticle: String, CaseIterable, Identifiable, Sendable {
     case targetThisMonth = "TargetThisMonth"
     case fieldServiceAndCredit = "FieldServiceAndCredit"
     case roundingRules = "RoundingRule"
-    case catchUpEarlierMonths = "CatchUpEarlierMonths"
 
     var id: String { rawValue }
 
@@ -27,10 +26,6 @@ nonisolated enum HelpArticle: String, CaseIterable, Identifiable, Sendable {
             LocalizedStringResource(
                 "help.article.roundingRules", defaultValue: "Rounding rules",
                 comment: "Help menu item: the article about rounding a report line's minutes.")
-        case .catchUpEarlierMonths:
-            LocalizedStringResource(
-                "help.article.catchUpEarlierMonths", defaultValue: "Catching up on earlier months",
-                comment: "Help menu item and article title: adding entries for months before the user installed Hugo.")
         }
     }
 
@@ -39,14 +34,13 @@ nonisolated enum HelpArticle: String, CaseIterable, Identifiable, Sendable {
         case .targetThisMonth: "target"
         case .fieldServiceAndCredit: "tag"
         case .roundingRules: "plusminus"
-        case .catchUpEarlierMonths: "calendar.badge.plus"
         }
     }
 
     // MARK: Articles per screen
 
     /// The Service Year tab and the year details screen.
-    static let year: [HelpArticle] = [.targetThisMonth, .fieldServiceAndCredit, .catchUpEarlierMonths]
+    static let year: [HelpArticle] = [.targetThisMonth, .fieldServiceAndCredit]
 
     /// The Submit Report sheet: rounding first, because a line can't be sent
     /// without a rule; the types explain the report's lines.

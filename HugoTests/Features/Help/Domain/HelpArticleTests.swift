@@ -24,7 +24,7 @@ struct HelpArticleTests {
 
     @Test
     func screensListTheAgreedArticles() {
-        #expect(HelpArticle.year == [.targetThisMonth, .fieldServiceAndCredit, .catchUpEarlierMonths])
+        #expect(HelpArticle.year == [.targetThisMonth, .fieldServiceAndCredit])
         #expect(HelpArticle.submitReport == [.roundingRules, .fieldServiceAndCredit])
         #expect(HelpArticle.reportSettings == [.roundingRules])
         #expect(HelpArticle.categories == [.fieldServiceAndCredit])

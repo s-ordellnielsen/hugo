@@ -6,8 +6,11 @@ nonisolated struct OnboardingGoalFigure: Equatable {
     let monthlyHours: Int?
     /// Nil unless the status has a yearly goal.
     let yearlyHours: Int?
+    /// False when no status is chosen yet, so the page can ask for one.
+    let hasStatus: Bool
 
     init(status: PublisherStatus?) {
+        hasStatus = status != nil
         guard let status, status.goal > 0 else {
             monthlyHours = nil
             yearlyHours = nil

@@ -33,4 +33,16 @@ struct OnboardingGoalFigureTests {
         #expect(figure.monthlyHours == nil)
         #expect(figure.yearlyHours == nil)
     }
+
+    @Test
+    func noStatusIsNotChosen() {
+        #expect(!OnboardingGoalFigure(status: nil).hasStatus)
+    }
+
+    @Test
+    func everyRealStatusIsChosen() {
+        for status in PublisherStatus.all {
+            #expect(OnboardingGoalFigure(status: status).hasStatus)
+        }
+    }
 }

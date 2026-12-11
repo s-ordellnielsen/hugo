@@ -1333,23 +1333,6 @@
         }
       }
     },
-    "help.article.catchUpEarlierMonths" : {
-      "comment" : "Help menu item and article title: adding entries for months before the user installed Hugo.",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indhent tidligere måneder"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catching up on earlier months"
-          }
-        }
-      }
-    },
     "help.article.fieldServiceAndCredit" : {
       "comment" : "Help menu item and article title: the two category types.",
       "localizations" : {
@@ -1974,40 +1957,6 @@
         }
       }
     },
-    "onboarding.catchUp.learnMore" : {
-      "comment" : "Button that opens the help article about adding earlier months, on the onboarding publisher status page.",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sådan tilføjer du tidligere måneder"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How to add earlier months"
-          }
-        }
-      }
-    },
-    "onboarding.catchUp.note" : {
-      "comment" : "Note on the onboarding publisher status page for users who started partway through the theocratic year.",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Er du startet midt i året? Tilføj én registrering for hver tidligere måned, så din fremgang mod målet passer."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Started partway through the year? Add one entry for each earlier month so your goal progress is right."
-          }
-        }
-      }
-    },
     "onboarding.cloudNote" : {
       "comment" : "Note on an onboarding setup page when its setting came from the user's other devices through iCloud.",
       "localizations" : {
@@ -2076,6 +2025,23 @@
         }
       }
     },
+    "onboarding.overseer.greetingFootnote" : {
+      "comment" : "Footnote under the greeting preview on the onboarding overseer page, saying the greeting can be changed later.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan ændre hilsenen senere under Rapport i Indstillinger."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this greeting later in Settings under Report."
+          }
+        }
+      }
+    },
     "onboarding.overseer.introduction" : {
       "comment" : "Explanation at the top of the group overseer page in onboarding.",
       "localizations" : {
@@ -2123,6 +2089,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your status decides your hour goal, if you have one. Choose your status to continue. You can change it later in Settings."
+          }
+        }
+      }
+    },
+    "onboarding.publisherStatus.goalPrompt" : {
+      "comment" : "Shown in place of the goal figure on the onboarding publisher status page until a status is picked.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg din status for at se dit mål."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick your status to see your goal."
           }
         }
       }

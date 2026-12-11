@@ -43,12 +43,16 @@ struct OnboardingOverseerPage: View {
             // insertion transition plays.
             VStack {
                 if let greeting = flow.greetingPreview {
-                    OnboardingGreetingBubble(text: greeting, caption: "onboarding.overseer.greetingCaption")
-                        .transition(
-                            reduceMotion
-                                ? .opacity
-                                : .move(edge: .bottom).combined(with: .opacity)
-                        )
+                    OnboardingGreetingBubble(
+                        text: greeting,
+                        caption: "onboarding.overseer.greetingCaption",
+                        footnote: "onboarding.overseer.greetingFootnote"
+                    )
+                    .transition(
+                        reduceMotion
+                            ? .opacity
+                            : .move(edge: .bottom).combined(with: .opacity)
+                    )
                 }
             }
             .motion(Motion.presence, value: flow.greetingPreview)

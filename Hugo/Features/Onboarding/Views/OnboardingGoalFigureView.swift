@@ -5,7 +5,29 @@ import SwiftUI
 struct OnboardingGoalFigureView: View {
     let figure: OnboardingGoalFigure
 
+    /// The tallest layout (monthly and yearly). The view reserves its height
+    /// so the status cards below never move when the figure changes.
+    private static let tallestFigure = OnboardingGoalFigure(
+        status: PublisherStatus.status(for: "regular-pioneer"))
+
     var body: some View {
+        ZStack(alignment: .topLeading) {
+            figureText(Self.tallestFigure)
+                .hidden()
+                .accessibilityHidden(true)
+            if figure.hasStatus {
+                figureText(figure)
+            } else {
+                Text("onboarding.publisherStatus.goalPrompt")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func figureText(_ figure: OnboardingGoalFigure) -> some View {
         VStack(alignment: .leading, spacing: HugoLayout.Spacing.tight) {
             if let monthly = figure.monthlyHours {
                 Text(
@@ -40,8 +62,6 @@ struct OnboardingGoalFigureView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
     }
 }
 

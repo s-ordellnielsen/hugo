@@ -5,6 +5,8 @@ import SwiftUI
 struct OnboardingGreetingBubble: View {
     let text: String
     let caption: LocalizedStringKey
+    /// Explains the preview below the bubble, for example that it can be changed later.
+    let footnote: LocalizedStringKey
 
     var body: some View {
         VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
@@ -22,6 +24,10 @@ struct OnboardingGreetingBubble: View {
                         bottomTrailingRadius: 6, topTrailingRadius: 20)
                 )
                 .frame(maxWidth: .infinity, alignment: .trailing)
+            Text(footnote)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -31,7 +37,8 @@ struct OnboardingGreetingBubble: View {
 #Preview {
     OnboardingGreetingBubble(
         text: "Hi Anna!\nHere is my report for December.",
-        caption: "onboarding.overseer.greetingCaption"
+        caption: "onboarding.overseer.greetingCaption",
+        footnote: "onboarding.overseer.greetingFootnote"
     )
     .padding()
 }
