@@ -1773,40 +1773,6 @@
         }
       }
     },
-    "help.example.message.footnote" : {
-      "comment" : "Note under the example report message in a help article.",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navnet og tallene er opdigtede."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The name and the numbers are made up."
-          }
-        }
-      }
-    },
-    "help.example.planner.notPlanned" : {
-      "comment" : "Logged time in a category with no plan in the Planner day example. The argument is a duration.",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, ikke planlagt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, not planned"
-          }
-        }
-      }
-    },
     "help.example.planner.planProgress" : {
       "comment" : "Logged time of a plan in the Planner day example, such as 1 hour of 2 hours. The arguments are durations.",
       "localizations" : {

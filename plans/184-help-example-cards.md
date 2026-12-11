@@ -526,3 +526,10 @@ Stop and report back (do not improvise) if:
 - `HelpPlannerDayExample` builds `PlannerDay` through its memberwise initializer. If `PlannerDay` gains a property, the compiler flags it here. If the day's `logged` and `planned` sums change in `PlannerDay.make`, update this type too.
 - The year card applies the `ServiceMonth.contribution` rule to plain values (submitted counts reported hours, not submitted counts logged time). If that rule changes, update `HelpYearTotalExample`.
 - Follow-up, not in this plan: replace the Rounding article's three pills with a card like the year total's.
+
+## Revision 1 (2026-12-12)
+
+Owner feedback after trying the cards on the iPhone:
+
+- **Planner day card.** The unplanned LDC bar made the card confusing. The card now shows only the real `PlannerDayCell` with the 2 hour Field Service plan, and next to it a stepper labeled "Logged in Field Service" with "1 hour of 2 hours" under the label. The stepper runs from 0 to 2 hours in 30 minute steps, so it stops when the plan is full. `HelpPlannerDayExample` lost `creditName`, `unplannedSeconds` and `unplannedBar`; the text rows per bar are gone. The key `help.example.planner.notPlanned` is removed.
+- **Report message card.** The footnote "The name and the numbers are made up." is removed, because the eyebrow already says it is an example. The key `help.example.message.footnote` is removed.

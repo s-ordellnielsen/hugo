@@ -12,10 +12,6 @@ struct HelpReportMessageExampleView: View {
 
                 MessageBubble(
                     text: HelpReportMessageExample.body(now: .now, calendar: calendar, locale: locale))
-
-                Text("help.example.message.footnote")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
         }
     }
