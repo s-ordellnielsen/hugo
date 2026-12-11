@@ -29,14 +29,6 @@ nonisolated enum HelpArticle: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    var systemImage: String {
-        switch self {
-        case .targetThisMonth: "target"
-        case .fieldServiceAndCredit: "tag"
-        case .roundingRules: "plusminus"
-        }
-    }
-
     // MARK: Articles per screen
 
     /// The Service Year tab and the year details screen.

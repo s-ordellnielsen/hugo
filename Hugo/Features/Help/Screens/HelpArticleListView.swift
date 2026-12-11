@@ -11,11 +11,7 @@ struct HelpArticleListView: View {
             NavigationLink {
                 HelpView(for: article.resourceName, presentation: .pushed)
             } label: {
-                Label {
-                    Text(article.title)
-                } icon: {
-                    Image(systemName: article.systemImage)
-                }
+                Text(article.title)
             }
         }
         .readableListWidth()

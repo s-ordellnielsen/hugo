@@ -70,7 +70,7 @@ struct TabMenu<PageItems: View>: View {
             Button {
                 presentedSheet = .allHelp
             } label: {
-                Label("help.menu.all", systemImage: "books.vertical")
+                Text("help.menu.all")
             }
         } label: {
             Label("help.menu.label", systemImage: "questionmark.circle")
