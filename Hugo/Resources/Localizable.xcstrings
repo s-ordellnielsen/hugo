@@ -2212,6 +2212,23 @@
         }
       }
     },
+    "onboarding.cloudNote.button" : {
+      "comment" : "Accessibility label of the iCloud button in the onboarding top bar. Tapping it explains that the setting came from the user's other devices.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udfyldt via iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filled in through iCloud"
+          }
+        }
+      }
+    },
     "onboarding.earlierMonths.card.add" : {
       "comment" : "Button on the earlier months card in onboarding when nothing is saved yet.",
       "localizations" : {

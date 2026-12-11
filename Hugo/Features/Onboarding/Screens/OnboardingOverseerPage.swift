@@ -30,8 +30,7 @@ struct OnboardingOverseerPage: View {
             hero: OnboardingStep.overseer.hero,
             isCurrent: isCurrent,
             title: "onboarding.overseer.title",
-            explanation: "onboarding.overseer.introduction",
-            showsCloudNote: flow.showsCloudNote(for: .overseer)
+            explanation: "onboarding.overseer.introduction"
         ) {
             card
             // Onboarding only offers Contacts. Users who would rather not use

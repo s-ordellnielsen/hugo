@@ -26,8 +26,7 @@ struct OnboardingPublisherStatusPage: View {
             hero: OnboardingStep.publisherStatus.hero,
             isCurrent: isCurrent,
             title: "onboarding.publisherStatus.title",
-            explanation: "onboarding.publisherStatus.explanation",
-            showsCloudNote: flow.showsCloudNote(for: .publisherStatus)
+            explanation: "onboarding.publisherStatus.explanation"
         ) {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.spacious) {
                 OnboardingGoalFigureView(figure: flow.goalFigure)

@@ -4,11 +4,13 @@ import SwiftUI
 /// The first-run setup, shown full screen. One container inside a
 /// `NavigationStack` holds the three pages side by side. The back button sits
 /// in the navigation bar and the bottom button in a `safeAreaBar`, so both
-/// stay fixed while the page content slides.
+/// stay fixed while the page content slides. When iCloud filled in a page's
+/// setting, an iCloud button in the navigation bar opens a popover saying so.
 struct OnboardingView: View {
     let onComplete: () -> Void
 
     @State private var flow = OnboardingFlow()
+    @State private var showsCloudNote = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -44,6 +46,20 @@ struct OnboardingView: View {
                     }
                 }
             }
+            if flow.showsCloudNote(for: flow.step) {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("onboarding.cloudNote.button", systemImage: "checkmark.icloud") {
+                        showsCloudNote = true
+                    }
+                    .popover(isPresented: $showsCloudNote) {
+                        Text("onboarding.cloudNote")
+                            .font(.subheadline)
+                            .padding()
+                            .frame(minWidth: 220)
+                            .presentationCompactAdaptation(.popover)
+                    }
+                }
+            }
         }
         .safeAreaBar(edge: .bottom) {
             OnboardingStepBar(
@@ -54,6 +70,7 @@ struct OnboardingView: View {
             }
         }
         .onChange(of: flow.step) {
+            showsCloudNote = false
             AccessibilityNotification.ScreenChanged().post()
         }
         .onReceive(

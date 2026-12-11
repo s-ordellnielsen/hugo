@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A short note on an onboarding page, such as the privacy promise on the
-/// welcome page or the line saying a setting came from iCloud: a symbol in
+/// welcome page: a symbol in
 /// the accent color beside the text, on a soft rounded background that sets
 /// it apart from the choices on the page. With its padding, the text starts
 /// where the text of an `OnboardingFeatureRow` starts. VoiceOver reads it as
@@ -33,7 +33,7 @@ struct OnboardingNote: View {
 #Preview {
     VStack(spacing: HugoLayout.Spacing.spacious) {
         OnboardingNote(symbol: "lock.shield.fill", text: "onboarding.welcome.privacy")
-        OnboardingNote(symbol: "checkmark.icloud.fill", text: "onboarding.cloudNote")
+        OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.overseer.contactsNote")
     }
     .padding()
     .background(Color(.systemGroupedBackground))

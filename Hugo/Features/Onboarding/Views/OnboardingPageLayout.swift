@@ -1,15 +1,13 @@
 import SwiftUI
 
 /// The content of every onboarding page: a hero, a serif title, a
-/// short explanation, a note when the setting came from iCloud, then the
-/// page's own content. It scrolls, so the pages work at the largest text
+/// short explanation, then the page's own content. It scrolls, so the pages work at the largest text
 /// sizes. `OnboardingView` draws the background and the fixed bars around it.
 struct OnboardingPageLayout<Content: View>: View {
     private let hero: OnboardingHero
     private let isCurrent: Bool
     private let title: LocalizedStringKey
     private let explanation: LocalizedStringKey
-    private let showsCloudNote: Bool
     private let content: Content
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -19,14 +17,12 @@ struct OnboardingPageLayout<Content: View>: View {
         isCurrent: Bool,
         title: LocalizedStringKey,
         explanation: LocalizedStringKey,
-        showsCloudNote: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.hero = hero
         self.isCurrent = isCurrent
         self.title = title
         self.explanation = explanation
-        self.showsCloudNote = showsCloudNote
         self.content = content()
     }
 
@@ -53,18 +49,12 @@ struct OnboardingPageLayout<Content: View>: View {
                     Text(explanation)
                 }
 
-                if showsCloudNote {
-                    OnboardingNote(symbol: "checkmark.icloud.fill", text: "onboarding.cloudNote")
-                        .transition(.opacity)
-                }
-
                 content
             }
             .padding(.horizontal, sideMargin)
             .padding(.vertical)
             .frame(maxWidth: .infinity, alignment: .leading)
             .readableContentWidth()
-            .motion(Motion.presence, value: showsCloudNote)
         }
     }
 }
@@ -74,8 +64,7 @@ struct OnboardingPageLayout<Content: View>: View {
         hero: OnboardingStep.publisherStatus.hero,
         isCurrent: true,
         title: "onboarding.publisherStatus.title",
-        explanation: "onboarding.publisherStatus.explanation",
-        showsCloudNote: true
+        explanation: "onboarding.publisherStatus.explanation"
     ) {
         Text(verbatim: "Content")
     }
