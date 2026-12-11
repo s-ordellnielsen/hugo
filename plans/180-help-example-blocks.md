@@ -16,7 +16,7 @@
 - **Category**: ui
 - **Planned at**: commit `4309cb7`, 2026-12-10
 - **Issue**: [SLN-357](https://linear.app/sebastianln/issue/SLN-357)
-- **Result**: DONE in 3063894, 2026-12-10, owner checks pending. Deviation: swift-markdown 0.9.0 needs `parseNameValueArguments(parseErrors:)`.
+- **Result**: DONE in 3063894, 2026-12-10, owner check passed on the iPhone (spacing follow-up in 6f59533). Deviation: swift-markdown 0.9.0 needs `parseNameValueArguments(parseErrors:)`.
 
 ## Why this matters
 
