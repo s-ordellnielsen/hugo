@@ -58,6 +58,33 @@ struct DurationDialScaleTests {
         #expect(anchor.snappedOffset(-500, pointsPerMinute: 2, stepMinutes: 5, maxMinutes: 1440) == 0)
     }
 
+    @Test func hoursAndQuartersPullHarderTheLongerTheGlide() {
+        // Without a glide only the nearest tick counts.
+        #expect(DurationDialScale.pulledMinute(landing: 62, glideMinutes: 0) == 60)
+        #expect(DurationDialScale.pulledMinute(landing: 63, glideMinutes: 0) == nil)
+        // Half the pull: hours reach 5 minutes, quarters 3.25.
+        #expect(DurationDialScale.pulledMinute(landing: 64, glideMinutes: 22.5) == 60)
+        #expect(DurationDialScale.pulledMinute(landing: 72, glideMinutes: 22.5) == 75)
+        #expect(DurationDialScale.pulledMinute(landing: 71, glideMinutes: 22.5) == nil)
+        // Full pull: hours reach 7.5 minutes, quarters 4.
+        #expect(DurationDialScale.pulledMinute(landing: 67, glideMinutes: 200) == 60)
+        #expect(DurationDialScale.pulledMinute(landing: 71.5, glideMinutes: 200) == 75)
+        #expect(DurationDialScale.pulledMinute(landing: 69, glideMinutes: 200) == nil)
+        #expect(DurationDialScale.pulledMinute(landing: 81, glideMinutes: 200) == nil)
+    }
+
+    @Test func aFlickSettlesOnThePullingMinute() {
+        let anchor = DurationDialScale.Anchor(offset: 0, minutes: 0)
+        // A flick from 0 that would stop at 127 minutes settles on 2 hours.
+        #expect(anchor.snappedOffset(127, from: 0, pointsPerMinute: 1, stepMinutes: 5, maxMinutes: 1440) == 120)
+        // The same landing without a glide settles on the nearest tick.
+        #expect(anchor.snappedOffset(127, from: 127, pointsPerMinute: 1, stepMinutes: 5, maxMinutes: 1440) == 125)
+        // Zoomed in, nothing pulls.
+        #expect(anchor.snappedOffset(127, from: 0, pointsPerMinute: 1, stepMinutes: 1, maxMinutes: 1440) == 127)
+        // A pull past the maximum stops at the maximum.
+        #expect(anchor.snappedOffset(1434, from: 0, pointsPerMinute: 1, stepMinutes: 5, maxMinutes: 1430) == 1430)
+    }
+
     @Test func reanchoringKeepsTheNeedleWhenTheScaleChanges() {
         // A zoomed drag moved 160 pt from minute 35, which is 5 minutes.
         let zoomed = DurationDialScale.Anchor(offset: 70, minutes: 35)

@@ -420,7 +420,8 @@ private struct DialTransition: Equatable {
 }
 
 /// Settles a scroll on the nearest tick, or on the nearest minute while zoomed
-/// in. The dial's content offset runs from minus half the dial width, and the
+/// in. A zoomed-out flick is pulled to a nearby whole hour or quarter, more the
+/// further it glides from where the finger lifted. The dial's content offset runs from minus half the dial width, and the
 /// strip has `room` of empty space at both ends, so the target is shifted by
 /// both before and after snapping.
 private struct DurationDialSnapBehavior: ScrollTargetBehavior {
@@ -435,7 +436,8 @@ private struct DurationDialSnapBehavior: ScrollTargetBehavior {
         let inset = context.containerSize.width / 2
         let offset = target.rect.origin.x + inset - room
         let snapped = anchor.snappedOffset(
-            offset, pointsPerMinute: pointsPerMinute, stepMinutes: stepMinutes, maxMinutes: maxMinutes)
+            offset, from: glide.offset(at: .now), pointsPerMinute: pointsPerMinute, stepMinutes: stepMinutes,
+            maxMinutes: maxMinutes)
         glide.target = snapped
         target.rect.origin.x = snapped - inset + room
     }

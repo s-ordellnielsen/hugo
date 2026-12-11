@@ -48,14 +48,50 @@ nonisolated struct DurationDialScale: Equatable {
         }
 
         /// The offset of the selectable minute nearest to `offset`, where a
-        /// scroll settles.
+        /// scroll settles. A zoomed-out scroll that glides from `start` is
+        /// pulled to a nearby whole hour or quarter (see `pulledMinute`).
         func snappedOffset(
-            _ offset: CGFloat, pointsPerMinute: CGFloat, stepMinutes: Int, maxMinutes: Int
+            _ offset: CGFloat, from start: CGFloat? = nil, pointsPerMinute: CGFloat, stepMinutes: Int,
+            maxMinutes: Int
         ) -> CGFloat {
-            let minute = selectedMinute(
+            var minute = selectedMinute(
                 at: offset, pointsPerMinute: pointsPerMinute, stepMinutes: stepMinutes, maxMinutes: maxMinutes)
+            if let start, stepMinutes == DurationDialScale.coarseStepMinutes {
+                let landing = needleMinutes(at: offset, pointsPerMinute: pointsPerMinute)
+                let glide = abs(landing - needleMinutes(at: start, pointsPerMinute: pointsPerMinute))
+                if let pulled = DurationDialScale.pulledMinute(landing: landing, glideMinutes: glide) {
+                    minute = min(maxMinutes, max(0, pulled))
+                }
+            }
             return self.offset(forMinutes: Double(minute), pointsPerMinute: pointsPerMinute)
         }
+    }
+
+    /// How far from a whole hour, in minutes, a flick at full pull still
+    /// settles on it.
+    static let hourReach = 7.5
+    /// How far from :15, :30 or :45 a flick at full pull still settles there.
+    static let quarterReach = 4.0
+    /// How many minutes a flick glides before it gets the full pull. Shorter
+    /// flicks pull less, and a drag that stops before the finger lifts does
+    /// not pull at all.
+    static let fullPullGlide = 45.0
+
+    /// The whole hour or quarter a flick that would stop at `landing` settles
+    /// on instead of the nearest tick, or nil if none is close enough. Without
+    /// pull every tick reaches half a step, 2.5 minutes. The longer the glide,
+    /// the further hours reach, up to `hourReach`, and quarters, up to
+    /// `quarterReach`. Hours come first, so a quick flick most often stops on
+    /// a whole hour, then on a quarter, then on any 5 minutes.
+    static func pulledMinute(landing: Double, glideMinutes: Double) -> Int? {
+        let strength = min(1, max(0, glideMinutes / fullPullGlide))
+        let halfStep = Double(coarseStepMinutes) / 2
+        func reach(_ full: Double) -> Double { halfStep + (full - halfStep) * strength }
+        let hour = (landing / 60).rounded() * 60
+        if abs(landing - hour) < reach(hourReach) { return Int(hour) }
+        let quarter = (landing / 15).rounded() * 15
+        if abs(landing - quarter) < reach(quarterReach) { return Int(quarter) }
+        return nil
     }
 
     /// Minutes between two ticks while zoomed out.
