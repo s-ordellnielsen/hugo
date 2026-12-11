@@ -74,7 +74,7 @@ First-launch flow, shown as a full-screen cover (`AppRootView`). `OnboardingView
 - `OnboardingFlow` (State) holds the current step, the settings the pages write and the changed steps, which persist until onboarding finishes so the iCloud note survives a restart.
 - `OnboardingStep`, `OnboardingHero`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingStep.sequence` gives the pages in order.
 - `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingWelcomeHero`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow`, `OnboardingEarlierMonthsCard` (Views).
-- `OnboardingWelcomeHero` (Views) is the welcome page's top: the app icon with its needle drawn separately (`AppIconFace` and `AppIconNeedle` in `Hugo/Assets.xcassets`) and feature symbols that spring out below it.
+- `OnboardingWelcomeHero` (Views) is the welcome page's top: the app icon with its needle drawn separately (`AppIconFace` and `AppIconNeedle` in `Hugo/Assets.xcassets`) and feature symbols that burst out from behind it in every direction.
 Terms: Overseer, Publisher status.
 Tests: `HugoTests/Features/Onboarding/`.
 

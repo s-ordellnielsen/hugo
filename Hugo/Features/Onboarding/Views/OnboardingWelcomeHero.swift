@@ -1,12 +1,13 @@
 import SwiftUI
 
 /// The top of the welcome page: the app icon, centered, with Hugo's features
-/// springing out from behind it into an arc below.
+/// bursting out from behind it in every direction.
 ///
 /// The first time the page becomes current, the icon pops in, its needle
-/// sweeps up to where it rests in the real icon, and the symbols fan out from
-/// the middle with a soft haptic. With Reduce Motion on, everything fades in
-/// at rest. VoiceOver skips it.
+/// sweeps up to where it rests in the real icon, and the symbols burst out
+/// with a soft haptic. Each symbol has its own size, delay, speed and tilt
+/// (`Burst.all`), so the scatter feels loose rather than lined up. With Reduce
+/// Motion on, everything fades in at rest. VoiceOver skips it.
 ///
 /// `AppIconFace` is the app icon without its needle, exported with Icon
 /// Composer's `ictool` from a copy of `AppIcon.icon` whose `layer-2.svg` holds
@@ -14,24 +15,15 @@ import SwiftUI
 /// again when the icon changes.
 struct OnboardingWelcomeHero: View {
     /// The icon's width and height.
-    private static let iconSize: CGFloat = 88
-    /// The width and height of each symbol's circle.
-    private static let badgeSize: CGFloat = 44
-    /// From the icon's center to the middle badge's center.
-    private static let middleBadgeDrop: CGFloat = 96
-    /// From the top of the icon to the bottom of the middle badge. Offsets
-    /// take no layout space, so the frame reserves it.
-    private static let height: CGFloat = iconSize / 2 + middleBadgeDrop + badgeSize / 2
-    /// The radius of the arc the badges rest on.
-    private static let arcRadius: CGFloat = 200
-    /// The degrees between neighbouring badges on the arc.
-    private static let badgeStep: Double = 16
+    private static let iconSize: CGFloat = 120
+    /// From the icon's center up to the top of the highest badge.
+    private static let reachAbove: CGFloat = 116
+    /// From the icon's center down to the bottom of the lowest badge.
+    private static let reachBelow: CGFloat = 128
     /// How long to wait for the full-screen cover to slide up at launch.
     private static let startDelay: Duration = .milliseconds(450)
     /// From the icon's pop to the burst, as the needle reaches its mark.
     private static let burstDelay: Duration = .milliseconds(200)
-    /// The seconds between one pair of badges and the next, from the middle out.
-    private static let badgeStagger: Double = 0.04
     /// Where the needle rests: the real icon's needle points up and to the right.
     private static let needleRest: Angle = .degrees(45)
     /// Where the needle starts: half a turn back.
@@ -40,9 +32,8 @@ struct OnboardingWelcomeHero: View {
     private static let iconPop: Animation = .spring(duration: 0.45, bounce: 0.35)
     /// The needle sweeping to its mark.
     private static let needleSweep: Animation = .spring(duration: 0.6, bounce: 0.3).delay(0.08)
-    /// A badge flying out to the arc.
-    private static let badgeFly: Animation = .spring(duration: 0.5, bounce: 0.35)
 
+    /// The symbols, in the order of `Burst.all`.
     let symbols: [String]
     /// Whether this page is the one on screen.
     let isCurrent: Bool
@@ -54,19 +45,21 @@ struct OnboardingWelcomeHero: View {
     /// Whether the icon and needle sit where they end up. Always true with
     /// Reduce Motion on, so only the opacity changes.
     private var isIconAtRest: Bool { isIconShown || reduceMotion }
-    /// Whether the badges sit on the arc. Always true with Reduce Motion on.
+    /// Whether the badges sit where they land. Always true with Reduce Motion on.
     private var areBadgesOut: Bool { isBurst || reduceMotion }
 
     var body: some View {
         ZStack {
-            ForEach(Array(symbols.enumerated()), id: \.element) { index, symbol in
-                badge(symbol, index: index)
+            ForEach(Array(zip(symbols, Burst.all)), id: \.0) { symbol, burst in
+                badge(symbol, burst: burst)
             }
             icon
         }
         .frame(width: Self.iconSize, height: Self.iconSize)
+        // Offsets take no layout space, so the padding reserves room for the badges.
+        .padding(.top, Self.reachAbove - Self.iconSize / 2)
+        .padding(.bottom, Self.reachBelow - Self.iconSize / 2)
         .frame(maxWidth: .infinity)
-        .frame(height: Self.height, alignment: .top)
         .padding(.vertical, HugoLayout.Spacing.regular)
         .accessibilityHidden(true)
         .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.6), trigger: isBurst) { _, burst in
@@ -79,7 +72,7 @@ struct OnboardingWelcomeHero: View {
         ZStack {
             Image(.appIconFace)
                 .resizable()
-                .shadow(color: .black.opacity(0.15), radius: 12, y: 6)
+                .shadow(color: .black.opacity(0.15), radius: 14, y: 7)
             NeedleShape()
                 .stroke(
                     Color(.appIconNeedle),
@@ -100,30 +93,27 @@ struct OnboardingWelcomeHero: View {
         }
     }
 
-    /// One symbol in its circle. It starts hidden behind the icon and flies to
-    /// its place on the arc, the middle ones first.
-    private func badge(_ symbol: String, index: Int) -> some View {
-        let step = Double(index) - Double(symbols.count - 1) / 2
-        let angle = Angle.degrees(step * Self.badgeStep).radians
-        let rest = CGSize(
-            width: Self.arcRadius * sin(angle),
-            height: Self.middleBadgeDrop - Self.arcRadius * (1 - cos(angle))
-        )
+    /// One symbol in its circle. It starts small and hidden behind the icon,
+    /// then flies out to its place on its own timing.
+    private func badge(_ symbol: String, burst: Burst) -> some View {
         // Fixed sizes are intentional: this is a decorative illustration, not text.
-        return Image(systemName: symbol)
-            .font(.system(size: 20, weight: .semibold))
+        Image(systemName: symbol)
+            .font(.system(size: burst.size * 0.45, weight: .semibold))
             .foregroundStyle(.hugoAccent)
-            .frame(width: Self.badgeSize, height: Self.badgeSize)
+            .frame(width: burst.size, height: burst.size)
             .background {
                 Circle()
                     .fill(Color(.secondarySystemGroupedBackground))
                     .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
             }
-            .rotationEffect(areBadgesOut ? .zero : .degrees(step * -25))
-            .scaleEffect(areBadgesOut ? 1 : 0.3)
-            .offset(areBadgesOut ? rest : .zero)
+            .rotationEffect(areBadgesOut ? .zero : .degrees(burst.tilt))
+            .scaleEffect(areBadgesOut ? 1 : 0.2)
+            .offset(areBadgesOut ? burst.offset : .zero)
             .opacity(isBurst ? 1 : 0)
-            .motion(Self.badgeFly.delay(abs(step) * Self.badgeStagger), value: isBurst)
+            .motion(
+                .spring(duration: burst.duration, bounce: burst.bounce).delay(burst.delay),
+                value: isBurst
+            )
     }
 
     /// Plays once per onboarding. Going back to the page does not replay it,
@@ -137,6 +127,34 @@ struct OnboardingWelcomeHero: View {
         }
         isBurst = true
     }
+}
+
+/// Where one badge lands and how it gets there. The values are picked by hand
+/// to look random while keeping every badge clear of the icon, its
+/// neighbours and the page margins.
+private nonisolated struct Burst {
+    /// From the icon's center to the badge's center.
+    let offset: CGSize
+    /// The circle's width and height.
+    let size: CGFloat
+    /// Seconds after the burst starts.
+    let delay: Double
+    let duration: Double
+    let bounce: Double
+    /// The rotation, in degrees, the badge starts with and spins out of.
+    let tilt: Double
+
+    /// One entry per symbol: left, lower left, below, lower right, right,
+    /// upper left, upper right.
+    static let all: [Burst] = [
+        Burst(offset: CGSize(width: -128, height: -40), size: 46, delay: 0.00, duration: 0.50, bounce: 0.35, tilt: 30),
+        Burst(offset: CGSize(width: -92, height: 62), size: 50, delay: 0.06, duration: 0.56, bounce: 0.30, tilt: 20),
+        Burst(offset: CGSize(width: 8, height: 104), size: 44, delay: 0.02, duration: 0.46, bounce: 0.40, tilt: -15),
+        Burst(offset: CGSize(width: 104, height: 58), size: 40, delay: 0.09, duration: 0.60, bounce: 0.35, tilt: -35),
+        Burst(offset: CGSize(width: 132, height: -46), size: 48, delay: 0.03, duration: 0.52, bounce: 0.30, tilt: -25),
+        Burst(offset: CGSize(width: -58, height: -96), size: 38, delay: 0.11, duration: 0.62, bounce: 0.40, tilt: 40),
+        Burst(offset: CGSize(width: 70, height: -94), size: 36, delay: 0.07, duration: 0.58, bounce: 0.45, tilt: -40),
+    ]
 }
 
 /// The app icon's needle, pointing straight up from the center of its rect.

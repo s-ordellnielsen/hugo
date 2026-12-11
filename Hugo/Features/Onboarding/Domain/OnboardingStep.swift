@@ -33,12 +33,16 @@ nonisolated enum OnboardingStep: Int, CaseIterable, Hashable {
         return sequence[index - 1]
     }
 
-    /// What the top of the page shows. The welcome symbols, left to right,
-    /// stand for planning the month, going out, logging the time, following
-    /// the goal and sending the report.
+    /// What the top of the page shows. The welcome symbols stand for planning
+    /// the month, going out, logging the time, following the goal, sending
+    /// the report, Bible studies and school credits. Their order matches the
+    /// places in `OnboardingWelcomeHero`.
     var hero: OnboardingHero {
         switch self {
-        case .welcome: .appIcon(symbols: ["calendar", "figure.walk", "clock", "target", "paperplane.fill"])
+        case .welcome:
+            .appIcon(symbols: [
+                "calendar", "figure.walk", "clock", "target", "paperplane.fill", "book", "graduationcap",
+            ])
         case .publisherStatus: .symbol("person.crop.circle.badge.checkmark")
         case .overseer: .symbol("paperplane.fill")
         }
