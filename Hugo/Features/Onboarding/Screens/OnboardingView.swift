@@ -2,10 +2,10 @@ import Combine
 import SwiftUI
 
 /// The first-run setup, shown full screen. One container inside a
-/// `NavigationStack` holds the three pages side by side. The back button sits
-/// in the navigation bar and the bottom button in a `safeAreaBar`, so both
-/// stay fixed while the page content slides. When iCloud filled in a page's
-/// setting, an iCloud button in the navigation bar opens a popover saying so.
+/// `NavigationStack` holds the three pages side by side. The navigation bar
+/// has the back button, progress dots in the middle, and an iCloud button on
+/// the right when iCloud filled in the page's setting. The bottom button sits
+/// in a `safeAreaBar`. Both bars stay fixed while the page content slides.
 struct OnboardingView: View {
     let onComplete: () -> Void
 
@@ -38,7 +38,15 @@ struct OnboardingView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { Color(.systemGroupedBackground).ignoresSafeArea() }
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                OnboardingProgressDots(
+                    count: flow.steps.count,
+                    current: flow.steps.firstIndex(of: flow.step) ?? 0
+                )
+            }
+            .sharedBackgroundVisibility(.hidden)
             if flow.canGoBack {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("onboarding.action.back", systemImage: "chevron.backward") {

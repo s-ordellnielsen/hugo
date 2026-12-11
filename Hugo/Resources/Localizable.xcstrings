@@ -2468,7 +2468,7 @@
       }
     },
     "onboarding.step.%lld.%lld" : {
-      "comment" : "Step counter above the title of each onboarding setup page, for example \"Step 1 of 2\".",
+      "comment" : "Accessibility label of the progress dots in the onboarding top bar, for example \"Step 1 of 3\". First argument: the current page. Second: the number of pages.",
       "localizations" : {
         "da" : {
           "stringUnit" : {
