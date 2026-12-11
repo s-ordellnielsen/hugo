@@ -1739,8 +1739,25 @@
         }
       }
     },
+    "help.menu.all" : {
+      "comment" : "Last item of the Help submenu in the Tab menu: opens the list of every help article.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle hjælpeartikler"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Help Articles"
+          }
+        }
+      }
+    },
     "help.menu.label" : {
-      "comment" : "The question-mark menu in the toolbar that lists help articles. VoiceOver reads it.",
+      "comment" : "The Help submenu in the Tab menu, the question-mark menu on other screens, the Help row in Settings and the title of the list of all help articles. VoiceOver reads it.",
       "localizations" : {
         "da" : {
           "stringUnit" : {

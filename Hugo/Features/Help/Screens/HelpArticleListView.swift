@@ -1,8 +1,11 @@
 import SwiftUI
 
-/// Every help article in one list, pushed from Settings, so help can be found
-/// without knowing which screen's question mark holds it.
+/// Every help article in one list. Pushed from Settings, and shown in a sheet from the Tab menu.
 struct HelpArticleListView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var showDismiss: Bool = false
+
     var body: some View {
         List(HelpArticle.allCases) { article in
             NavigationLink {
@@ -17,6 +20,13 @@ struct HelpArticleListView: View {
         }
         .readableListWidth()
         .editorialNavigationTitle("help.menu.label")
+        .toolbar {
+            if showDismiss {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(role: .close) { dismiss() }
+                }
+            }
+        }
     }
 }
 

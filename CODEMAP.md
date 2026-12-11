@@ -64,7 +64,7 @@ Tests: `HugoTests/Features/Entries/`.
 
 In-app help articles. Article text is Markdown in `Hugo/Resources/Markdown/Help/` (`Base.lproj`, `da.lproj`), parsed by swift-markdown and drawn with Hugo's own views. Supported syntax: `#` title, `##` and `###`, paragraphs, lists, bold, italic, code and links, `>` quotes as cards, and GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`).
 Two directives, each alone on a line, draw custom blocks: `@RoundingExample(rule: up|down|transfer, minutes: 1...600)` draws an example pill from `ReportingLineCalculator`, and `@CreditLimitExample` draws the "Try it" credit limit card from the regular pioneer's `YearlyGoalRule`. An unknown directive or bad arguments draw nothing.
-`HelpArticle`, `HelpDocument` (the parsed page), `HelpDocumentParser`, `HelpExample`, `HelpRoundingExample` and `HelpCreditLimitExample` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help), `HelpMenu`, `HelpDocumentView`, `HelpCallout`, `HelpRoundingExampleView` and `HelpCreditLimitExampleView` (Views).
+`HelpArticle`, `HelpDocument` (the parsed page), `HelpDocumentParser`, `HelpExample`, `HelpRoundingExample` and `HelpCreditLimitExample` (Domain), `HelpView` and `HelpArticleListView` (Screens; the list is Settings > Help and the Tab menu's all-help sheet), `HelpMenu`, `HelpDocumentView`, `HelpCallout`, `HelpRoundingExampleView` and `HelpCreditLimitExampleView` (Views).
 Tests: `HugoTests/Features/Help/`.
 
 ## Features/Onboarding
@@ -148,6 +148,10 @@ Tests: `HugoTests/Features/Settings/`.
 Icon picker for categories. `SymbolPicker` (Screens), `SymbolSet`, `SymbolDefinition`, `SymbolAttribute` (Domain).
 Tests: `HugoTests/Features/SymbolPicker/`.
 
+## Features/TabMenu
+
+The ellipsis toolbar menu on the Overview, Planner and Service Year tab roots: page items passed by the tab, then Help and Settings. `TabMenuItem` and `TabMenuSheet` (Domain), `TabMenu` (Views). Tests: `HugoTests/Features/TabMenu/`.
+
 ## Features/Widget
 
 Shared logic for the home screen widget: `WidgetSettings`, `MonthProgress` (Domain). `WidgetSettingsMirror`, `WidgetStoreReader` (read-only App Group store), `WidgetRefreshScheduler` (Services). This folder is a member of the app and the widget. `HugoWidget/` at the repo root holds the WidgetKit glue and views (small and medium Month progress), and is a member of the widget only.
@@ -169,6 +173,7 @@ Tests: `HugoTests/Features/Widget/`.
 | Add a preview fixture | `Hugo/PreviewSupport/ReportPreviewFixtures.swift`, or `PreviewModelContainer.swift` for stored data |
 | Add a test container or store | `HugoTests/TestSupport/InMemoryModelContainer.swift` |
 | Add a help article | Markdown in `Hugo/Resources/Markdown/Help/Base.lproj/` (a `> [!NOTE]`-style alert makes a callout card), then `Hugo/Features/Help/Domain/HelpArticle.swift`; `@RoundingExample(rule:, minutes:)` and `@CreditLimitExample` add example blocks |
+| Add an item to a tab's menu | the tab's `TabMenu(helpArticles:) { ... }` call; a standard item for every tab: `Hugo/Features/TabMenu/Domain/TabMenuItem.swift` then `Views/TabMenu.swift` |
 | Change the onboarding steps or pages | `Hugo/Features/Onboarding/Domain/OnboardingStep.swift`, then the page in `Hugo/Features/Onboarding/Screens/` and `OnboardingView.swift` |
 | Change how a hand-entered month is shown or counted | `Hugo/Features/Reports/Domain/ServiceMonth.swift`, `Hugo/Features/EarlierMonths/` |
 | Change user-facing strings | `Hugo/Resources/Localizable.xcstrings` |
