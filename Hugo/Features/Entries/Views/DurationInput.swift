@@ -40,7 +40,7 @@ struct DurationInput: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("common.done") { isFocused = false }
+                Button("common.done", systemImage: "keyboard.chevron.compact.down") { isFocused = false }
             }
         }
     }

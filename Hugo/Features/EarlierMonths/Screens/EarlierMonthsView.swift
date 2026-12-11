@@ -23,18 +23,18 @@ struct EarlierMonthsView: View {
                 .editorialNavigationTitle("earlierMonths.title")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("common.dismiss", role: .cancel) {
-                            dismiss()
-                        }
+                        Button("common.dismiss", systemImage: "xmark", role: .cancel) { dismiss() }
+                            .keyboardShortcut(.cancelAction)
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("earlierMonths.save.button") {
-                            save()
-                        }
+                        Button("earlierMonths.save.button", systemImage: "checkmark", action: save)
+                            .keyboardShortcut(.defaultAction)
+                            .buttonStyle(.glassProminent)
+                            .tint(.hugoAccent)
                     }
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
-                        Button("common.done") {
+                        Button("common.done", systemImage: "keyboard.chevron.compact.down") {
                             isEditing = false
                         }
                     }
