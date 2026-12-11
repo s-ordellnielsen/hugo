@@ -1,9 +1,10 @@
 import Combine
 import SwiftUI
 
-/// The first-run setup, shown full screen. One container holds the three
-/// pages side by side. The top bar (back button and progress) and the bottom
-/// button stay fixed; only the page content slides.
+/// The first-run setup, shown full screen. One container inside a
+/// `NavigationStack` holds the three pages side by side. The back button sits
+/// in the navigation bar and the bottom button in a `safeAreaBar`, so both
+/// stay fixed while the page content slides.
 struct OnboardingView: View {
     let onComplete: () -> Void
 
@@ -11,6 +12,13 @@ struct OnboardingView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        NavigationStack {
+            pages
+        }
+        .interactiveDismissDisabled(true)
+    }
+
+    private var pages: some View {
         ZStack {
             ForEach(flow.steps, id: \.self) { step in
                 let index = flow.steps.firstIndex(of: step) ?? 0
@@ -29,9 +37,13 @@ struct OnboardingView: View {
         .motion(Motion.presence, value: flow.step)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { Color(.systemGroupedBackground).ignoresSafeArea() }
-        .safeAreaBar(edge: .top) {
-            OnboardingTopBar(stepNumber: flow.stepNumber, stepCount: flow.stepCount, canGoBack: flow.canGoBack) {
-                flow.back()
+        .toolbar {
+            if flow.canGoBack {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("onboarding.action.back", systemImage: "chevron.backward") {
+                        flow.back()
+                    }
+                }
             }
         }
         .safeAreaBar(edge: .bottom) {
@@ -62,7 +74,6 @@ struct OnboardingView: View {
             }
             onComplete()
         }
-        .interactiveDismissDisabled(true)
     }
 
     @ViewBuilder

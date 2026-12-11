@@ -32,7 +32,7 @@ struct OnboardingPageLayout<Content: View>: View {
 
     /// Wide side margins keep the text in a comfortable column. At
     /// accessibility text sizes they narrow, so more words fit on a line.
-    /// `OnboardingTopBar` and `OnboardingStepBar` use the same margins.
+    /// `OnboardingStepBar` uses the same margins.
     private var sideMargin: CGFloat {
         dynamicTypeSize.isAccessibilitySize ? HugoLayout.Spacing.spacious : HugoLayout.Spacing.section
     }
