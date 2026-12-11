@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Planner day card: the real `PlannerDayCell` with a 2 hour Field Service plan, and a
+/// The Planner day card: the real `PlannerDayCell` with a 2 hour Field Service plan, above a
 /// stepper for logged Field Service time that fills the plan's bar.
 struct HelpPlannerDayExampleView: View {
     @State private var loggedMinutes = 60
@@ -23,19 +23,24 @@ struct HelpPlannerDayExampleView: View {
         HelpCallout {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.roomy) {
                 HelpExampleEyebrow(key: "help.example.credit.eyebrow")
-                stepper(example)
                 cell(example)
+                stepper(example)
             }
         }
     }
 
-    /// The day on a small tile of its own, centered under the stepper.
+    /// The day on a small tile of its own, centered above the stepper. The tile has the card's
+    /// color and a soft shadow, with the Planner day's corner radius.
     private func cell(_ example: HelpPlannerDayExample) -> some View {
         PlannerDayCell(day: example.day)
             .frame(width: cellWidth)
             .padding(.vertical, HugoLayout.Spacing.regular)
             .padding(.horizontal, HugoLayout.Spacing.compact)
-            .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: HugoLayout.CornerRadius.card))
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: .rect(cornerRadius: HugoLayout.CornerRadius.calendarDay)
+            )
+            .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
             .motion(Motion.value, value: example)
             .frame(maxWidth: .infinity)
             .accessibilityHidden(true)
