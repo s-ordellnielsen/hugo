@@ -17,20 +17,7 @@ struct OnboardingGreetingBubble: View {
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, HugoLayout.Spacing.compact)
 
-            Text(text)
-                .font(.body)
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(HugoLayout.Spacing.spacious)
-                .background(
-                    LinearGradient(
-                        colors: [Color.blue.mix(with: .white, by: 0.25), .blue],
-                        startPoint: .top, endPoint: .bottom),
-                    in: UnevenRoundedRectangle(
-                        topLeadingRadius: 20, bottomLeadingRadius: 20,
-                        bottomTrailingRadius: 6, topTrailingRadius: 20)
-                )
-                .frame(maxWidth: .infinity, alignment: .trailing)
+            MessageBubble(text: text)
                 .padding(HugoLayout.Spacing.card)
                 .background(Color(.secondarySystemGroupedBackground))
                 .clipShape(.rect(cornerRadius: HugoLayout.CornerRadius.card))

@@ -24,12 +24,7 @@ struct HelpCreditLimitExampleView: View {
     private func content(_ example: HelpCreditLimitExample) -> some View {
         HelpCallout {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.roomy) {
-                Text("help.example.credit.eyebrow")
-                    .font(.caption.weight(.semibold))
-                    .textCase(.uppercase)
-                    .tracking(HugoLayout.Typography.eyebrowTracking)
-                    .foregroundStyle(.secondary)
-                    .accessibilityAddTraits(.isHeader)
+                HelpExampleEyebrow(key: "help.example.credit.eyebrow")
 
                 HelpHoursStepperRow(
                     symbol: CategoryKindFact.systemImage(for: .main),
