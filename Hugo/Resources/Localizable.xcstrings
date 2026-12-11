@@ -1552,6 +1552,23 @@
         }
       }
     },
+    "help.article.earlierMonths" : {
+      "comment" : "Help menu item and article title: typing in the months before the user started using Hugo.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måneder før Hugo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Months before Hugo"
+          }
+        }
+      }
+    },
     "help.article.fieldServiceAndCredit" : {
       "comment" : "Help menu item and article title: the two category types.",
       "localizations" : {
@@ -1565,6 +1582,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Field Service and Credit"
+          }
+        }
+      }
+    },
+    "help.article.planningYourMonth" : {
+      "comment" : "Help menu item and article title: planning days and choosing the monthly target.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlæg din måned"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planning your month"
           }
         }
       }
@@ -1586,6 +1620,23 @@
         }
       }
     },
+    "help.article.sendingYourReport" : {
+      "comment" : "Help menu item and article title: sending the monthly report to the group overseer.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send din rapport"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending your report"
+          }
+        }
+      }
+    },
     "help.article.targetThisMonth" : {
       "comment" : "Help menu item and article title: how the time expected by today is worked out.",
       "localizations" : {
@@ -1599,6 +1650,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your target this month"
+          }
+        }
+      }
+    },
+    "help.article.yearTotal" : {
+      "comment" : "Help menu item and article title: how the year total is counted.",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din årstotal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your year total"
           }
         }
       }

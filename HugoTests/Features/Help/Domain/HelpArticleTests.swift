@@ -5,7 +5,8 @@ import Testing
 
 struct HelpArticleTests {
     private let screens: [[HelpArticle]] = [
-        HelpArticle.year, HelpArticle.submitReport, HelpArticle.reportSettings, HelpArticle.categories,
+        HelpArticle.overview, HelpArticle.year, HelpArticle.submitReport, HelpArticle.planner,
+        HelpArticle.reportSettings, HelpArticle.categories,
     ]
 
     @Test
@@ -24,9 +25,11 @@ struct HelpArticleTests {
 
     @Test
     func screensListTheAgreedArticles() {
-        #expect(HelpArticle.year == [.targetThisMonth, .fieldServiceAndCredit])
-        #expect(HelpArticle.submitReport == [.roundingRules, .fieldServiceAndCredit])
-        #expect(HelpArticle.reportSettings == [.roundingRules])
+        #expect(HelpArticle.overview == [.sendingYourReport])
+        #expect(HelpArticle.year == [.targetThisMonth, .yearTotal, .earlierMonths, .fieldServiceAndCredit])
+        #expect(HelpArticle.submitReport == [.roundingRules, .sendingYourReport, .fieldServiceAndCredit])
+        #expect(HelpArticle.planner == [.planningYourMonth, .targetThisMonth])
+        #expect(HelpArticle.reportSettings == [.sendingYourReport, .roundingRules])
         #expect(HelpArticle.categories == [.fieldServiceAndCredit])
     }
 

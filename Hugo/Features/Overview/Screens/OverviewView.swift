@@ -117,7 +117,7 @@ private struct OverviewDayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem {
-                TabMenu(helpArticles: [])
+                TabMenu(helpArticles: HelpArticle.overview)
             }
         }
         .sheet(isPresented: $showingPlanPace) {
