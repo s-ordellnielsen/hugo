@@ -124,6 +124,7 @@ Only the onboarding page and the month detail sheet use `EarlierMonthsView`/`Ear
 ## Scope
 
 **In scope**:
+- `Hugo.xcodeproj/project.pbxproj`, only the widget membership list (exception set `E0F594D230B99EA900027235`, "Exceptions for \"Hugo\" folder in \"HugoWidgetExtension\" target"). The reviewer already added the four V15 model files there (2026-12-11, uncommitted, commit it with your Step 1 code). If a file you create is used by any file in that list, add it there too, in sorted position. Change nothing else in the project file.
 - `Hugo/Persistence/AppSchema.swift`, `HugoMigrationPlan.swift`, `ReportOrigin.swift` (create), `SubmittedReport+Submission.swift`
 - `Hugo/Persistence/SchemaVersions/V15/` (create: `EntryV15.swift`, `TrackerV15.swift`, `PlanV15.swift`, `SubmittedReportV15.swift`)
 - `Hugo/Features/EarlierMonths/` (create, files listed above)
