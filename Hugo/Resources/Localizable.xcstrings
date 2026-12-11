@@ -2388,13 +2388,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo sender din månedsrapport til din gruppetjener. Vælg vedkommende blandt dine kontakter."
+            "value" : "Hugo hjælper dig med at sende din rapport ved at udfylde din gruppetjeners oplysninger for dig. Vælg vedkommende blandt dine kontakter nedenfor."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo sends your monthly report to your group overseer. Choose them from your contacts."
+            "value" : "Hugo helps you send your report by filling in your group overseer's details for you. Choose them from your contacts below."
           }
         }
       }
@@ -2728,13 +2728,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo sender din månedsrapport til din gruppetjener som sms"
+            "value" : "Hugo hjælper dig med at sende din rapport ved at udfylde din gruppetjeners oplysninger"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hugo sends your monthly report to your group overseer by text message"
+            "value" : "Hugo helps you send your report by filling in your group overseer's details"
           }
         }
       }
