@@ -159,6 +159,7 @@ Each plan has a Linear issue in workspace SebastianLN, project Hugo (team key `S
 | 178 | Stop pager swipes from re-rendering every loaded Service Year and Planner page | P2 | M | — | TODO | [SLN-354](https://linear.app/sebastianln/issue/SLN-354) |
 | 179 | Render help pages with Hugo's own Markdown renderer | P2 | M + owner | — | DONE (committed on main as fd3ba8a; `Scripts/verify.sh` passed; owner check passed on the iPhone 2026-12-10) | [SLN-356](https://linear.app/sebastianln/issue/SLN-356) |
 | 180 | Add rounding example pills and a credit limit explainer to the help articles | P2 | M + owner | 179 | DONE (committed on main as 3063894; `Scripts/verify.sh` passed; owner check passed on the iPhone 2026-12-11) | [SLN-357](https://linear.app/sebastianln/issue/SLN-357) |
+| 181 | Rebuild onboarding as one full-screen container with fixed bars, hero symbols, goal figure and greeting preview | P2 | L + owner | — | TODO | [SLN-358](https://linear.app/sebastianln/issue/SLN-358) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
