@@ -21,6 +21,8 @@ Each category you plan on a day gets a bar. It fills as you log time in the same
 
 Time you log in a category with no plan that day gets a bar of its own.
 
+@PlannerDayExample
+
 "Planned" at the top is your logged time plus the time still planned. On the Overview tab, tap the line under the circle to see your plan pace, which compares your logged time with the time planned until today.
 
 ## Set your monthly target

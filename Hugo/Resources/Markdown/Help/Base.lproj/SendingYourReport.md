@@ -21,6 +21,8 @@ Under Settings > Report > Greeting you can change the opening text of the messag
 
 The message holds your greeting, then one line with your Field Service hours. Each Credit category and each school adds a line of its own. The last line is your Bible studies. Read "Rounding rules" to learn how the hours on each line are worked out.
 
+@ReportMessageExample
+
 Tap Send to Group Overseer. Hugo opens a message addressed to your group overseer. Check it and send it. If your device can't send messages, the button reads Copy to Clipboard. Paste the report into any app you like.
 
 Hugo saves the report as submitted when you send it, or when you confirm that you copied it. Backing out of the message saves nothing.

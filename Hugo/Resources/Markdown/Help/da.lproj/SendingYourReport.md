@@ -21,6 +21,8 @@ Under Indstillinger > Rapport > Hilsen kan du ændre beskedens indledning. Brug 
 
 Beskeden har din hilsen og derefter en linje med dine timer. Hver kategori med godtgørelse og hver skole får en linje for sig. Den sidste linje er dine bibelstudier. Læs "Afrundingsregler" for at se, hvordan timerne på hver linje bliver regnet ud.
 
+@ReportMessageExample
+
 Tryk på Send til gruppetjeneren. Hugo åbner en besked til din gruppetjener. Tjek den, og send den. Hvis din enhed ikke kan sende beskeder, står der Kopiér til udklipsholder på knappen. Sæt så rapporten ind i den app, du vil bruge.
 
 Hugo gemmer rapporten som indsendt, når du sender den, eller når du bekræfter, at du har kopieret den. Hvis du lukker beskeden uden at sende, gemmer Hugo ingenting.

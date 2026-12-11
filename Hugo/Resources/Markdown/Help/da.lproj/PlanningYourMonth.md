@@ -21,6 +21,8 @@ Hver kategori, du planlægger på en dag, får en bjælke. Den fyldes, når du r
 
 Tid, du registrerer i en kategori uden plan den dag, får sin egen bjælke.
 
+@PlannerDayExample
+
 "Planlagt" øverst er din registrerede tid plus den tid, der stadig er planlagt. På Overblik kan du trykke på linjen under cirklen for at se dit tempo i forhold til planen. Den sammenligner din registrerede tid med den tid, der er planlagt indtil i dag.
 
 ## Vælg dit mål for måneden

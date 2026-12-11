@@ -12,13 +12,11 @@ So the Service Year tab can show a different number than the Overview for the sa
 
 ## An example
 
-In September you log 50 hours and 40 minutes in Field Service. You submit with Round down, so you report **50 hours**. The year total uses 50 hours for September.
+In September you log 50 hours and 40 minutes in Field Service and submit. In October you log 48 hours and have not submitted yet. Pick a rounding rule to see what each month adds to the year total.
 
-With Round up you report 51 hours, and the year total uses **51 hours**. With Transfer you report 50 hours, and the 40 minutes become an entry on October 1. They count in October.
+@YearTotalExample
 
-In October you log 48 hours and have not submitted yet. The year total counts the 48 hours you logged. With Transfer it counts **48 hours and 40 minutes**, because of the carried-in entry.
-
-Read "Rounding rules" to learn more about the three choices.
+With Transfer, the 40 minutes become an entry on October 1 and count in October. Read "Rounding rules" to learn more about the three choices.
 
 ## Total and counted time
 

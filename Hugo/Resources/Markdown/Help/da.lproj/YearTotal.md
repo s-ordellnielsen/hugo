@@ -12,13 +12,11 @@ Derfor kan fanen Tjenesteår vise et andet tal end Overblik for samme måned. Ov
 
 ## Et eksempel
 
-I september registrerer du 50 timer og 40 minutter i forkyndelse. Du indsender med Rund ned og rapporterer **50 timer**. Årstotalen bruger 50 timer for september.
+I september registrerer du 50 timer og 40 minutter i forkyndelse og indsender. I oktober registrerer du 48 timer og har ikke indsendt endnu. Vælg en afrundingsregel for at se, hvad hver måned lægger til årstotalen.
 
-Med Rund op rapporterer du 51 timer, og årstotalen bruger **51 timer**. Med Overfør til næste måned rapporterer du 50 timer, og de 40 minutter bliver en registrering den 1. oktober. De tæller med i oktober.
+@YearTotalExample
 
-I oktober registrerer du 48 timer og har ikke indsendt endnu. Årstotalen tæller de 48 timer, du har registreret. Med Overfør til næste måned tæller den **48 timer og 40 minutter** på grund af den overførte registrering.
-
-Læs "Afrundingsregler" for at høre mere om de tre valg.
+Med Overfør til næste måned bliver de 40 minutter en registrering den 1. oktober og tæller med i oktober. Læs "Afrundingsregler" for at høre mere om de tre valg.
 
 ## Total og tid, der tæller med
 
