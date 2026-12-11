@@ -14,11 +14,7 @@ struct HelpMenu: View {
                 Button {
                     presentedArticle = article
                 } label: {
-                    Label {
-                        Text(article.title)
-                    } icon: {
-                        Image(systemName: article.systemImage)
-                    }
+                    Text(article.title)
                 }
             }
         } label: {

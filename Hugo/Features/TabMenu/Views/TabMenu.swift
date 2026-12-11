@@ -61,11 +61,7 @@ struct TabMenu<PageItems: View>: View {
                 Button {
                     presentedSheet = .article(article)
                 } label: {
-                    Label {
-                        Text(article.title)
-                    } icon: {
-                        Image(systemName: article.systemImage)
-                    }
+                    Text(article.title)
                 }
             }
             if !articles.isEmpty {
