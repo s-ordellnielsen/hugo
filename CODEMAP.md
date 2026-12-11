@@ -83,7 +83,7 @@ Tests: `HugoTests/Features/Onboarding/`.
 The first tab: month progress and the entry list.
 - `OverviewView` (Screens) is the tab root. `PlanPaceSheet`, `CarriedInBreakdownSheet` (Screens).
 - `OverviewMetrics` (Domain) computes the numbers the screen shows. `PlanPaceSentence.swift` (an extension of `PlanPace`), `MonthlyProgressStatus`, `MonthlyCircleFill` (Domain).
-- `MonthlyProgressCard`, `OverviewListView`, `ReportReminderCard` (Views).
+- `MonthlyProgressCard`, `OverviewListView`, `ReportReminderCard` (Views; compact, swipe hides it for the month, zooms into the submit sheet).
 Terms: Monthly goal, Counted time, Plan pace, Carried-in entry.
 Tests: `HugoTests/Features/Overview/`.
 

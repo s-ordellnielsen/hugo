@@ -18,6 +18,9 @@ nonisolated enum UserDefaultsKeys {
     static let overseerFirstName = "overseerFirstName"
     static let overseerLastName = "overseerLastName"
 
+    /// The month whose report reminder the user swiped away, as `ReportReminderSchedule.dismissalKey(for:)`. The next month's reminder shows again. Device-only: never add it to `SyncedSettings.keys`.
+    static let dismissedReportReminder = "dismissedReportReminder"
+
     static let overviewListStyle = "overviewListStyle"
 
     /// Whether the accent is the pink `SecretColor` instead of mint ("AKS mode" in the debug menu). Device-only.

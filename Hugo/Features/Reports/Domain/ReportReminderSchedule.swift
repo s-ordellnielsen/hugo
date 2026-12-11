@@ -43,6 +43,11 @@ nonisolated enum ReportReminderSchedule {
         return submission.isSubmitted ? nil : due
     }
 
+    /// The stored value that marks `month`'s reminder as swiped away.
+    static func dismissalKey(for month: YearMonth) -> String {
+        "\(month.year)-\(month.month)"
+    }
+
     /// 7 days into the following month during which the previous month's
     /// report is still prompted; after that the reminder goes quiet until the
     /// current month itself becomes due.

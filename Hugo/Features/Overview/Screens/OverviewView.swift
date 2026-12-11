@@ -39,6 +39,7 @@ private struct OverviewDayView: View {
     @AppStorage(UserDefaultsKeys.publisherStatus) private var statusID = ""
     @AppStorage(UserDefaultsKeys.plannerExtraHours) private var extraHours = 0
     @AppStorage(UserDefaultsKeys.bufferInOverview) private var includeBuffer = false
+    @AppStorage(UserDefaultsKeys.dismissedReportReminder) private var dismissedReminder = ""
 
     @State private var showingAddEntry = false
     @State private var showingPlanPace = false
@@ -70,8 +71,14 @@ private struct OverviewDayView: View {
     /// The month whose report reminder should show, if any. See
     /// `ReportReminderSchedule.reminderMonth(now:submissions:calendar:)`.
     private var reminderMonth: YearMonth? {
-        ReportReminderSchedule.reminderMonth(now: .now, submissions: submissions, calendar: .current)
+        guard
+            let month = ReportReminderSchedule.reminderMonth(
+                now: .now, submissions: submissions, calendar: .current),
+            ReportReminderSchedule.dismissalKey(for: month) != dismissedReminder
+        else { return nil }
+        return month
     }
+
     var body: some View {
         let month = plannerMonth
         let pace = PlanPace.make(month: month)
@@ -86,17 +93,19 @@ private struct OverviewDayView: View {
                 inset: HugoLayout.Spacing.spacious
             ) {
                 VStack {
-                    if let reminderMonth {
-                        ReportReminderCard(month: reminderMonth)
-                            .transition(.opacity.combined(with: .move(edge: .top)))
-                        Spacer(minLength: HugoLayout.Spacing.section)
-                    }
                     MonthlyProgressCard(
                         month: today, value: metrics.progress, fill: fill,
                         planStatus: pace.map(MonthlyProgressStatus.make(pace:)),
                         isAddingEntry: $showingAddEntry,
                         onShowPlanPace: { showingPlanPace = true })
                     Spacer(minLength: HugoLayout.Spacing.section)
+                    if let reminderMonth {
+                        ReportReminderCard(month: reminderMonth) {
+                            dismissedReminder = ReportReminderSchedule.dismissalKey(for: reminderMonth)
+                        }
+                        .transition(.opacity)
+                        Spacer(minLength: HugoLayout.Spacing.section)
+                    }
                 }
             } trailing: {
                 OverviewListView(entries: entries)
