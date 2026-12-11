@@ -10,7 +10,10 @@ Stryg kortet til siden for at skjule det for den måned. Du kan stadig sende rap
 
 ## Vælg din gruppetjener
 
-Gå til Indstillinger > Rapport > Gruppetjener. Vælg din gruppetjener fra kontakter, eller skriv navn og telefonnummer. Hugo gemmer kun navnet og nummeret, ikke et link til kontakten.
+1. Gå til Indstillinger > Rapport > Gruppetjener.
+2. Vælg din gruppetjener fra kontakter, eller skriv navn og telefonnummer.
+
+Hugo gemmer kun navnet og nummeret, ikke et link til kontakten.
 
 Under Indstillinger > Rapport > Hilsen kan du ændre beskedens indledning. Brug {first} og {last} til gruppetjenerens navn og {month} og {year} til måneden.
 
@@ -26,4 +29,5 @@ Hugo gemmer rapporten som indsendt, når du sender den, eller når du bekræfter
 
 Tilføjer eller ændrer du en registrering i en måned, du allerede har sendt, viser måneden, at den er ændret. Nye registreringer er markeret. Knappen på månedens side hedder nu Indsend opdateret rapport.
 
-Send måneden igen. Hugo starter med de afrundingsregler, du valgte sidst, så du kan som regel bare tjekke linjerne og sende.
+> [!TIP]
+> Send måneden igen. Hugo starter med de afrundingsregler, du valgte sidst, så du kan som regel bare tjekke linjerne og sende.

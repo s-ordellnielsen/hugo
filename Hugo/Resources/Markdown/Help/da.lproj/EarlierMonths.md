@@ -4,13 +4,15 @@ Begyndte du at bruge Hugo midt i tjenesteåret? Tilføj de måneder, du rapporte
 
 ## Hvor tilføjer du dem?
 
-Når du sætter Hugo op, viser siden med forkynderstatus et kort, der hedder "Startede du midt i året?" Tryk på Tilføj tidligere måneder. Kortet vises kun for en status med et årsmål, og ikke i september.
-
-Senere kan du åbne fanen Tjenesteår og trykke på en måned, du har skrevet ind. Tryk på Redigér timer.
+- **Når du sætter Hugo op.** Siden med forkynderstatus viser et kort, der hedder "Startede du midt i året?" Tryk på Tilføj tidligere måneder. Kortet vises kun for en status med et årsmål, og ikke i september.
+- **Senere.** Åbn fanen Tjenesteår, og tryk på en måned, du har skrevet ind. Tryk på Redigér timer.
 
 ## Skriv dine timer
 
-Skriv hele timer, som du rapporterede dem. Du får en linje til forkyndelse og en til hver kategori med godtgørelse. Tryk på "Tilføj en kreditkategori", hvis du mangler en. En måned, der står på 0, bliver ikke gemt.
+Skriv hele timer, som du rapporterede dem. Du får en linje til forkyndelse og en til hver kategori med godtgørelse. Tryk på "Tilføj en kreditkategori", hvis du mangler en.
+
+> [!NOTE]
+> En måned, der står på 0, bliver ikke gemt.
 
 Hugo viser kun månederne før den nuværende. En måned er låst, hvis du allerede har sendt en rapport for den, eller hvis den har registreringer. Så bruger Hugo den rapport eller de registreringer.
 

@@ -4,9 +4,14 @@ The Planner tab shows each day of the month. Add the time you plan to spend in s
 
 ## Add a plan
 
-Tap a day to add a plan. If the day already has plans, tap Add Plan. Choose a Duration and a category. A Start Time is optional and only shows on that day.
+1. Tap a day. If the day already has plans, tap Add Plan.
+2. Choose a Duration and a category.
+3. Add a Start Time if you like. It only shows on that day.
 
-A plan never counts as logged time. When you have done what you planned, open the day and tap Log on the plan. Add Entry opens already filled in from the plan. Save it to log the time. The plan stays on the day. You can only log plans for today and earlier days.
+> [!NOTE]
+> A plan never counts as logged time. Hugo only counts the time you log.
+
+When you have done what you planned, open the day and tap Log on the plan. Add Entry opens already filled in from the plan. Save it to log the time. The plan stays on the day. You can only log plans for today and earlier days.
 
 To move a day's plans, press and hold the day and drag it to another day. You can't drop plans on a past day.
 

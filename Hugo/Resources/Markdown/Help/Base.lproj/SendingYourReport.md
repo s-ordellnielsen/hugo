@@ -10,7 +10,10 @@ Swipe the card sideways to hide it for that month. You can still send the report
 
 ## Choose your group overseer
 
-Go to Settings > Report > Group Overseer. Choose your group overseer from Contacts, or type the name and phone number. Hugo saves only the name and number, not a link to the contact.
+1. Go to Settings > Report > Group Overseer.
+2. Choose your group overseer from Contacts, or type the name and phone number.
+
+Hugo saves only the name and number, not a link to the contact.
 
 Under Settings > Report > Greeting you can change the opening text of the message. Use {first} and {last} for the group overseer's name, and {month} and {year} for the month.
 
@@ -26,4 +29,5 @@ Hugo saves the report as submitted when you send it, or when you confirm that yo
 
 Add or change an entry in a month you already sent, and the month shows a note that it has changed. New entries are marked. The button on the month's page now reads Submit Updated Report.
 
-Send the month again. Hugo starts with the rounding rules you chose last time, so you can usually just check the lines and send.
+> [!TIP]
+> Send the month again. Hugo starts with the rounding rules you chose last time, so you can usually just check the lines and send.

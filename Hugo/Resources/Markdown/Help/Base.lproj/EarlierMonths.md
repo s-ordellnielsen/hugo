@@ -4,13 +4,15 @@ Did you start using Hugo partway through the theocratic year? Add the months you
 
 ## Where to add them
 
-When you set up Hugo, the publisher status page shows a card called "Started partway through the year?" Tap Add Earlier Months. The card only shows for a status with a yearly goal, and not in September.
-
-Later, open the Service Year tab and tap a month you typed in. Tap Edit hours.
+- **When you set up Hugo.** The publisher status page shows a card called "Started partway through the year?" Tap Add Earlier Months. The card only shows for a status with a yearly goal, and not in September.
+- **Later.** Open the Service Year tab and tap a month you typed in. Tap Edit hours.
 
 ## Type your hours
 
-Type whole hours, as you reported them. You get one line for Field Service and one for each Credit category. Tap "Add a Credit category" if you need another. A month left at 0 is not saved.
+Type whole hours, as you reported them. You get one line for Field Service and one for each Credit category. Tap "Add a Credit category" if you need another.
+
+> [!NOTE]
+> A month left at 0 is not saved.
 
 Hugo lists only the months before this one. A month is locked when you already sent a report for it, or when it has entries. Hugo then uses that report or those entries.
 

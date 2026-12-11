@@ -4,9 +4,14 @@ Fanen Planlæg viser månedens dage. Tilføj den tid, du vil bruge i tjenesten, 
 
 ## Tilføj en plan
 
-Tryk på en dag for at tilføje en plan. Har dagen allerede planer, så tryk på Tilføj plan. Vælg en Varighed og en kategori. Et Starttidspunkt er valgfrit og vises kun på dagen.
+1. Tryk på en dag. Har dagen allerede planer, så tryk på Tilføj plan.
+2. Vælg en Varighed og en kategori.
+3. Tilføj et Starttidspunkt, hvis du vil. Det vises kun på dagen.
 
-En plan tæller aldrig som registreret tid. Når du har gjort, hvad du planlagde, så åbn dagen og tryk på Registrér ved planen. Så åbner Tilføj til rapport, allerede udfyldt ud fra planen. Gem den for at registrere tiden. Planen bliver på dagen. Du kan kun registrere planer for i dag og for tidligere dage.
+> [!NOTE]
+> En plan tæller aldrig som registreret tid. Hugo tæller kun den tid, du registrerer.
+
+Når du har gjort, hvad du planlagde, så åbn dagen og tryk på Registrér ved planen. Så åbner Tilføj til rapport, allerede udfyldt ud fra planen. Gem den for at registrere tiden. Planen bliver på dagen. Du kan kun registrere planer for i dag og for tidligere dage.
 
 Vil du flytte en dags planer, så tryk og hold på dagen og træk den til en anden dag. Du kan ikke slippe planer på en dag, der er gået.
 
