@@ -160,6 +160,7 @@ Each plan has a Linear issue in workspace SebastianLN, project Hugo (team key `S
 | 179 | Render help pages with Hugo's own Markdown renderer | P2 | M + owner | — | DONE (committed on main as fd3ba8a; `Scripts/verify.sh` passed; owner check passed on the iPhone 2026-12-10) | [SLN-356](https://linear.app/sebastianln/issue/SLN-356) |
 | 180 | Add rounding example pills and a credit limit explainer to the help articles | P2 | M + owner | 179 | DONE (committed on main as 3063894; `Scripts/verify.sh` passed; owner check passed on the iPhone 2026-12-11) | [SLN-357](https://linear.app/sebastianln/issue/SLN-357) |
 | 181 | Rebuild onboarding as one full-screen container with fixed bars, hero symbols, goal figure and greeting preview | P2 | L + owner | — | DONE (committed on main as 317ff3a, review fixes 68b5f72; `Scripts/verify.sh` passed; owner checks pending) | [SLN-358](https://linear.app/sebastianln/issue/SLN-358) |
+| 182 | Fill in the hours of earlier months as hand-entered reports, starting in onboarding | P2 | L + owner | 181 | TODO | [SLN-359](https://linear.app/sebastianln/issue/SLN-359) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
