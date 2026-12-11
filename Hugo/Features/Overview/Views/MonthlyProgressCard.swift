@@ -10,12 +10,7 @@ struct MonthlyProgressCard: View {
     @Binding var isAddingEntry: Bool
     let onShowPlanPace: () -> Void
 
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = HugoLayout.Typography.monthlyProgressHeroSize
-
-    /// Compact width has the plus tab in the tab bar (`AppTab.addEntry`), so the
-    /// card shows its own plus only where that tab is hidden.
-    private var showsAddButton: Bool { horizontalSizeClass != .compact }
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -58,25 +53,23 @@ struct MonthlyProgressCard: View {
                 }
             }
 
-            if showsAddButton {
-                Button {
-                    isAddingEntry = true
-                } label: {
-                    Label("entry.add.label", systemImage: "plus")
-                        .padding(HugoLayout.Spacing.regular)
-                }
-                .buttonBorderShape(.circle)
-                .font(.largeTitle)
-                .labelStyle(.iconOnly)
-                .buttonStyle(.glass)
-                .hoverEffect(.lift)
-                .popover(isPresented: $isAddingEntry) {
-                    AddEntryView()
-                        .popoverContentSize()
-                }
-                .padding(.trailing, HugoLayout.Spacing.compact)
-                .padding(.bottom, HugoLayout.Spacing.compact)
+            Button {
+                isAddingEntry = true
+            } label: {
+                Label("entry.add.label", systemImage: "plus")
+                    .padding(HugoLayout.Spacing.regular)
             }
+            .buttonBorderShape(.circle)
+            .font(.largeTitle)
+            .labelStyle(.iconOnly)
+            .buttonStyle(.glass)
+            .hoverEffect(.lift)
+            .popover(isPresented: $isAddingEntry) {
+                AddEntryView()
+                    .popoverContentSize()
+            }
+            .padding(.trailing, HugoLayout.Spacing.compact)
+            .padding(.bottom, HugoLayout.Spacing.compact)
         }
     }
 
