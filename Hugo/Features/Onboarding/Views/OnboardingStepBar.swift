@@ -3,8 +3,8 @@ import SwiftUI
 /// The main button at the bottom of every onboarding page. `OnboardingView`
 /// puts it in a `safeAreaBar`, so it stays put while the pages slide.
 struct OnboardingStepBar: View {
-    /// The localization key of the button title, such as "onboarding.action.continue".
-    let titleKey: String
+    /// Whether this is the last page, where the button finishes onboarding.
+    let isLast: Bool
     let isEnabled: Bool
     let action: () -> Void
 
@@ -18,10 +18,11 @@ struct OnboardingStepBar: View {
 
     var body: some View {
         Button(action: action) {
-            Text(LocalizedStringKey(titleKey))
+            // Literal keys, so Xcode's string extraction keeps both in the catalog.
+            Text(isLast ? "splash.action.complete" : "onboarding.action.continue")
                 .frame(maxWidth: .infinity)
                 .contentTransition(.interpolate)
-                .motion(Motion.value, value: titleKey)
+                .motion(Motion.value, value: isLast)
         }
         .buttonStyle(.glassProminent)
         .tint(.hugoAccent)
@@ -37,6 +38,6 @@ struct OnboardingStepBar: View {
 #Preview {
     VStack {
         Spacer()
-        OnboardingStepBar(titleKey: "onboarding.action.continue", isEnabled: false) {}
+        OnboardingStepBar(isLast: false, isEnabled: false) {}
     }
 }

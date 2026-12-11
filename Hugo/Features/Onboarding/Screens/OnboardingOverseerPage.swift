@@ -35,18 +35,23 @@ struct OnboardingOverseerPage: View {
         ) {
             card
             // Onboarding only offers Contacts. Users who would rather not use
-            // Contacts skip and type the details in `OverseerSettingsView`.
+            // Contacts continue without choosing and type the details in
+            // `OverseerSettingsView`.
             OnboardingNote(symbol: "hand.raised.fill", text: "onboarding.overseer.contactsNote")
 
-            if let greeting = flow.greetingPreview {
-                OnboardingGreetingBubble(text: greeting, caption: "onboarding.overseer.greetingCaption")
-                    .transition(
-                        reduceMotion
-                            ? .opacity
-                            : .move(edge: .bottom).combined(with: .opacity)
-                    )
-                    .motion(Motion.presence, value: flow.greetingPreview)
+            // The animation sits on a container that stays, so the bubble's
+            // insertion transition plays.
+            VStack {
+                if let greeting = flow.greetingPreview {
+                    OnboardingGreetingBubble(text: greeting, caption: "onboarding.overseer.greetingCaption")
+                        .transition(
+                            reduceMotion
+                                ? .opacity
+                                : .move(edge: .bottom).combined(with: .opacity)
+                        )
+                }
             }
+            .motion(Motion.presence, value: flow.greetingPreview)
         }
         .background {
             OverseerContactPicker(isPresented: $isPickingContact) {

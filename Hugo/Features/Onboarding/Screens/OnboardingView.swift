@@ -36,7 +36,7 @@ struct OnboardingView: View {
         }
         .safeAreaBar(edge: .bottom) {
             OnboardingStepBar(
-                titleKey: flow.isLastStep ? "splash.action.complete" : "onboarding.action.continue",
+                isLast: flow.isLastStep,
                 isEnabled: flow.canContinue
             ) {
                 flow.advance()
