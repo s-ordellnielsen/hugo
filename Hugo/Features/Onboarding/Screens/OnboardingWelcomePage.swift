@@ -7,7 +7,7 @@ import SwiftUI
 struct OnboardingWelcomePage: View {
     /// How long the rows wait after the page appears, so the app icon and its
     /// symbols have mostly landed before they start.
-    private static let firstRowDelay: Double = 0.9
+    private static let firstRowDelay: Duration = .milliseconds(900)
     /// The time between one row starting and the next.
     private static let rowStagger: Double = 0.08
 
@@ -58,25 +58,29 @@ struct OnboardingWelcomePage: View {
                 }
             }
         }
-        .onChange(of: isCurrent, initial: true) { _, current in
-            if current { isShowingRows = true }
+        .task(id: isCurrent) {
+            // Showing the rows from here, after the wait, rather than in the
+            // first update keeps the page's first layout out of the animation.
+            guard isCurrent, !isShowingRows else { return }
+            do {
+                try await Task.sleep(for: Self.firstRowDelay)
+            } catch {
+                return
+            }
+            isShowingRows = true
         }
     }
 
     /// Fades a row in after the rows above it, and slides it up a little
-    /// unless Reduce Motion is on. The animation covers only the opacity and
-    /// the offset. The rows get their first real width in the same update
-    /// that shows them, and animating that made the words fly around.
+    /// unless Reduce Motion is on.
     private func appearing<Row: View>(_ index: Int, @ViewBuilder row: () -> Row) -> some View {
-        let delay = Self.firstRowDelay + Double(index) * Self.rowStagger
-        let showing = isShowingRows
-        let rise = showing || reduceMotion ? 0 : HugoLayout.Spacing.roomy
-        return row()
-            .animation((reduceMotion ? .easeInOut(duration: 0.2) : Motion.presence).delay(delay)) { content in
-                content
-                    .opacity(showing ? 1 : 0)
-                    .offset(y: rise)
-            }
+        row()
+            .opacity(isShowingRows ? 1 : 0)
+            .offset(y: isShowingRows || reduceMotion ? 0 : HugoLayout.Spacing.roomy)
+            .motion(
+                Motion.presence.delay(Double(index) * Self.rowStagger),
+                value: isShowingRows
+            )
     }
 }
 
