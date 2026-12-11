@@ -161,6 +161,7 @@ Each plan has a Linear issue in workspace SebastianLN, project Hugo (team key `S
 | 180 | Add rounding example pills and a credit limit explainer to the help articles | P2 | M + owner | 179 | DONE (committed on main as 3063894; `Scripts/verify.sh` passed; owner check passed on the iPhone 2026-12-11) | [SLN-357](https://linear.app/sebastianln/issue/SLN-357) |
 | 181 | Rebuild onboarding as one full-screen container with fixed bars, hero symbols, goal figure and greeting preview | P2 | L + owner | — | DONE (committed on main as 317ff3a, review fixes 68b5f72; `Scripts/verify.sh` passed; owner checks pending) | [SLN-358](https://linear.app/sebastianln/issue/SLN-358) |
 | 182 | Fill in the hours of earlier months as hand-entered reports, starting in onboarding | P2 | L + owner | 181 | DONE (committed on main as 3dcba51, revision 1 as ec7eba9; `Scripts/verify.sh` passed; owner checks and the CloudKit Production deploy pending) | [SLN-359](https://linear.app/sebastianln/issue/SLN-359) |
+| 183 | Replace the Settings button and the tab roots' Help question mark with one ellipsis Tab menu | P2 | M + owner | — | TODO | not created (no Linear tool available to the planner) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
