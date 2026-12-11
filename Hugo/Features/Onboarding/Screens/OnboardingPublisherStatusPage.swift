@@ -23,7 +23,7 @@ struct OnboardingPublisherStatusPage: View {
 
     var body: some View {
         OnboardingPageLayout(
-            heroSymbol: OnboardingStep.publisherStatus.heroSymbol,
+            hero: OnboardingStep.publisherStatus.hero,
             isCurrent: isCurrent,
             title: "onboarding.publisherStatus.title",
             explanation: "onboarding.publisherStatus.explanation",

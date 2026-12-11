@@ -57,7 +57,9 @@ struct OnboardingStepTests {
     @Test
     func everyHeroSymbolExists() {
         for step in OnboardingStep.allCases {
-            #expect(UIImage(systemName: step.heroSymbol) != nil)
+            for symbol in step.hero.symbolNames {
+                #expect(UIImage(systemName: symbol) != nil, "\(symbol)")
+            }
         }
     }
 }

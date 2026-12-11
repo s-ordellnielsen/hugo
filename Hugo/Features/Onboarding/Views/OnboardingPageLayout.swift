@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// The content of every onboarding page: a hero symbol, a serif title, a
+/// The content of every onboarding page: a hero, a serif title, a
 /// short explanation, a note when the setting came from iCloud, then the
 /// page's own content. It scrolls, so the pages work at the largest text
 /// sizes. `OnboardingView` draws the background and the fixed bars around it.
 struct OnboardingPageLayout<Content: View>: View {
-    private let heroSymbol: String
+    private let hero: OnboardingHero
     private let isCurrent: Bool
     private let title: LocalizedStringKey
     private let explanation: LocalizedStringKey
@@ -15,14 +15,14 @@ struct OnboardingPageLayout<Content: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
-        heroSymbol: String,
+        hero: OnboardingHero,
         isCurrent: Bool,
         title: LocalizedStringKey,
         explanation: LocalizedStringKey,
         showsCloudNote: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
-        self.heroSymbol = heroSymbol
+        self.hero = hero
         self.isCurrent = isCurrent
         self.title = title
         self.explanation = explanation
@@ -41,7 +41,12 @@ struct OnboardingPageLayout<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: HugoLayout.Spacing.section) {
                 VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
-                    OnboardingHeroSymbol(symbol: heroSymbol, isCurrent: isCurrent)
+                    switch hero {
+                    case .appIcon(let symbols):
+                        OnboardingWelcomeHero(symbols: symbols, isCurrent: isCurrent)
+                    case .symbol(let symbol):
+                        OnboardingHeroSymbol(symbol: symbol, isCurrent: isCurrent)
+                    }
                     Text(title)
                         .font(.system(.largeTitle, design: .serif, weight: .bold))
                         .accessibilityAddTraits(.isHeader)
@@ -66,7 +71,7 @@ struct OnboardingPageLayout<Content: View>: View {
 
 #Preview {
     OnboardingPageLayout(
-        heroSymbol: OnboardingStep.publisherStatus.heroSymbol,
+        hero: OnboardingStep.publisherStatus.hero,
         isCurrent: true,
         title: "onboarding.publisherStatus.title",
         explanation: "onboarding.publisherStatus.explanation",

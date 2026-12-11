@@ -27,7 +27,7 @@ struct OnboardingOverseerPage: View {
 
     var body: some View {
         OnboardingPageLayout(
-            heroSymbol: OnboardingStep.overseer.heroSymbol,
+            hero: OnboardingStep.overseer.hero,
             isCurrent: isCurrent,
             title: "onboarding.overseer.title",
             explanation: "onboarding.overseer.introduction",

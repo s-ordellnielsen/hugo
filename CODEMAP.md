@@ -72,8 +72,9 @@ Tests: `HugoTests/Features/Help/`.
 First-launch flow, shown as a full-screen cover (`AppRootView`). `OnboardingView` (Screens) is one container: a fixed top bar (back button and progress) and a fixed bottom button, with the pages sliding between them. The three pages `OnboardingWelcomePage`, `OnboardingPublisherStatusPage` and `OnboardingOverseerPage` (Screens) are content only.
 - `OnboardingEarlierMonthsCard` (Views) is the earlier months card on the publisher status page. The page shows it for a status with a yearly goal, and not in September.
 - `OnboardingFlow` (State) holds the current step, the settings the pages write and the changed steps, which persist until onboarding finishes so the iCloud note survives a restart.
-- `OnboardingStep`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingStep.sequence` gives the pages in order.
-- `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow`, `OnboardingEarlierMonthsCard` (Views).
+- `OnboardingStep`, `OnboardingHero`, `OnboardingGoalFigure`, `OnboardingGreeting`, `OverseerChoice` (Domain). `OnboardingStep.sequence` gives the pages in order.
+- `OnboardingPageLayout`, `OnboardingTopBar`, `OnboardingProgressBar`, `OnboardingStepBar`, `OnboardingHeroSymbol`, `OnboardingWelcomeHero`, `OnboardingGoalFigureView`, `OnboardingGreetingBubble`, `OnboardingNote`, `OnboardingFeatureRow`, `OnboardingEarlierMonthsCard` (Views).
+- `OnboardingWelcomeHero` (Views) is the welcome page's top: the app icon with its needle drawn separately (`AppIconFace` and `AppIconNeedle` in `Hugo/Assets.xcassets`) and feature symbols that spring out below it.
 Terms: Overseer, Publisher status.
 Tests: `HugoTests/Features/Onboarding/`.
 

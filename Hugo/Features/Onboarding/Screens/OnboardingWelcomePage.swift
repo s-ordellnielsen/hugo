@@ -5,11 +5,11 @@ import SwiftUI
 /// one after another. With Reduce Motion on, they fade in together, without
 /// moving.
 struct OnboardingWelcomePage: View {
-    /// How long the rows wait after the page appears, so the slide in has
-    /// mostly finished before they start.
-    private static let firstRowDelay: Double = 0.6
+    /// How long the rows wait after the page appears, so the app icon and its
+    /// symbols have mostly landed before they start.
+    private static let firstRowDelay: Double = 0.9
     /// The time between one row starting and the next.
-    private static let rowStagger: Double = 0.12
+    private static let rowStagger: Double = 0.08
 
     /// Whether this page is the one on screen.
     let isCurrent: Bool
@@ -19,7 +19,7 @@ struct OnboardingWelcomePage: View {
 
     var body: some View {
         OnboardingPageLayout(
-            heroSymbol: OnboardingStep.welcome.heroSymbol,
+            hero: OnboardingStep.welcome.hero,
             isCurrent: isCurrent,
             title: "splash.title",
             explanation: "splash.subtitle"

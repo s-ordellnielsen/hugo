@@ -33,13 +33,14 @@ nonisolated enum OnboardingStep: Int, CaseIterable, Hashable {
         return sequence[index - 1]
     }
 
-    /// The symbol drawn large at the top of the page. `Image(systemName:)`
-    /// fails silently on a bad name, so a test checks each one exists.
-    var heroSymbol: String {
+    /// What the top of the page shows. The welcome symbols, left to right,
+    /// stand for planning the month, going out, logging the time, following
+    /// the goal and sending the report.
+    var hero: OnboardingHero {
         switch self {
-        case .welcome: "hand.wave.fill"
-        case .publisherStatus: "person.crop.circle.badge.checkmark"
-        case .overseer: "paperplane.fill"
+        case .welcome: .appIcon(symbols: ["calendar", "figure.walk", "clock", "target", "paperplane.fill"])
+        case .publisherStatus: .symbol("person.crop.circle.badge.checkmark")
+        case .overseer: .symbol("paperplane.fill")
         }
     }
 

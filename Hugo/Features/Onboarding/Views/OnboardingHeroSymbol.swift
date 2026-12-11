@@ -38,6 +38,6 @@ struct OnboardingHeroSymbol: View {
 }
 
 #Preview {
-    OnboardingHeroSymbol(symbol: OnboardingStep.welcome.heroSymbol, isCurrent: true)
+    OnboardingHeroSymbol(symbol: "paperplane.fill", isCurrent: true)
         .padding()
 }
