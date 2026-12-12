@@ -1,12 +1,17 @@
 import SwiftData
 import SwiftUI
 
+/// Edit Entry. Laid out like Add Entry, and every change saves as it is made,
+/// so Done only closes the sheet.
 struct EntryDetailView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) private var context
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
+    @Environment(\.calendar) private var calendar
     var entry: Entry
 
+    @State private var isTypingDuration = false
+    @State private var isTimePickerPresented = false
     @State private var deleteConfirmationShown: Bool = false
     @State private var deletionError: String?
 
@@ -17,30 +22,29 @@ struct EntryDetailView: View {
         NavigationStack {
             Form {
                 Section {
+                    DatePicker(
+                        "entry.date.label", selection: $entry.date, in: ...max(Date.now, entry.date),
+                        displayedComponents: .date)
+                    Button {
+                        isTimePickerPresented = true
+                    } label: {
+                        HStack {
+                            Text("entry.time.label")
+                            Spacer()
+                            Text(entry.date.formatted(date: .omitted, time: .shortened))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                Section("entry.duration.label") {
                     DurationInput(
                         duration: $entry.duration,
+                        isTyping: $isTypingDuration,
                         maxDuration: max(24 * 60 * 60, entry.duration)
                     )
                     // DurationInput pads itself inside its swipe area.
                     .listRowInsets(EdgeInsets())
-                } header: {
-                    titleHeader
                 }
-
-                Section {
-                    DatePicker(
-                        selection: $entry.date, in: ...max(Date.now, entry.date),
-                        displayedComponents: .date
-                    ) {
-                        Label("entry.date.label", systemImage: "calendar")
-                    }
-                    DatePicker(
-                        selection: $entry.date, displayedComponents: .hourAndMinute
-                    ) {
-                        Label("entry.time.label", systemImage: "clock")
-                    }
-                }
-
                 Section("entry.category.label") {
                     // Pushed, not a second sheet, so choosing a category does
                     // not lay out two sheets at once. The link draws the chevron.
@@ -92,42 +96,44 @@ struct EntryDetailView: View {
                     }
                 }
             }
-            .contentMargins(.top, 0, for: .scrollContent)
+            .reportsFormSheetHeight()
+            .editorialNavigationTitle("entry.edit.title")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("navigation.done", systemImage: "checkmark") { dismiss() }
                         .keyboardShortcut(.defaultAction)
+                        .buttonStyle(.glassProminent)
+                        .tint(.hugoAccent)
                 }
+            }
+            .sheet(isPresented: $isTimePickerPresented) {
+                EntryTimePickerView(date: timeBinding, isClearable: false)
+                    .presentationDetents([.height(HugoLayout.Size.addEntryCompactSheetHeight)])
             }
             .errorAlert(message: $deletionError)
         }
+        .formSheetHeightFitsContent(
+            isTyping: isTypingDuration, estimatedHeight: HugoLayout.Size.formSheetEstimatedHeight)
     }
 
-    private var titleHeader: some View {
-        VStack(alignment: .leading, spacing: HugoLayout.Spacing.compact) {
-            Label {
-                Text(category.name)
-                    .font(.system(.title2, design: .serif, weight: .bold))
-                    .fixedSize(horizontal: false, vertical: true)
-            } icon: {
-                Image(systemName: category.iconName)
-                    .font(.system(.title2, weight: .semibold))
+    /// The entry's time for the wheel. Picking a time keeps the entry's day.
+    private var timeBinding: Binding<Date?> {
+        Binding(
+            get: { entry.date },
+            set: { newValue in
+                guard let newValue else { return }
+                let time = calendar.dateComponents([.hour, .minute], from: newValue)
+                entry.date =
+                    calendar.date(
+                        bySettingHour: time.hour ?? 0, minute: time.minute ?? 0, second: 0, of: entry.date)
+                    ?? entry.date
             }
-            .labelStyle(.titleAndIcon)
-            .foregroundStyle(Color.primary)
-            .accessibilityAddTraits(.isHeader)
-            Text("entry.duration.label")
-                .font(.subheadline)
-                .foregroundStyle(Color.secondary)
-        }
-        .textCase(nil)
-        .padding(.bottom, HugoLayout.Spacing.compact)
+        )
     }
 
     /// The category in its color. With Increase Contrast on, the name stays
     /// in the normal text color and only the icon is tinted.
     private var categoryLabel: some View {
-        let category = entry.resolvedCategory()
         let style = CategoryColorStyle(category.color)
         let nameStyle =
             colorSchemeContrast == .increased ? AnyShapeStyle(.primary) : AnyShapeStyle(style)
@@ -143,4 +149,5 @@ struct EntryDetailView: View {
     let entry = Entry(date: Date(), duration: 3600, tracker: nil)
 
     EntryDetailView(entry: entry)
+        .modelContainer(.preview)
 }

@@ -6,17 +6,10 @@ struct AddEntryView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    /// The sheet height before the form's content is measured.
-    private static let estimatedSheetHeight: CGFloat = 640
     private static let maxDuration: TimeInterval = 24 * 60 * 60
 
-    /// The height of the form's content, measured so the sheet fits it.
-    @State private var contentHeight: CGFloat?
     @State private var isTypingDuration = false
-    /// True from the start of typing until the keyboard has hidden.
-    @State private var isHeightFrozen = false
     @State private var didSubmit = false
 
     @Query private var trackers: [Tracker]
@@ -76,13 +69,7 @@ struct AddEntryView: View {
                     }
                 }
             }
-            .onScrollGeometryChange(for: CGFloat.self) {
-                $0.contentSize.height + $0.contentInsets.top + $0.contentInsets.bottom
-            } action: { _, height in
-                // The bottom inset grows by the keyboard height, so the sheet
-                // keeps its height from before typing until the keyboard is gone.
-                if !isHeightFrozen { contentHeight = height }
-            }
+            .reportsFormSheetHeight()
             .editorialNavigationTitle("entry.add.label")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -103,26 +90,14 @@ struct AddEntryView: View {
             }
             .errorAlert(message: $form.validationMessage)
         }
-        .presentationDetents(sheetDetents)
+        .formSheetHeightFitsContent(
+            isTyping: isTypingDuration, estimatedHeight: HugoLayout.Size.formSheetEstimatedHeight
+        )
         .sensoryFeedback(.success, trigger: didSubmit)
-        .onChange(of: isTypingDuration) { _, isTyping in
-            if isTyping { isHeightFrozen = true }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidHideNotification)) { _ in
-            isHeightFrozen = false
-        }
         .task { form.reconcileSelection(with: trackers, defaultCategoryID: defaultCategoryID) }
         .onChange(of: trackers) { _, newTrackers in
             form.reconcileSelection(with: newTrackers, defaultCategoryID: defaultCategoryID)
         }
-    }
-
-    /// A sheet as tall as the form, so it is reachable with one hand. At
-    /// accessibility text sizes the form needs the full height. Popovers on
-    /// iPad ignore detents.
-    private var sheetDetents: Set<PresentationDetent> {
-        if dynamicTypeSize.isAccessibilitySize { return [.large] }
-        return [.height(contentHeight ?? Self.estimatedSheetHeight)]
     }
 
     private func submit() {

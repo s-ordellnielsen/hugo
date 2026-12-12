@@ -9,7 +9,7 @@ Tests: `HugoTests/App/`.
 
 ## DesignSystem
 
-Generic UI with no feature types. Subfolders: `Components` (`AdaptiveTwoColumnStack`, `GradientSlider`, `MarkedProgressBar`, `MessageBubble`, `SelectableOptionRow`), `Modifiers` (`ReadableContentWidth`, `ErrorAlert`, `ContentHeightSheetDetents`), `Styles` (`CardButtonStyle`, `HugoToggleStyle`), `Motion` (`Motion`) and `Theme` (`HugoLayout` in `Theme.swift`, `CategoryColorStyle`). Geometry helpers sit next to their view as `*Geometry.swift` so tests can reach them.
+Generic UI with no feature types. Subfolders: `Components` (`AdaptiveTwoColumnStack`, `GradientSlider`, `MarkedProgressBar`, `MessageBubble`, `SelectableOptionRow`), `Modifiers` (`ReadableContentWidth`, `ErrorAlert`, `ContentHeightSheetDetents`, `FormSheetHeightFitsContent` for sheets sized to their `Form`, used by Add and Edit Entry), `Styles` (`CardButtonStyle`, `HugoToggleStyle`), `Motion` (`Motion`) and `Theme` (`HugoLayout` in `Theme.swift`, `CategoryColorStyle`). Geometry helpers sit next to their view as `*Geometry.swift` so tests can reach them.
 Tests: `HugoTests/DesignSystem/`.
 
 ## Domain

@@ -80,7 +80,6 @@ struct PlannerDaySheet: View {
             }
             .sheet(item: $selectedEntry) { entry in
                 EntryDetailView(entry: entry)
-                    .presentationDetents([.medium, .large])
             }
         }
     }

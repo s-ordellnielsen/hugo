@@ -52,6 +52,8 @@ enum HugoLayout {
         static let durationReadoutNumberSize: CGFloat = 48
         static let durationReadoutCaretWidth: CGFloat = 2
         static let addEntryCompactSheetHeight: CGFloat = 300
+        /// A form sheet's height before its form is measured.
+        static let formSheetEstimatedHeight: CGFloat = 640
         static let goalTrackHeight: CGFloat = 12
         static let calendarDayNumber: CGFloat = 32
         static let calendarDayMinHeight: CGFloat = 64

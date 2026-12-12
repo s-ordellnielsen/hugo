@@ -73,7 +73,6 @@ struct OverviewListView: View {
         }
         .sheet(item: $selectedEntry) { entry in
             EntryDetailView(entry: entry)
-                .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showAddEntrySheet) {
             AddEntryView()
