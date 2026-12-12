@@ -2,13 +2,15 @@ import SwiftData
 import SwiftUI
 
 /// The entries of one month on the month detail page. Carried-in time shows
-/// as one line; other entries open their detail page and swipe to delete.
+/// as one line. Other entries open Edit Entry as a sheet, as on Overview and
+/// in the Planner, and swipe to delete.
 struct MonthEntriesSection: View {
     @Environment(\.modelContext) private var context
 
     let month: ServiceMonth
 
     @State private var deletionError: String?
+    @State private var selectedEntry: Entry?
 
     private var entries: [Entry] { month.summary?.entries ?? [] }
 
@@ -27,7 +29,9 @@ struct MonthEntriesSection: View {
             }
 
             ForEach(logged) { entry in
-                NavigationLink(destination: EntryDetailView(entry: entry)) {
+                Button {
+                    selectedEntry = entry
+                } label: {
                     entryRow(entry)
                 }
                 .swipeActions {
@@ -35,8 +39,11 @@ struct MonthEntriesSection: View {
                         delete(entry)
                     }
                 }
-                .entryContextMenu(entry)
+                .entryContextMenu(entry) { selectedEntry = entry }
             }
+        }
+        .sheet(item: $selectedEntry) { entry in
+            EntryDetailView(entry: entry)
         }
         .alert(
             "common.error",
@@ -52,6 +59,7 @@ struct MonthEntriesSection: View {
         Label {
             HStack {
                 Text(entry.date, format: Date.FormatStyle(date: .abbreviated, time: .none))
+                    .foregroundStyle(.primary)
                 Spacer()
                 if month.isUnreported(entry) {
                     Image(systemName: "exclamationmark.triangle.fill")
