@@ -70,14 +70,17 @@ struct EntryDetailView: View {
                         BibleStudiesRow(count: $entry.bibleStudies)
                     }
                 }
-
-                // A visible row, as in Contacts and Calendar. A toolbar
-                // secondary action would hide it in an overflow menu on iPhone.
-                Section {
+            }
+            .reportsFormSheetHeight()
+            .editorialNavigationTitle("entry.edit.title")
+            .toolbar {
+                // Leading, where Add Entry has its close button. A secondary
+                // action would hide Delete in an overflow menu on iPhone.
+                ToolbarItem(placement: .topBarLeading) {
                     Button("entry.delete.label", systemImage: "trash", role: .destructive) {
                         deleteConfirmationShown = true
                     }
-                    .frame(maxWidth: .infinity)
+                    .tint(.red)
                     .confirmationDialog(
                         "entry.delete.confirmation.label",
                         isPresented: $deleteConfirmationShown,
@@ -95,10 +98,6 @@ struct EntryDetailView: View {
                         Text("entry.delete.confirmation.message")
                     }
                 }
-            }
-            .reportsFormSheetHeight()
-            .editorialNavigationTitle("entry.edit.title")
-            .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("navigation.done", systemImage: "checkmark") { dismiss() }
                         .keyboardShortcut(.defaultAction)
